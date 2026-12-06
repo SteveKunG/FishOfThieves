@@ -1,11 +1,9 @@
+# Features
+- [1.20.1+] Added Worms Attached to Aquaculture 2 Fishing Hook rendering
+- [Forge 1.20.1] Support Tinkers Construct fishing rod for bait items
+
 # Bug Fixes
-- Minor fixed to Shoal entity logic and behavior
-- Minor fixed to Shoal Spawner logic
-- Fixed Coconut Fronds not working with /fill command
-- Fixed treasured map function typo
-- [Fabric] Fixed missing an access widener entry
-- [1.21.1, NeoForge] Fixed classloading issue with boat type and configured feature, closes #105 and #136
-- Removed unnecessary living entity rendering inside Shoal
+- [NeoForge, 1.21.1+] Fixed crash due to missing method, closes #138
 
 # Misc
-- Optimized Shoal Spawner
+- Optimized PNGs

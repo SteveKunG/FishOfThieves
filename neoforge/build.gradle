@@ -36,7 +36,8 @@ repositories {
 }
 
 dependencies {
-    api("com.teammetallurgy.aquaculture:aquaculture2_${minecraft_version}:${aquaculture_version}:api")
+    api("com.teammetallurgy.aquaculture:aquaculture2_${minecraft_version}:${aquaculture_version}")
+    // api("maven.modrinth:tinkers-construct:3.11.2.166") TODO
     modImplementation("com.terraformersmc:biolith-neoforge:${biolith_version}")
     modCompileOnly("com.github.glitchfiend:SereneSeasons-neoforge:${minecraft_version}-${serene_seasons_version}")
     modImplementation("com.github.glitchfiend:GlitchCore-neoforge:${minecraft_version}-${glitchcore_version}")
