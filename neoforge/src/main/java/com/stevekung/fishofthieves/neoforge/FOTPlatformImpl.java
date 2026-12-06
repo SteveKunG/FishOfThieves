@@ -32,12 +32,18 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 public class FOTPlatformImpl
 {
     public static boolean isModLoaded(String modId)
     {
         return ModList.get().isLoaded(modId);
+    }
+
+    public static boolean isDevelopment()
+    {
+        return !FMLEnvironment.production;
     }
 
     public static void addComposting(ItemLike item, float value)
