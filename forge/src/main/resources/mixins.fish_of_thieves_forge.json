@@ -9,13 +9,19 @@
     "block.MixinFOTRotatedPillarBlock",
     "block.MixinMediumRotatedPillarBlock",
     "block.MixinSmallRotatedPillarBlock",
+
+    "compat.tinkersconstruct.MixinFishingModule",
+
     "entity.MixinBoatType",
+
     "item.MixinFOTWormItem",
+
     "MixinBuiltInRegistries",
     "MobBucketItemAccessor"
   ],
   "client": [
     "client.compat.aquaculture.accessor.AquaFishingBobberEntityAccessor",
+    "client.compat.tinkersconstruct.MixinCombatFishingHookRenderer",
 
     "client.compat.aquaculture.MixinAquaBobberRenderer",
     "client.MixinMangoFruitBlock"
