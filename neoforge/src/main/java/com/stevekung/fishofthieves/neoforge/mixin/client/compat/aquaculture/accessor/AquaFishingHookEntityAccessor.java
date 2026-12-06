@@ -8,10 +8,10 @@ import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 
 import net.minecraft.world.item.ItemStack;
 
-@Mixin(targets = "com.teammetallurgy.aquaculture.entity.AquaFishingBobberEntity", remap = false)
+@Mixin(targets = "com.teammetallurgy.aquaculture.entity.AquaFishingHookEntity", remap = false)
 @Pseudo
 @IfModLoaded(value = "aquaculture", minVersion = "2.5.6")
-public interface AquaFishingBobberEntityAccessor
+public interface AquaFishingHookEntityAccessor
 {
     @Accessor("fishingRod")
     ItemStack getFishingRod();

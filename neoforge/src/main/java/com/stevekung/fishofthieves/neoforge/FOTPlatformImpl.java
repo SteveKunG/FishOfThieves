@@ -35,7 +35,7 @@ public class FOTPlatformImpl
 
     public static boolean isDevelopment()
     {
-        return !FMLEnvironment.production;
+        return !FMLEnvironment.isProduction();
     }
 
     public static void addComposting(ItemLike item, float value)
