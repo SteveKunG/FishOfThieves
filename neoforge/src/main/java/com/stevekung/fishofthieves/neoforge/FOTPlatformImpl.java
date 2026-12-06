@@ -22,6 +22,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.datamaps.builtin.Flammable;
 
 public class FOTPlatformImpl
@@ -29,6 +30,11 @@ public class FOTPlatformImpl
     public static boolean isModLoaded(String modId)
     {
         return ModList.get().isLoaded(modId);
+    }
+
+    public static boolean isDevelopment()
+    {
+        return !FMLEnvironment.isProduction();
     }
 
     public static void addFlammableBlock(Block block, int encouragement, int flammability)
