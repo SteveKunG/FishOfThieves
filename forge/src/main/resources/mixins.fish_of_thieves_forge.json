@@ -15,6 +15,9 @@
     "MobBucketItemAccessor"
   ],
   "client": [
+    "client.compat.aquaculture.accessor.AquaFishingBobberEntityAccessor",
+
+    "client.compat.aquaculture.MixinAquaBobberRenderer",
     "client.MixinMangoFruitBlock"
   ],
   "injectors": {

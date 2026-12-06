@@ -42,7 +42,7 @@ repositories {
 }
 
 dependencies {
-    api("com.teammetallurgy.aquaculture:aquaculture2_${minecraft_version}:${aquaculture_version}:api")
+    api("com.teammetallurgy.aquaculture:aquaculture2_${minecraft_version}:${aquaculture_version}")
     modImplementation("com.terraformersmc:biolith-forge:${biolith_version}")
     modCompileOnly("com.github.glitchfiend:SereneSeasons-forge:${minecraft_version}-${serene_seasons_version}")
     modImplementation("com.github.glitchfiend:GlitchCore-forge:${minecraft_version}-${glitchcore_version}")
