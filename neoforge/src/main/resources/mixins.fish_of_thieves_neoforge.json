@@ -6,9 +6,13 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "accessor.CropBlockAccessor",
+
     "item.MixinFOTWormItem"
   ],
   "client": [
+    "client.compat.aquaculture.accessor.AquaFishingHookEntityAccessor",
+
+    "client.compat.aquaculture.MixinAquaFishingHookRenderer"
   ],
   "injectors": {
     "defaultRequire": 1
