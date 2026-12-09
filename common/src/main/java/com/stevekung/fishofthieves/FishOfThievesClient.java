@@ -26,6 +26,7 @@ import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.WritableRegistry;
@@ -39,6 +40,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class FishOfThievesClient
 {
+    public static void initEntityRenderers()
+    {
+        FishOfThievesClient.getEntityRenderers().forEach(entry -> EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, entry.entityType(), entry.factory()));
+    }
+
     public static List<ModelLayerEntry> getModelLayers()
     {
         return List.of(

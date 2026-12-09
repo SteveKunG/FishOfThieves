@@ -16,14 +16,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class FishOfThievesFabricClient implements ClientModInitializer
 {
     @Override
     public void onInitializeClient()
     {
+        FishOfThievesClient.initEntityRenderers();
         FOTDebugScreenEntries.init();
 
         FishOfThievesClient.getBlockColors().forEach(entry -> BlockColorRegistry.register(entry.blockColors(), entry.blocks()));
@@ -31,8 +30,6 @@ public class FishOfThievesFabricClient implements ClientModInitializer
 
         FishOfThievesClient.registerBlockEntityRenderers();
         FOTSelectItemModelProperties.init();
-
-        FishOfThievesClient.getEntityRenderers().forEach(entry -> EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, entry.entityType(), entry.factory()));
 
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> FishOfThievesClient.getHeadphone().forEach(entry ->
         {

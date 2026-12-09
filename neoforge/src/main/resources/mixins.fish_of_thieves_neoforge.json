@@ -5,14 +5,10 @@
   "plugin": "com.moulberry.mixinconstraints.ConstraintsMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "accessor.CropBlockAccessor",
-
-    "item.MixinFOTWormItem"
+    "accessor.CropBlockAccessor"
   ],
   "client": [
-    "client.compat.aquaculture.accessor.AquaFishingHookEntityAccessor",
-
-    "client.compat.aquaculture.MixinAquaFishingHookRenderer"
+    "client.compat.aquaculture.accessor.AquaFishingHookEntityAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

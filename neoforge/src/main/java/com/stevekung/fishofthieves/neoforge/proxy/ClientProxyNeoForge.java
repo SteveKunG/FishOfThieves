@@ -2,10 +2,12 @@ package com.stevekung.fishofthieves.neoforge.proxy;
 
 import com.stevekung.fishofthieves.FishOfThievesClient;
 import com.stevekung.fishofthieves.client.model.HeadphoneModel;
+import com.stevekung.fishofthieves.client.registry.FOTSelectItemModelProperties;
 import com.stevekung.fishofthieves.client.renderer.entity.layers.HeadphoneLayer;
 import com.stevekung.fishofthieves.config.FishOfThievesConfig;
 import com.stevekung.fishofthieves.registry.FOTBiomes;
 
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -13,13 +15,14 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FogType;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModLoadingContext;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class ClientProxyNeoForge
 {
@@ -27,22 +30,19 @@ public class ClientProxyNeoForge
     {
         var eventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
         ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> (_, screen) -> FishOfThievesConfig.build().generateScreen(screen));
-        eventBus.addListener(this::clientSetup);
-        eventBus.addListener(this::registerRenderers);
+        eventBus.register(this);
         eventBus.addListener(this::registerLayerDefinitions);
         eventBus.addListener(this::registerLayers);
         eventBus.addListener(this::registerBlockColors);
         NeoForge.EVENT_BUS.addListener(this::onFogChange);
     }
 
-    public void clientSetup(FMLClientSetupEvent event)
+    @SubscribeEvent
+    public void onRegister(RegisterEvent event)
     {
-        FishOfThievesClient.registerBlockEntityRenderers();
-    }
-
-    private void registerRenderers(EntityRenderersEvent.RegisterRenderers event)
-    {
-        FishOfThievesClient.getEntityRenderers().forEach(entry -> event.registerEntityRenderer(entry.entityType(), entry.factory()));
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, _ -> FishOfThievesClient.registerBlockEntityRenderers());
+        event.register(ClientRegistries.ENTITY_RENDERER, _ -> FishOfThievesClient.initEntityRenderers());
+        event.register(ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, _ -> FOTSelectItemModelProperties.init());
     }
 
     private void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event)
