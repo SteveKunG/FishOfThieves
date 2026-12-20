@@ -10,7 +10,6 @@ import com.stevekung.fishofthieves.neoforge.FishOfThievesNeoForge;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.component.BlockTransformers;
@@ -31,7 +30,7 @@ public class FOTDataMapGenerator
     public static void onGatherData(GatherDataEvent.Server event)
     {
         FishOfThieves.initFlammable();
-        event.getGenerator().addProvider(true, (DataProvider.Factory<FOTDataMapProvider>) output -> new FOTDataMapProvider(output, event.getWorldLookupProvider()));
+        event.addProvider(FOTDataMapProvider::new);
     }
 
     private static class FOTDataMapProvider extends DataMapProvider

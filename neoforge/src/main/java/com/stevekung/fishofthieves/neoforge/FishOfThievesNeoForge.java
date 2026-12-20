@@ -35,7 +35,7 @@ import net.neoforged.neoforge.registries.datamaps.builtin.Flammable;
 public class FishOfThievesNeoForge
 {
     private static final String PROTOCOL_VERSION = "1";
-    public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATA_SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS, FishOfThieves.MOD_ID);
+    public static final DeferredRegister<EntityDataSerializer<?>> ENTITY_DATA_SERIALIZERS = DeferredRegister.create(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, FishOfThieves.MOD_ID);
     public static final Map<Block, Flammable> FLAMMABLE_MAP = new HashMap<>();
 
     public FishOfThievesNeoForge()
@@ -108,7 +108,6 @@ public class FishOfThievesNeoForge
         event.register(Registries.SPAWN_CONDITION_TYPE, _ -> FOTSpawnConditions.init());
         event.register(Registries.DATA_COMPONENT_TYPE, _ -> FOTDataComponentTypes.init());
         event.register(Registries.PLACEMENT_MODIFIER_TYPE, _ -> FOTPlacementModifiers.init());
-        event.register(Registries.MATERIAL_CONDITION, _ -> FOTSurfaceRuleConditionSources.init());
         event.register(Registries.DEBUG_SUBSCRIPTION, _ -> FOTDebugSubscriptions.init());
         event.register(Registries.POINT_OF_INTEREST_TYPE, _ -> FOTPoiTypes.init());
         event.register(Registries.MAP_DECORATION_TYPE, _ -> FOTMapDecorationTypes.init());
