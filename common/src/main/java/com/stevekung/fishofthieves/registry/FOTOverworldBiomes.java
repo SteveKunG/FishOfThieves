@@ -32,6 +32,8 @@ public class FOTOverworldBiomes extends OverworldBiomes
 
         islandSpawns(mobSpawnBuilder);
 
+        biomeSettingsBuilder.addFeature(GenerationStep.Decoration.RAW_GENERATION, FOTPlacements.TROPICAL_ISLAND_SHORE);
+
         OverworldBiomes.globalOverworldGeneration(biomeSettingsBuilder);
         BiomeDefaultFeatures.addDefaultOres(biomeSettingsBuilder);
         BiomeDefaultFeatures.addDefaultSoftDisks(biomeSettingsBuilder);

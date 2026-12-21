@@ -26,12 +26,6 @@
     ],
     "net/minecraft/world/entity/variant/SpawnContext": [
       "com/stevekung/fishofthieves/entity/condition/SpawnContextExtender"
-    ],
-    "net/minecraft/world/level/levelgen/material/MaterialRuleContext": [
-      "com/stevekung/fishofthieves/levelgen/ChunkAccessExtender"
-    ],
-    "net/minecraft/world/level/levelgen/RandomState": [
-      "com/stevekung/fishofthieves/levelgen/ChunkAccessExtender"
     ]
   }
 }
