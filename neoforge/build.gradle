@@ -39,8 +39,8 @@ dependencies {
     // api("com.teammetallurgy.aquaculture:aquaculture2_${aquaculture_version}") TODO
     // api("maven.modrinth:tinkers-construct:3.11.2.166") TODO
     // implementation("com.terraformersmc:biolith-neoforge:${biolith_version}") TODO
-    // compileOnly("com.github.glitchfiend:SereneSeasons-neoforge:${minecraft_version}-${serene_seasons_version}") TODO
-    // implementation("com.github.glitchfiend:GlitchCore-neoforge:${minecraft_version}-${glitchcore_version}") TODO
+    compileOnly("com.github.glitchfiend:SereneSeasons-neoforge:26.4-${serene_seasons_version}")
+    implementation("com.github.glitchfiend:GlitchCore-neoforge:${minecraft_version}-${glitchcore_version}")
     implementation(include("com.moulberry:mixinconstraints:${mixin_constraints_version}"))
 }
 
