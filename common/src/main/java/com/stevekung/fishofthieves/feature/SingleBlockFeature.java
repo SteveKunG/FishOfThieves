@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.feature;
 
 import com.mojang.serialization.Codec;
-
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;

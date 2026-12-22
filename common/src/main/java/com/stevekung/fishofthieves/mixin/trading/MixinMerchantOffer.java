@@ -1,18 +1,16 @@
 package com.stevekung.fishofthieves.mixin.trading;
 
+import com.llamalad7.mixinextras.sugar.Local;
+import com.stevekung.fishofthieves.item.trade.TreasuredFishMapRestock;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.MerchantOffer;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.llamalad7.mixinextras.sugar.Local;
-import com.stevekung.fishofthieves.item.trade.TreasuredFishMapRestock;
-
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.trading.MerchantOffer;
 
 @Mixin(MerchantOffer.class)
 public class MixinMerchantOffer implements TreasuredFishMapRestock

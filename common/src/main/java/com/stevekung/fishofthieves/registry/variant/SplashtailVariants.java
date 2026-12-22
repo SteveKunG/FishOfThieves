@@ -4,7 +4,6 @@ import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.variant.SplashtailVariant;
 import com.stevekung.fishofthieves.registry.FOTRegistry;
 import com.stevekung.fishofthieves.spawn.SpawnSelectors;
-
 import net.minecraft.core.Registry;
 
 public class SplashtailVariants

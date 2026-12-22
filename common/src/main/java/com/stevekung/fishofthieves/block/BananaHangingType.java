@@ -1,8 +1,8 @@
 package com.stevekung.fishofthieves.block;
 
-import java.util.Locale;
-
 import net.minecraft.util.StringRepresentable;
+
+import java.util.Locale;
 
 public enum BananaHangingType implements StringRepresentable
 {

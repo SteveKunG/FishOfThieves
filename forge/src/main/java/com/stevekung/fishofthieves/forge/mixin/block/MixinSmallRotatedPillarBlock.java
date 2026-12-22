@@ -1,15 +1,13 @@
 package com.stevekung.fishofthieves.forge.mixin.block;
 
-import org.spongepowered.asm.mixin.Mixin;
-
 import com.stevekung.fishofthieves.block.SmallRotatedPillarBlock;
 import com.stevekung.fishofthieves.forge.AxeStrippableDummy;
-
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.common.extensions.IForgeBlock;
+import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(SmallRotatedPillarBlock.class)
 public abstract class MixinSmallRotatedPillarBlock implements IForgeBlock

@@ -1,14 +1,14 @@
 package com.stevekung.fishofthieves.block;
 
-import java.util.List;
-import java.util.Optional;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.List;
+import java.util.Optional;
 
 // TODO: Removed in 1.21.5
 public interface BushSpreadable extends BonemealableBlock

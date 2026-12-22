@@ -1,8 +1,8 @@
 package com.stevekung.fishofthieves.entity.shoal;
 
-import java.util.UUID;
-
 import net.minecraft.nbt.CompoundTag;
+
+import java.util.UUID;
 
 public record ShoalFishData(String id, UUID uuid, CompoundTag data)
 {

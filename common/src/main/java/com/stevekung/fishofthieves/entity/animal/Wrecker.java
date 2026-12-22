@@ -1,9 +1,5 @@
 package com.stevekung.fishofthieves.entity.animal;
 
-import java.util.List;
-
-import org.jetbrains.annotations.Nullable;
-
 import com.mojang.serialization.Dynamic;
 import com.stevekung.fishofthieves.entity.AbstractThievesFish;
 import com.stevekung.fishofthieves.entity.ai.WreckerAi;
@@ -11,7 +7,6 @@ import com.stevekung.fishofthieves.entity.variant.WreckerVariant;
 import com.stevekung.fishofthieves.registry.*;
 import com.stevekung.fishofthieves.registry.variant.WreckerVariants;
 import com.stevekung.fishofthieves.utils.TerrainUtils;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -41,6 +36,9 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class Wrecker extends AbstractThievesFish<WreckerVariant>
 {

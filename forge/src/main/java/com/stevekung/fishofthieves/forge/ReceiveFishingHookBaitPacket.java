@@ -1,13 +1,12 @@
 package com.stevekung.fishofthieves.forge;
 
-import java.util.function.Supplier;
-
 import com.stevekung.fishofthieves.network.FOTClientPackets;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
+
+import java.util.function.Supplier;
 
 public class ReceiveFishingHookBaitPacket
 {

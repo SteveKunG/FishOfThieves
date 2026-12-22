@@ -1,9 +1,6 @@
 package com.stevekung.fishofthieves.block;
 
-import java.util.function.Supplier;
-
 import com.stevekung.fishofthieves.registry.FOTTags;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +19,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.function.Supplier;
 
 @SuppressWarnings("deprecation")
 public class SmallRotatedPillarBlock extends RotatedPillarBlock implements SimpleWaterloggedBlock

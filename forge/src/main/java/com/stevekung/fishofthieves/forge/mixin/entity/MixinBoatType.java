@@ -1,5 +1,10 @@
 package com.stevekung.fishofthieves.forge.mixin.entity;
 
+import com.stevekung.fishofthieves.FishOfThieves;
+import com.stevekung.fishofthieves.registry.FOTBoatTypes;
+import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import org.apache.commons.lang3.ArrayUtils;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
@@ -10,13 +15,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.registry.FOTBoatTypes;
-
-import net.minecraft.world.entity.vehicle.Boat;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 @Mixin(Boat.Type.class)
 public class MixinBoatType

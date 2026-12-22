@@ -1,19 +1,18 @@
 package com.stevekung.fishofthieves.spawn;
 
-import java.util.Collections;
-import java.util.EnumSet;
-import java.util.function.Predicate;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.utils.Continentalness;
 import com.stevekung.fishofthieves.utils.TerrainUtils;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
+
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.function.Predicate;
 
 public final class SpawnSelectors
 {

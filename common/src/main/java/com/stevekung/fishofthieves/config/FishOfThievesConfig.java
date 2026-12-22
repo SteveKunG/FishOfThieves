@@ -3,11 +3,6 @@ package com.stevekung.fishofthieves.config;
 import com.google.gson.FieldNamingPolicy;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.mixin.client.accessor.CreativeModeTabsAccessor;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
-
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.FloatFieldControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerFieldControllerBuilder;
@@ -17,6 +12,9 @@ import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import dev.isxander.yacl3.gui.controllers.slider.FloatSliderController;
 import dev.isxander.yacl3.platform.YACLPlatform;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
 
 public class FishOfThievesConfig
 {

@@ -3,7 +3,6 @@ package com.stevekung.fishofthieves.registry;
 import com.stevekung.fishofthieves.FOTPlatform;
 import com.stevekung.fishofthieves.feature.stateproviders.DirectionalRandomizedIntBooleanStateProvider;
 import com.stevekung.fishofthieves.feature.stateproviders.RandomizedIntBooleanStateProvider;
-
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProviderType;
 

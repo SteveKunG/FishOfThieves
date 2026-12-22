@@ -1,9 +1,5 @@
 package com.stevekung.fishofthieves.fabric.datagen.provider;
 
-import java.util.Map;
-import java.util.TreeSet;
-import java.util.function.Consumer;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.block.BananaLeavesBlock;
 import com.stevekung.fishofthieves.block.CoconutFrondsBlock;
@@ -16,7 +12,6 @@ import com.stevekung.fishofthieves.registry.*;
 import com.stevekung.fishofthieves.registry.variant.BattlegillVariants;
 import com.stevekung.fishofthieves.registry.variant.DevilfishVariants;
 import com.stevekung.fishofthieves.trigger.*;
-
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.Util;
@@ -40,6 +35,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
+
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.function.Consumer;
 
 public class AdvancementProvider extends FabricAdvancementProvider
 {

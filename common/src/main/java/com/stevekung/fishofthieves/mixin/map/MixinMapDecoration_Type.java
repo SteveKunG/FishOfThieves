@@ -1,14 +1,14 @@
 package com.stevekung.fishofthieves.mixin.map;
 
+import com.stevekung.fishofthieves.FishOfThieves;
+import com.stevekung.fishofthieves.registry.FOTMapDecorationTypes;
+import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import org.apache.commons.lang3.ArrayUtils;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.gen.Invoker;
-import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.registry.FOTMapDecorationTypes;
-import net.minecraft.world.level.saveddata.maps.MapDecoration;
 
 @Mixin(value = MapDecoration.Type.class, priority = 10000)
 public class MixinMapDecoration_Type

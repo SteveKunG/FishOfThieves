@@ -1,15 +1,13 @@
 package com.stevekung.fishofthieves.entity.variant;
 
+import com.stevekung.fishofthieves.FishOfThieves;
+import com.stevekung.fishofthieves.spawn.SpawnConditionContext;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
+
 import java.util.Objects;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-
-import org.jetbrains.annotations.Nullable;
-
-import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.spawn.SpawnConditionContext;
-
-import net.minecraft.resources.ResourceLocation;
 
 public class IslehopperVariant extends AbstractFishVariant
 {

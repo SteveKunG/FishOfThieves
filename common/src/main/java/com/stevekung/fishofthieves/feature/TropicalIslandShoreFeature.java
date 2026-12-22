@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.feature.configurations.TropicalIslandShoreConfiguration;
 import com.stevekung.fishofthieves.registry.FOTBiomes;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;

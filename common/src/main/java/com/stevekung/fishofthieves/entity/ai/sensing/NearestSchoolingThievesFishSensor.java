@@ -1,15 +1,14 @@
 package com.stevekung.fishofthieves.entity.ai.sensing;
 
-import java.util.Comparator;
-import java.util.Set;
-import java.util.function.Predicate;
-
 import com.stevekung.fishofthieves.entity.AbstractSchoolingThievesFish;
 import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
+
+import java.util.Comparator;
+import java.util.Set;
+import java.util.function.Predicate;
 
 @SuppressWarnings("rawtypes")
 public class NearestSchoolingThievesFishSensor extends Sensor<AbstractSchoolingThievesFish>

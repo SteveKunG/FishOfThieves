@@ -1,15 +1,13 @@
 package com.stevekung.fishofthieves.mixin.client.renderer.entity;
 
-import org.spongepowered.asm.mixin.Mixin;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-
 import net.minecraft.client.model.TadpoleModel;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.TadpoleRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.frog.Tadpole;
+import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(TadpoleRenderer.class)
 public abstract class MixinTadpoleRenderer extends MobRenderer<Tadpole, TadpoleModel<Tadpole>>

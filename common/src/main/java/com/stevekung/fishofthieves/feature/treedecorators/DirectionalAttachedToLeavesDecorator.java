@@ -1,19 +1,18 @@
 package com.stevekung.fishofthieves.feature.treedecorators;
 
-import java.util.HashSet;
-import java.util.List;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.feature.stateproviders.DirectionalRandomizedIntBooleanStateProvider;
 import com.stevekung.fishofthieves.registry.FOTTreeDecoratorTypes;
-
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
+
+import java.util.HashSet;
+import java.util.List;
 
 public class DirectionalAttachedToLeavesDecorator extends TreeDecorator
 {

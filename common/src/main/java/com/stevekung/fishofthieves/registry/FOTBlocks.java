@@ -6,7 +6,6 @@ import com.stevekung.fishofthieves.feature.BananaTreeGrower;
 import com.stevekung.fishofthieves.feature.CoconutTreeGrower;
 import com.stevekung.fishofthieves.feature.MangoTreeGrower;
 import com.stevekung.fishofthieves.feature.OldCoconutTreeGrower;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.effect.MobEffects;

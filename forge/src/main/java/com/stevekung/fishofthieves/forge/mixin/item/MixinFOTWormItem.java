@@ -1,11 +1,10 @@
 package com.stevekung.fishofthieves.forge.mixin.item;
 
-import org.spongepowered.asm.mixin.Mixin;
-
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import com.stevekung.fishofthieves.item.FOTWormItem;
 import com.stevekung.fishofthieves.registry.FOTItems;
 import com.teammetallurgy.aquaculture.api.bait.IBaitItem;
+import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(FOTWormItem.class)
 @IfModLoaded(value = "aquaculture", minVersion = "2.5.6")

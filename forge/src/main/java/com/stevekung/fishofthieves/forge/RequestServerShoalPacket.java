@@ -1,12 +1,11 @@
 package com.stevekung.fishofthieves.forge;
 
-import java.util.function.Supplier;
-
 import com.stevekung.fishofthieves.FOTPlatform;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
+
+import java.util.function.Supplier;
 
 public class RequestServerShoalPacket
 {

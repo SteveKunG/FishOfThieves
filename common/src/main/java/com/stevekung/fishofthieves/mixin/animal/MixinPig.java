@@ -1,16 +1,14 @@
 package com.stevekung.fishofthieves.mixin.animal;
 
+import com.google.common.collect.ObjectArrays;
+import com.stevekung.fishofthieves.registry.FOTEarlyItems;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import com.google.common.collect.ObjectArrays;
-import com.stevekung.fishofthieves.registry.FOTEarlyItems;
-
-import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 
 @Mixin(Pig.class)
 public class MixinPig

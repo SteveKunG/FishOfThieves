@@ -1,13 +1,12 @@
 package com.stevekung.fishofthieves.client;
 
-import java.util.List;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.item.ResourceKeyHolder;
 import com.stevekung.fishofthieves.registry.FOTItems;
-
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.item.Item;
+
+import java.util.List;
 
 public class FOTItemProperties
 {

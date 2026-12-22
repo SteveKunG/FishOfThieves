@@ -5,7 +5,6 @@ import com.stevekung.fishofthieves.registry.FOTBiomes;
 import com.terraformersmc.biolith.api.biome.BiomePlacement;
 import com.terraformersmc.biolith.api.biome.SubBiomeMatcher;
 import com.terraformersmc.biolith.api.surface.SurfaceGeneration;
-
 import net.minecraft.world.level.biome.Biomes;
 
 public class FOTBiolith

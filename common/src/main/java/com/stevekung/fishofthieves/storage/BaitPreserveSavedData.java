@@ -1,8 +1,5 @@
 package com.stevekung.fishofthieves.storage;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -12,6 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class BaitPreserveSavedData extends SavedData
 {

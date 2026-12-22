@@ -2,7 +2,6 @@ package com.stevekung.fishofthieves.trigger;
 
 import com.google.gson.JsonObject;
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance;
 import net.minecraft.advancements.critereon.ContextAwarePredicate;
 import net.minecraft.advancements.critereon.DeserializationContext;

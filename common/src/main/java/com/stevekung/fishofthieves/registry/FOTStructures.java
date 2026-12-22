@@ -1,15 +1,11 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.List;
-import java.util.Optional;
-
 import com.mojang.serialization.Codec;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.structure.GuardianFruitTreePiece;
 import com.stevekung.fishofthieves.structure.GuardianFruitTreeStructure;
 import com.stevekung.fishofthieves.structure.SeapostPieces;
 import com.stevekung.fishofthieves.structure.SeapostStructure;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +19,9 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+
+import java.util.List;
+import java.util.Optional;
 
 public class FOTStructures
 {

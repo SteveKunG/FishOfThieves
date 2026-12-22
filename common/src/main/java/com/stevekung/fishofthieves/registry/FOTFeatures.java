@@ -1,17 +1,10 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.List;
-import java.util.OptionalInt;
-
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.FOTPlatform;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.block.*;
-import com.stevekung.fishofthieves.feature.FishBoneFeature;
-import com.stevekung.fishofthieves.feature.SimpleAgeBlockFeature;
-import com.stevekung.fishofthieves.feature.SingleBlockFeature;
-import com.stevekung.fishofthieves.feature.TropicalIslandBlockBlobFeature;
-import com.stevekung.fishofthieves.feature.TropicalIslandShoreFeature;
+import com.stevekung.fishofthieves.feature.*;
 import com.stevekung.fishofthieves.feature.blockpredicates.BlockBrightnessPredicate;
 import com.stevekung.fishofthieves.feature.blockpredicates.SeeSkyPredicate;
 import com.stevekung.fishofthieves.feature.configurations.SimpleAgeBlockConfiguration;
@@ -26,7 +19,6 @@ import com.stevekung.fishofthieves.feature.treedecorators.CoconutDecorator;
 import com.stevekung.fishofthieves.feature.treedecorators.DirectionalAttachedToLeavesDecorator;
 import com.stevekung.fishofthieves.feature.trunkplacers.BananaTrunkPlacer;
 import com.stevekung.fishofthieves.feature.trunkplacers.CoconutTrunkPlacer;
-
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -55,6 +47,9 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 import net.minecraft.world.level.levelgen.feature.treedecorators.AttachedToLeavesDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.BeehiveDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.FancyTrunkPlacer;
+
+import java.util.List;
+import java.util.OptionalInt;
 
 public class FOTFeatures
 {

@@ -1,15 +1,14 @@
 package com.stevekung.fishofthieves.forge;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
-
 import com.stevekung.fishofthieves.entity.shoal.ShoalFishData;
 import com.stevekung.fishofthieves.network.FOTClientPackets;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
 
 public class SyncClientShoalPacket
 {
