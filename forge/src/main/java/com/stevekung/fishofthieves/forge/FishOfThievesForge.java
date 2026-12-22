@@ -62,7 +62,7 @@ public class FishOfThievesForge
     public static final ResourceLocation ADD_THIEVES_FISH_SPAWNS_IN_STRUCTURE_RL = FishOfThieves.id(THIEVES_FISH_SPAWNS_IN_STRUCTURE);
 
     private static final String PROTOCOL_VERSION = "1";
-    private static int ID = 0;
+    private static int ID;
     public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(FishOfThieves.id("main"), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 
     public FishOfThievesForge()

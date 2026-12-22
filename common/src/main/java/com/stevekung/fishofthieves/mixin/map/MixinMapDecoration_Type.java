@@ -16,6 +16,7 @@ public class MixinMapDecoration_Type
     @Shadow
     @Mutable
     @Final
+    @SuppressWarnings("CanBeFinal")
     static MapDecoration.Type[] $VALUES;
 
     @SuppressWarnings({ "unused", "SameParameterValue" })
