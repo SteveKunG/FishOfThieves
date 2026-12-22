@@ -1,16 +1,15 @@
 package com.stevekung.fishofthieves.entity.ai.behavior;
 
-import java.util.Map;
-
 import com.stevekung.fishofthieves.entity.AbstractSchoolingThievesFish;
 import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.behavior.EntityTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
+
+import java.util.Map;
 
 @SuppressWarnings("rawtypes")
 public class FollowFlockLeader extends Behavior<AbstractSchoolingThievesFish>
@@ -34,19 +33,20 @@ public class FollowFlockLeader extends Behavior<AbstractSchoolingThievesFish>
     {
         var brain = entity.getBrain();
 
+        if (!entity.hasLeader())
+        {
+            return false;
+        }
+
         if (brain.hasMemoryValue(MemoryModuleType.IS_PANICKING) || brain.hasMemoryValue(MemoryModuleType.AVOID_TARGET) || brain.hasMemoryValue(MemoryModuleType.ATTACK_TARGET))
         {
             return false;
         }
         else
         {
-            if (entity.hasLeader())
-            {
-                var leader = entity.getLeader();
-                return entity.hasLineOfSight(leader) && (!leader.getBrain().hasMemoryValue(MemoryModuleType.IS_TEMPTED) || !leader.getBrain().getMemory(MemoryModuleType.IS_TEMPTED).get());
-            }
+            var leader = entity.getLeader();
+            return entity.hasLineOfSight(leader) && (!leader.getBrain().hasMemoryValue(MemoryModuleType.IS_TEMPTED) || !leader.getBrain().getMemory(MemoryModuleType.IS_TEMPTED).orElse(false));
         }
-        return false;
     }
 
     @Override

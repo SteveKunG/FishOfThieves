@@ -1,9 +1,5 @@
 package com.stevekung.fishofthieves.entity.ai;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.entity.AbstractSchoolingThievesFish;
@@ -12,7 +8,6 @@ import com.stevekung.fishofthieves.entity.ai.behavior.FishBreaching;
 import com.stevekung.fishofthieves.entity.ai.behavior.FollowFlockLeader;
 import com.stevekung.fishofthieves.entity.ai.behavior.MergeOtherFlock;
 import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -24,6 +19,10 @@ import net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.schedule.Activity;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class AbstractSchoolingThievesFishAi
 {
@@ -136,7 +135,7 @@ public class AbstractSchoolingThievesFishAi
     {
         var brain = fish.getBrain();
 
-        if (fish.isFollower())
+        if (fish.isFollower() && fish.hasLeader())
         {
             fish.getLeader().removeFollower();
             brain.setMemory(FOTMemoryModuleTypes.FOLLOW_FLOCK_COOLDOWN_TICKS, CreateFishFlock.nextStartTick(fish.getRandom(), 1200));

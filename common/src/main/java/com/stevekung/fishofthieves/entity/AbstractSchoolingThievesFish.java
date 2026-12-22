@@ -1,18 +1,11 @@
 package com.stevekung.fishofthieves.entity;
 
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
-import org.jetbrains.annotations.Nullable;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.ai.AbstractSchoolingThievesFishAi;
 import com.stevekung.fishofthieves.entity.ai.AbstractThievesFishAi;
 import com.stevekung.fishofthieves.entity.debug.SchoolingFishDebug;
 import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
 import com.stevekung.fishofthieves.registry.FOTSensorTypes;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -37,6 +30,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public abstract class AbstractSchoolingThievesFish<T extends FishData> extends AbstractSchoolingFish implements ThievesFish<T>
 {
@@ -117,7 +116,7 @@ public abstract class AbstractSchoolingThievesFish<T extends FishData> extends A
     @Override
     public void remove(Entity.RemovalReason reason)
     {
-        if (!this.level().isClientSide() && this.isDeadOrDying() && this.isFollower())
+        if (!this.level().isClientSide() && this.isDeadOrDying() && this.isFollower() && this.hasLeader())
         {
             this.getLeader().removeFollower();
         }
@@ -127,14 +126,17 @@ public abstract class AbstractSchoolingThievesFish<T extends FishData> extends A
     @Override
     public boolean isFollower()
     {
-        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER).get();
+        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER).orElse(false);
     }
 
     @Override
     public void stopFollowing()
     {
-        this.getLeader().removeFollower();
-        this.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_LEADER);
+        if (this.hasLeader())
+        {
+            this.getLeader().removeFollower();
+            this.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_LEADER);
+        }
     }
 
     @Override
@@ -151,13 +153,13 @@ public abstract class AbstractSchoolingThievesFish<T extends FishData> extends A
 
     public boolean isLeader()
     {
-        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_LEADER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER).get();
+        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_LEADER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER).orElse(false);
     }
 
     @SuppressWarnings("rawtypes")
     public List<AbstractSchoolingThievesFish> getFlockFollowers()
     {
-        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).get();
+        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).orElse(Collections.emptyList());
     }
 
     @SuppressWarnings("rawtypes")
@@ -208,10 +210,11 @@ public abstract class AbstractSchoolingThievesFish<T extends FishData> extends A
         return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.FLOCK_LEADER);
     }
 
+    @Nullable
     @SuppressWarnings("rawtypes")
     public AbstractSchoolingThievesFish getLeader()
     {
-        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_LEADER).get();
+        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_LEADER).orElse(null);
     }
 
     public void addFollower()
@@ -236,7 +239,7 @@ public abstract class AbstractSchoolingThievesFish<T extends FishData> extends A
 
     public int getSchoolSize()
     {
-        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.SCHOOL_SIZE) ? this.getBrain().getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).get() : 1;
+        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.SCHOOL_SIZE) ? this.getBrain().getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).orElse(1) : 1;
     }
 
     @Override
