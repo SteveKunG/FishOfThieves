@@ -1,0 +1,12 @@
+{
+  "type": "fishofthieves:tropical_island_shore",
+  "config": {
+    "width": {
+      "type": "minecraft:uniform",
+      "value": {
+        "max_inclusive": 3,
+        "min_inclusive": 2
+      }
+    }
+  }
+}

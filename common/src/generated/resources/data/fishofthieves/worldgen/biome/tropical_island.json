@@ -28,7 +28,9 @@
     "water_fog_color": 38295
   },
   "features": [
-    [],
+    [
+      "fishofthieves:tropical_island_shore"
+    ],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"

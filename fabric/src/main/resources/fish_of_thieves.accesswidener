@@ -22,5 +22,3 @@ accessible method net/minecraft/world/entity/ai/village/poi/PoiTypes registerBlo
 accessible class net/minecraft/core/registries/BuiltInRegistries$RegistryBootstrap
 extendable class net/minecraft/world/level/biome/BiomeSpecialEffects$GrassColorModifier
 accessible class net/minecraft/client/renderer/FogRenderer$FogData
-accessible class net/minecraft/world/level/levelgen/SurfaceRules$Condition
-accessible class net/minecraft/world/level/levelgen/SurfaceRules$Context

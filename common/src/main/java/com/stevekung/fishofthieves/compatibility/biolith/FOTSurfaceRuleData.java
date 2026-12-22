@@ -1,7 +1,5 @@
 package com.stevekung.fishofthieves.compatibility.biolith;
 
-import com.stevekung.fishofthieves.feature.surfacerules.BlockStateConditionSource;
-import com.stevekung.fishofthieves.feature.surfacerules.WaterSurroundedConditionSource;
 import com.stevekung.fishofthieves.registry.FOTBiomes;
 import com.stevekung.fishofthieves.registry.FOTNoises;
 
@@ -23,8 +21,7 @@ public class FOTSurfaceRuleData
     private static SurfaceRules.RuleSource makeRules()
     {
         var waterAboveCheck = SurfaceRules.waterBlockCheck(1, 0);
-        var y62 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(62), 0);
-        var airAboveCheck = blockStateCheck(Blocks.AIR, 1);
+        var notUnderwater = SurfaceRules.waterBlockCheck(0, 0);
         var sixBelowWater = SurfaceRules.waterStartCheck(-6, -1);
         var sandWithSandstone = SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.ON_CEILING, SANDSTONE), SAND);
 
@@ -43,11 +40,7 @@ public class FOTSurfaceRuleData
                                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(FOTBiomes.TROPICAL_ISLAND),
                                                         SurfaceRules.sequence(
                                                                 SurfaceRules.ifTrue(surfaceBelow64,
-                                                                        SurfaceRules.sequence(
-                                                                                SurfaceRules.ifTrue(SurfaceRules.not(waterAboveCheck), sandWithSandstone),
-
-                                                                                SurfaceRules.ifTrue(y62, SurfaceRules.ifTrue(waterSurrounded(), sandWithSandstone))
-                                                                        ))
+                                                                        SurfaceRules.ifTrue(SurfaceRules.not(waterAboveCheck), sandWithSandstone))
                                                         )
                                                 )
                                         ))
@@ -58,7 +51,7 @@ public class FOTSurfaceRuleData
                         SurfaceRules.ON_FLOOR,
                         SurfaceRules.sequence(
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(FOTBiomes.TROPICAL_ISLAND),
-                                        SurfaceRules.ifTrue(airAboveCheck, SurfaceRules.sequence(
+                                        SurfaceRules.ifTrue(notUnderwater, SurfaceRules.sequence(
                                                 SurfaceRules.ifTrue(
                                                         SurfaceRules.noiseCondition(FOTNoises.SAND_PATCHES, -0.6, -0.45), SAND),
 
@@ -69,16 +62,6 @@ public class FOTSurfaceRuleData
                 )
 
         );
-    }
-
-    private static SurfaceRules.ConditionSource waterSurrounded()
-    {
-        return new WaterSurroundedConditionSource();
-    }
-
-    private static SurfaceRules.ConditionSource blockStateCheck(Block block, int offset)
-    {
-        return new BlockStateConditionSource(block.defaultBlockState(), offset);
     }
 
     private static SurfaceRules.RuleSource makeStateRule(Block block)

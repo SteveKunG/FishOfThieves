@@ -68,7 +68,6 @@ public class FishOfThievesFabric implements ModInitializer
         FOTLootItemConditions.init();
         FOTMobEffects.init();
         FOTPlacementModifiers.init();
-        FOTSurfaceRuleConditionSources.init();
         FOTPoiTypes.init();
 
         ((BoatTypeAccessor) (Object) FOTBoatTypes.COCONUT).fishofthieves$setPlanks(FOTBlocks.COCONUT_PLANKS);

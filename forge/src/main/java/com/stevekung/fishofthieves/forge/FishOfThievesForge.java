@@ -171,7 +171,6 @@ public class FishOfThievesForge
         event.register(Registries.TRUNK_PLACER_TYPE, helper -> FOTTrunkPlacerTypes.init());
         event.register(Registries.CREATIVE_MODE_TAB, helper -> FOTCreativeTabs.init());
         event.register(Registries.PLACEMENT_MODIFIER_TYPE, helper -> FOTPlacementModifiers.init());
-        event.register(Registries.MATERIAL_CONDITION, helper -> FOTSurfaceRuleConditionSources.init());
         event.register(Registries.POINT_OF_INTEREST_TYPE, helper -> FOTPoiTypes.init());
     }
 
