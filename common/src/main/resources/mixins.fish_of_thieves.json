@@ -23,7 +23,6 @@
   "mixins": [
     "accessor.BoatTypeAccessor",
     "accessor.PointedDripstoneBlockAccessor",
-    "accessor.SurfaceRules_ContextAccessor",
     "animal.MixinAbstractFish",
     "animal.MixinAxolotl",
     "animal.MixinBee",

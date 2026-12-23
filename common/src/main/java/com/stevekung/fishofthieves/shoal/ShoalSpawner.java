@@ -132,7 +132,7 @@ public final class ShoalSpawner
             shoal.createNaturalSpawn(true);
             level.addFreshEntity(shoal);
 
-            FishOfThieves.LOGGER.debug("Spawn shoal at region {}, {}, {}, {}", biome.unwrapKey().get().location(), blockPos.getX(), blockPos.getY(), blockPos.getZ());
+            FishOfThieves.LOGGER.debug("Spawn shoal at region {}, {}, {}, {}", biome.unwrapKey().orElseThrow().location(), blockPos.getX(), blockPos.getY(), blockPos.getZ());
 
             //noinspection ConstantValue
             if (FishOfThieves.CONFIG.debug.spawnBeaconAtShoal && FOTPlatform.isDevelopment())

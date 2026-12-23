@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -104,6 +105,12 @@ public class FOTPlatform
 
     @ExpectPlatform
     public static void syncClientShoalFish(Shoal shoal, boolean forcedUpdate)
+    {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
+    public static void sendShoalFish(Shoal shoal, ServerPlayer player)
     {
         throw new AssertionError();
     }

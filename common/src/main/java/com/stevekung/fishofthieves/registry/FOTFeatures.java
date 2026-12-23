@@ -7,9 +7,11 @@ import com.stevekung.fishofthieves.feature.FishBoneFeature;
 import com.stevekung.fishofthieves.feature.SimpleAgeBlockFeature;
 import com.stevekung.fishofthieves.feature.SingleBlockFeature;
 import com.stevekung.fishofthieves.feature.TropicalIslandBlockBlobFeature;
+import com.stevekung.fishofthieves.feature.TropicalIslandShoreFeature;
 import com.stevekung.fishofthieves.feature.blockpredicates.BlockBrightnessPredicate;
 import com.stevekung.fishofthieves.feature.blockpredicates.SeeSkyPredicate;
 import com.stevekung.fishofthieves.feature.configurations.SimpleAgeBlockConfiguration;
+import com.stevekung.fishofthieves.feature.configurations.TropicalIslandShoreConfiguration;
 import com.stevekung.fishofthieves.feature.foliageplacers.BananaLeavesPlacer;
 import com.stevekung.fishofthieves.feature.foliageplacers.CoconutFrondsPlacer;
 import com.stevekung.fishofthieves.feature.stateproviders.DirectionalRandomizedIntBooleanStateProvider;
@@ -60,6 +62,7 @@ public class FOTFeatures
     private static final SimpleAgeBlockFeature SIMPLE_AGE_BLOCK = register("simple_age_block", new SimpleAgeBlockFeature(SimpleAgeBlockConfiguration.CODEC));
     private static final SingleBlockFeature SINGLE_BLOCK = register("single_block", new SingleBlockFeature(SimpleBlockConfiguration.CODEC));
     private static final TropicalIslandBlockBlobFeature TROPICAL_ISLAND_BLOB = register("tropical_island_blob", new TropicalIslandBlockBlobFeature(BlockStateConfiguration.CODEC));
+    private static final TropicalIslandShoreFeature TROPICAL_ISLAND_SHORE_FEATURE = register("tropical_island_shore", new TropicalIslandShoreFeature(TropicalIslandShoreConfiguration.CODEC));
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> FISH_BONE = createKey("fish_bone");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COCONUT_TREE = createKey("coconut_tree");
@@ -80,6 +83,7 @@ public class FOTFeatures
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_WILD_POMEGRANATE = createKey("patch_wild_pomegranate");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_TROPICAL_BUSH = createKey("patch_tropical_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TROPICAL_ISLAND_ROCK = createKey("tropical_island_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TROPICAL_ISLAND_SHORE = createKey("tropical_island_shore");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPARSE_JUNGLE_FRUIT_TREES = createKey("sparse_jungle_fruit_trees");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SPARSE_JUNGLE_PATCH_WILD_PINEAPPLE = createKey("sparse_jungle_patch_wild_pineapple");
@@ -171,6 +175,7 @@ public class FOTFeatures
                                 BlockPredicate.not(SeeSkyPredicate.INSTANCE),
                                 BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK)))));
         FeatureUtils.register(context, TROPICAL_ISLAND_ROCK, TROPICAL_ISLAND_BLOB, new BlockStateConfiguration(Blocks.STONE.defaultBlockState()));
+        FeatureUtils.register(context, TROPICAL_ISLAND_SHORE, TROPICAL_ISLAND_SHORE_FEATURE, new TropicalIslandShoreConfiguration(UniformInt.of(2, 3)));
 
         FeatureUtils.register(context, SPARSE_JUNGLE_FRUIT_TREES, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(
                 placedFeature.getOrThrow(FOTPlacements.MANGO_TREE_CHECKED),

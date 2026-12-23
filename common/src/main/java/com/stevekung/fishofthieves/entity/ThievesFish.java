@@ -65,7 +65,7 @@ public interface ThievesFish<T extends AbstractFishVariant> extends PartyFish, V
 
     default boolean isFishBreached(Brain<?> brain)
     {
-        return brain.hasMemoryValue(FOTMemoryModuleTypes.BREACHED_TICK) && brain.getMemory(FOTMemoryModuleTypes.BREACHED_TICK).get() > 0;
+        return brain.hasMemoryValue(FOTMemoryModuleTypes.BREACHED_TICK) && brain.getMemory(FOTMemoryModuleTypes.BREACHED_TICK).orElse(0) > 0;
     }
 
     default boolean isTreasured()

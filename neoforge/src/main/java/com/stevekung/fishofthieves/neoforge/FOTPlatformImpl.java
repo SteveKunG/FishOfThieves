@@ -13,6 +13,7 @@ import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -115,6 +116,14 @@ public class FOTPlatformImpl
             {
                 serverPlayer.connection.send(new ClientboundCustomPayloadPacket(new SyncClientShoalFishPacket(shoal.getId(), shoal.getShoalFish(), forcedUpdate)));
             }
+        }
+    }
+
+    public static void sendShoalFish(Shoal shoal, ServerPlayer player)
+    {
+        if (!shoal.getShoalFish().isEmpty())
+        {
+            player.connection.send(new ClientboundCustomPayloadPacket(new SyncClientShoalFishPacket(shoal.getId(), shoal.getShoalFish(), false)));
         }
     }
 

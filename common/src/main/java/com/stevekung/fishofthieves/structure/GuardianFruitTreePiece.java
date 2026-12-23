@@ -22,7 +22,9 @@ import java.util.ArrayList;
 
 public class GuardianFruitTreePiece extends TemplateStructurePiece
 {
-    private float fruitChance;
+    private static final String FRUIT_CHANCE_TAG = "FruitChance";
+
+    private final float fruitChance;
 
     public GuardianFruitTreePiece(StructureTemplateManager structureTemplateManager, BlockPos templatePosition, ResourceLocation location, Rotation rotation, Mirror mirror, BlockPos pivotPos, float fruitChance)
     {
@@ -33,6 +35,7 @@ public class GuardianFruitTreePiece extends TemplateStructurePiece
     public GuardianFruitTreePiece(StructureTemplateManager structureTemplateManager, CompoundTag tag)
     {
         super(FOTStructures.PieceType.GUARDIAN_FRUIT_TREE_PIECE, tag, structureTemplateManager, resourceLocation -> makeSettings(structureTemplateManager, tag, resourceLocation));
+        this.fruitChance = tag.getFloat(FRUIT_CHANCE_TAG);
     }
 
     @Override
@@ -41,6 +44,7 @@ public class GuardianFruitTreePiece extends TemplateStructurePiece
         super.addAdditionalSaveData(context, tag);
         tag.putString("Rotation", this.placeSettings.getRotation().name());
         tag.putString("Mirror", this.placeSettings.getMirror().name());
+        tag.putFloat(FRUIT_CHANCE_TAG, this.fruitChance);
     }
 
     private static StructurePlaceSettings makeSettings(StructureTemplateManager structureTemplateManager, CompoundTag tag, ResourceLocation location)
