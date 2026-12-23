@@ -1,14 +1,11 @@
 package com.stevekung.fishofthieves.neoforge;
 
-import java.util.Set;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.neoforge.mixin.accessor.CropBlockAccessor;
 import com.stevekung.fishofthieves.network.ReceiveFishingHookBaitPacket;
 import com.stevekung.fishofthieves.network.RequestServerShoalFishPacket;
 import com.stevekung.fishofthieves.network.SyncClientShoalFishPacket;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -33,6 +30,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
+
+import java.util.Set;
 
 public class FOTPlatformImpl
 {

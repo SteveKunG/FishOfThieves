@@ -1,9 +1,5 @@
 package com.stevekung.fishofthieves.entity.variant;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
-
 import com.mojang.datafixers.util.Function5;
 import com.mojang.datafixers.util.Function6;
 import com.mojang.serialization.Codec;
@@ -13,7 +9,6 @@ import com.stevekung.fishofthieves.entity.condition.NeverCondition;
 import com.stevekung.fishofthieves.entity.condition.SpawnCondition;
 import com.stevekung.fishofthieves.entity.condition.SpawnConditionContext;
 import com.stevekung.fishofthieves.registry.FOTSpawnConditions;
-
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -24,6 +19,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
 
 public interface AbstractFishVariant
 {

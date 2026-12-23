@@ -3,7 +3,6 @@ package com.stevekung.fishofthieves.feature.surfacerules;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.mixin.accessor.SurfaceRules_ContextAccessor;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.block.state.BlockState;

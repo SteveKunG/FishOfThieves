@@ -1,11 +1,6 @@
 package com.stevekung.fishofthieves.block;
 
-import java.util.function.Predicate;
-
-import org.apache.logging.log4j.util.TriConsumer;
-
 import com.stevekung.fishofthieves.registry.FOTBlocks;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +15,9 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import org.apache.logging.log4j.util.TriConsumer;
+
+import java.util.function.Predicate;
 
 public class BananaClusterGrowableStemBlock extends BananaStemBlock implements BonemealableBlock
 {

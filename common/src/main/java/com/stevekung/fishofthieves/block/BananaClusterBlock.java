@@ -1,12 +1,8 @@
 package com.stevekung.fishofthieves.block;
 
-import java.util.Locale;
-import java.util.function.Supplier;
-
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.registry.FOTBlocks;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -29,6 +25,9 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.Locale;
+import java.util.function.Supplier;
 
 @SuppressWarnings("deprecation")
 public class BananaClusterBlock extends Block implements BonemealableBlock, SimpleWaterloggedBlock

@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.feature.surfacerules.BlockStateConditionSource;
 import com.stevekung.fishofthieves.feature.surfacerules.WaterSurroundedConditionSource;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.KeyDispatchDataCodec;

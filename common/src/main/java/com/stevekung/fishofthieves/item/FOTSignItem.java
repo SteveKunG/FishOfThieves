@@ -1,9 +1,6 @@
 package com.stevekung.fishofthieves.item;
 
-import org.jetbrains.annotations.Nullable;
-
 import com.stevekung.fishofthieves.blockentity.FOTSignBlockEntity;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
@@ -14,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 public class FOTSignItem extends StandingAndWallBlockItem
 {

@@ -1,17 +1,16 @@
 package com.stevekung.fishofthieves.network;
 
-import java.util.List;
-
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.client.renderer.debug.DebugRendererAccessor;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.entity.shoal.ShoalFishData;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
 
 public class FOTClientPackets
 {

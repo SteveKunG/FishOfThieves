@@ -1,11 +1,11 @@
 package com.stevekung.fishofthieves.entity.condition;
 
-import java.util.Optional;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.registry.FOTSpawnConditions;
+
+import java.util.Optional;
 
 public record RainingCondition(Optional<Boolean> thundering) implements SpawnCondition
 {

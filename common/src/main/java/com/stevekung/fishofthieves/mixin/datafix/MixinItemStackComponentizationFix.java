@@ -1,10 +1,7 @@
 package com.stevekung.fishofthieves.mixin.datafix;
 
-import java.util.LinkedHashSet;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
-
+import com.stevekung.fishofthieves.entity.ThievesFish;
+import net.minecraft.util.datafix.fixes.ItemStackComponentizationFix;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -13,9 +10,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.stevekung.fishofthieves.entity.ThievesFish;
-
-import net.minecraft.util.datafix.fixes.ItemStackComponentizationFix;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
 
 @Mixin(ItemStackComponentizationFix.class)
 public class MixinItemStackComponentizationFix

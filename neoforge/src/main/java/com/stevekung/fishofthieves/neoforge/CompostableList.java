@@ -1,9 +1,8 @@
 package com.stevekung.fishofthieves.neoforge;
 
-import net.minecraft.world.level.ItemLike;
-
 import it.unimi.dsi.fastutil.objects.Object2FloatMap;
 import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
+import net.minecraft.world.level.ItemLike;
 
 public interface CompostableList
 {

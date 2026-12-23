@@ -5,7 +5,6 @@ import com.stevekung.fishofthieves.feature.treedecorators.BananaDecorator;
 import com.stevekung.fishofthieves.feature.treedecorators.BananaShootsDecorator;
 import com.stevekung.fishofthieves.feature.treedecorators.CoconutDecorator;
 import com.stevekung.fishofthieves.feature.treedecorators.DirectionalAttachedToLeavesDecorator;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;

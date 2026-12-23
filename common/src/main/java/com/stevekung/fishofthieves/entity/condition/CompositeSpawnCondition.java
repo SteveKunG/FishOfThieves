@@ -1,14 +1,14 @@
 package com.stevekung.fishofthieves.entity.condition;
 
-import java.util.List;
-import java.util.function.Function;
-import java.util.function.Predicate;
-
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.registry.FOTSpawnConditions;
+
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
 public abstract class CompositeSpawnCondition implements SpawnCondition
 {

@@ -1,7 +1,5 @@
 package com.stevekung.fishofthieves.fabric;
 
-import java.util.ArrayList;
-
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.FOTPlatform;
 import com.stevekung.fishofthieves.FishOfThieves;
@@ -16,7 +14,6 @@ import com.stevekung.fishofthieves.network.RequestServerShoalFishPacket;
 import com.stevekung.fishofthieves.network.StructureCenterPosDebugPacket;
 import com.stevekung.fishofthieves.network.SyncClientShoalFishPacket;
 import com.stevekung.fishofthieves.registry.*;
-
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -54,8 +51,9 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootPool;
-
 import xyz.bluspring.fork.mm.api.ClassTinkerers;
+
+import java.util.ArrayList;
 
 public class FishOfThievesFabric implements ModInitializer
 {

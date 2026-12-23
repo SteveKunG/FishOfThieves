@@ -2,7 +2,6 @@ package com.stevekung.fishofthieves.item;
 
 import com.stevekung.fishofthieves.block.PineappleCropBlock;
 import com.stevekung.fishofthieves.registry.FOTBlocks;
-
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;

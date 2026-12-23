@@ -1,11 +1,11 @@
 package com.stevekung.fishofthieves.item.trade;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.Set;
-
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 public record RestockableData(int index, int tier)
 {

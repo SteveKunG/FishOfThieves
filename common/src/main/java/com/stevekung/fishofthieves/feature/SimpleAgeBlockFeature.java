@@ -2,7 +2,6 @@ package com.stevekung.fishofthieves.feature;
 
 import com.mojang.serialization.Codec;
 import com.stevekung.fishofthieves.feature.configurations.SimpleAgeBlockConfiguration;
-
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.levelgen.feature.Feature;

@@ -5,7 +5,6 @@ import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.blockentity.FOTHangingSignBlockEntity;
 import com.stevekung.fishofthieves.blockentity.FOTSignBlockEntity;
 import com.stevekung.fishofthieves.blockentity.FishPlaqueBlockEntity;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntity;

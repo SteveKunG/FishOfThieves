@@ -1,11 +1,10 @@
 package com.stevekung.fishofthieves.mixin.client.model;
 
+import net.minecraft.client.model.TadpoleModel;
+import net.minecraft.world.entity.animal.frog.Tadpole;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-
-import net.minecraft.client.model.TadpoleModel;
-import net.minecraft.world.entity.animal.frog.Tadpole;
 
 @Mixin(TadpoleModel.class)
 public class MixinTadpoleModel

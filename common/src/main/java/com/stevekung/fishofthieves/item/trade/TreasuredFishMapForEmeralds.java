@@ -1,16 +1,11 @@
 package com.stevekung.fishofthieves.item.trade;
 
-import java.util.Optional;
-
-import org.jetbrains.annotations.Nullable;
-
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.registry.FOTMapDecorationTypes;
 import com.stevekung.fishofthieves.registry.FOTPoiTypes;
 import com.stevekung.fishofthieves.shoal.ShoalSpawner;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -26,6 +21,9 @@ import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 public record TreasuredFishMapForEmeralds(String displayName, int maxUses, int villagerXp, int tier) implements VillagerTrades.ItemListing
 {

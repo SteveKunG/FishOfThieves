@@ -1,10 +1,9 @@
 package com.stevekung.fishofthieves.neoforge.mixin.entity;
 
+import net.minecraft.world.entity.vehicle.Boat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-
-import net.minecraft.world.entity.vehicle.Boat;
 
 @Mixin(Boat.class)
 public class MixinBoat

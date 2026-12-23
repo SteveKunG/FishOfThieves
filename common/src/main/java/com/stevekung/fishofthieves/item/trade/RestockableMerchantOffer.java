@@ -1,10 +1,10 @@
 package com.stevekung.fishofthieves.item.trade;
 
-import java.util.Optional;
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
+
+import java.util.Optional;
 
 public class RestockableMerchantOffer extends MerchantOffer
 {

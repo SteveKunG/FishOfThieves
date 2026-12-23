@@ -1,15 +1,14 @@
 package com.stevekung.fishofthieves.network;
 
-import java.util.List;
-
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.List;
 
 public record StructureCenterPosDebugPacket(List<Pair<BlockPos, ResourceLocation>> structurePosList) implements CustomPacketPayload
 {

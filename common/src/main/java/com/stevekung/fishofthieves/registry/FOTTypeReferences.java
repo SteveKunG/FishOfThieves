@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.registry;
 
 import com.mojang.datafixers.DSL;
-
 import net.minecraft.util.datafix.fixes.References;
 
 public class FOTTypeReferences

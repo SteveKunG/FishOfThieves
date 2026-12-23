@@ -1,17 +1,15 @@
 package com.stevekung.fishofthieves.mixin.damagesource;
 
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-
 import com.stevekung.fishofthieves.damagesource.FOTDamageSources;
 import com.stevekung.fishofthieves.registry.FOTDamageTypes;
-
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(DamageSources.class)
 public class MixinDamageSources implements FOTDamageSources

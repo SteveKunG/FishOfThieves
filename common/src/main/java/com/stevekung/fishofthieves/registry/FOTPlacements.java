@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableList;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.feature.placement.ContinentsFilter;
 import com.stevekung.fishofthieves.feature.placement.VegetationFilter;
-
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;

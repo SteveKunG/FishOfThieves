@@ -1,9 +1,7 @@
 package com.stevekung.fishofthieves;
 
-import java.util.Set;
-
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
-
+import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataSerializer;
@@ -22,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import java.util.Set;
 
 public class FOTPlatform
 {

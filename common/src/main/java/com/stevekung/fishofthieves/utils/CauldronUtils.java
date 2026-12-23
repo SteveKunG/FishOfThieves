@@ -1,12 +1,7 @@
 package com.stevekung.fishofthieves.utils;
 
-import java.util.Optional;
-import java.util.function.BiPredicate;
-import java.util.function.Predicate;
-
 import com.stevekung.fishofthieves.mixin.accessor.PointedDripstoneBlockAccessor;
 import com.stevekung.fishofthieves.registry.FOTCriteriaTriggers;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +15,10 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
+
+import java.util.Optional;
+import java.util.function.BiPredicate;
+import java.util.function.Predicate;
 
 public final class CauldronUtils
 {

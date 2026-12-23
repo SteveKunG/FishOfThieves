@@ -1,9 +1,8 @@
 package com.stevekung.fishofthieves.mixin.accessor;
 
+import net.minecraft.world.level.chunk.ChunkAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
-
-import net.minecraft.world.level.chunk.ChunkAccess;
 
 @SuppressWarnings("public-target")
 @Mixin(targets = "net.minecraft.world.level.levelgen.SurfaceRules$Context")

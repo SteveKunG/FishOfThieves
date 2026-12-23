@@ -1,16 +1,14 @@
 package com.stevekung.fishofthieves.mixin.client.renderer.entity;
 
+import com.stevekung.fishofthieves.FishOfThieves;
+import com.stevekung.fishofthieves.registry.FOTBoatTypes;
+import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.vehicle.Boat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.registry.FOTBoatTypes;
-
-import net.minecraft.client.renderer.entity.BoatRenderer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.vehicle.Boat;
 
 @Mixin(BoatRenderer.class)
 public class MixinBoatRenderer

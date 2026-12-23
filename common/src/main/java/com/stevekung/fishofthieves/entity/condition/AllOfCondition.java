@@ -1,12 +1,11 @@
 package com.stevekung.fishofthieves.entity.condition;
 
-import java.util.List;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.registry.FOTSpawnConditions;
-
 import net.minecraft.Util;
+
+import java.util.List;
 
 public class AllOfCondition extends CompositeSpawnCondition
 {
