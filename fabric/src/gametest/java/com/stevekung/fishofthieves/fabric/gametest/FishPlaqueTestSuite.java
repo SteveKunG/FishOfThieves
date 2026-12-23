@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertPosException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.TropicalFish;
@@ -461,5 +462,25 @@ public class FishPlaqueTestSuite implements FOTGameTest
                 }
             }
         });
+    }
+
+    @GameTest(template = FISH_PLAQUE)
+    public void breakFishPlaqueWithUnknownEntityTest(GameTestHelper helper)
+    {
+        var blockPos = new BlockPos(1, 2, 1);
+        var level = helper.getLevel();
+        var plaqueData = new CompoundTag();
+        plaqueData.putString("id", "test:fish");
+
+        if (helper.getBlockEntity(blockPos) instanceof FishPlaqueBlockEntity fishPlaque)
+        {
+            fishPlaque.setPlaqueData(plaqueData);
+            helper.getBlockState(blockPos).spawnAfterBreak(level, helper.absolutePos(blockPos), ItemStack.EMPTY, false);
+            helper.succeed();
+        }
+        else
+        {
+            helper.fail("Fish plaque is not found!");
+        }
     }
 }
