@@ -479,7 +479,7 @@ public class FishOfThievesConfig
                                 () -> HANDLER.instance().shoal.chance,
                                 val -> HANDLER.instance().shoal.chance = val
                         )
-                        .controller(IntegerFieldControllerBuilder::create)
+                        .controller(opt -> IntegerFieldControllerBuilder.create(opt).min(1))
                         .build()
                 )
                 .option(Option.<Integer>createBuilder()
@@ -490,7 +490,7 @@ public class FishOfThievesConfig
                                 () -> HANDLER.instance().shoal.chanceRaining,
                                 val -> HANDLER.instance().shoal.chanceRaining = val
                         )
-                        .controller(IntegerFieldControllerBuilder::create)
+                        .controller(opt -> IntegerFieldControllerBuilder.create(opt).min(1))
                         .build()
                 )
                 .option(Option.<Integer>createBuilder()
