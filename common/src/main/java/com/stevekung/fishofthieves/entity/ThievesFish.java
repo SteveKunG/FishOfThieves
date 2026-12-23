@@ -94,7 +94,7 @@ public interface ThievesFish<T extends FishData> extends PartyFish
     {
         if (compound.contains(this.getVariantKey()))
         {
-            var variant = this.getRegistry().get(ResourceLocation.tryParse(this.getVariantKey()));
+            var variant = this.getRegistry().get(ResourceLocation.tryParse(compound.getString(this.getVariantKey())));
 
             if (variant != null)
             {

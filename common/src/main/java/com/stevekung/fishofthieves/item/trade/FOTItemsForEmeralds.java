@@ -34,8 +34,7 @@ public record FOTItemsForEmeralds(ItemStack itemStack, int emeraldCost, int numb
     @Override
     public MerchantOffer getOffer(Entity trader, RandomSource random)
     {
-        var itemStack = this.itemStack;
-        itemStack.setCount(this.numberOfItems);
+        var itemStack = this.itemStack.copyWithCount(this.numberOfItems);
         return new MerchantOffer(new ItemStack(Items.EMERALD, this.emeraldCost), itemStack, this.maxUses, this.villagerXp, this.priceMultiplier);
     }
 }

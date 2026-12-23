@@ -35,9 +35,10 @@ public class FOTSpawnEggItem extends SpawnEggItem
     @Override
     public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced)
     {
-        if (level != null && itemStack.hasTag())
+        var entityTag = itemStack.getTagElement("EntityTag");
+
+        if (level != null && entityTag != null)
         {
-            var entityTag = itemStack.getTagElement("EntityTag");
             var trophy = entityTag.getBoolean(ThievesFish.TROPHY_TAG);
             var treasured = false;
 

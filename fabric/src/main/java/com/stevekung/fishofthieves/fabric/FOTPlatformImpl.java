@@ -105,12 +105,12 @@ public class FOTPlatformImpl
 
     public static <T extends Entity> EntityType<T> createEntityType(EntityType.EntityFactory<T> entityFactory, EntityDimensions dimensions)
     {
-        return FabricEntityTypeBuilder.create(MobCategory.WATER_AMBIENT, entityFactory).dimensions(dimensions).trackRangeBlocks(4).build();
+        return FabricEntityTypeBuilder.create(MobCategory.WATER_AMBIENT, entityFactory).dimensions(dimensions).trackRangeChunks(4).build();
     }
 
     public static <T extends Entity> EntityType<T> createEntityType(EntityType.EntityFactory<T> entityFactory, MobCategory mobCategory, EntityDimensions dimensions, int clientTrackingRange)
     {
-        return FabricEntityTypeBuilder.create(mobCategory, entityFactory).dimensions(dimensions).trackRangeBlocks(clientTrackingRange).build();
+        return FabricEntityTypeBuilder.create(mobCategory, entityFactory).dimensions(dimensions).trackRangeChunks(clientTrackingRange).build();
     }
 
     public static <T extends BlockEntity> void registerBlockEntity(String key, BlockEntityType<T> type)
@@ -141,7 +141,7 @@ public class FOTPlatformImpl
 
     public static void registerSoundEvent(SoundEvent soundEvent)
     {
-        Registry.register(BuiltInRegistries.SOUND_EVENT, soundEvent.getLocation().getPath(), soundEvent);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, soundEvent.getLocation(), soundEvent);
     }
 
     public static void registerFeature(String key, Feature<?> feature)

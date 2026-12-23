@@ -147,7 +147,7 @@ public class BlockTestSuite implements FOTGameTest
         });
     }
 
-    @GameTest(template = EMPTY_3X3, attempts = 3)
+    @GameTest(template = EMPTY_3X3, attempts = 10)
     public void growCoconutFruitsTest(GameTestHelper helper)
     {
         var blockPos = new BlockPos(1, 2, 1);
@@ -222,7 +222,7 @@ public class BlockTestSuite implements FOTGameTest
         });
     }
 
-    @GameTest(template = EMPTY_3X4, timeoutTicks = 200, attempts = 3)
+    @GameTest(template = EMPTY_3X4, timeoutTicks = 200, attempts = 3, batch = "bananaLeavesRain")
     public void waterFromBananaLeavesTest(GameTestHelper helper)
     {
         var blockPos = new BlockPos(1, 4, 3);

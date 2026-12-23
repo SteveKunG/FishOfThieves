@@ -13,6 +13,7 @@ import com.stevekung.fishofthieves.shoal.ShoalSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -109,8 +110,13 @@ public class TreasuredFishMapFunction extends LootItemConditionalFunction
         var itemStack = MapItem.create(serverLevel, blockPos.getX(), blockPos.getZ(), zoom, true, true);
         MapItem.renderBiomePreviewMap(serverLevel, itemStack);
         MapItemSavedData.addTargetDecoration(itemStack, blockPos, "+", FOTMapDecorationTypes.TREASURED_FISH);
-        Shoal.setTreasuredShoal(serverLevel, blockPos, context.getRandom().nextFloat() < highTierChance ? 1 : 2);
+        Shoal.setTreasuredShoal(serverLevel, blockPos, getRandomTier(context.getRandom(), highTierChance));
         return itemStack;
+    }
+
+    public static int getRandomTier(RandomSource random, float highTierChance)
+    {
+        return random.nextFloat() < highTierChance ? 2 : 1;
     }
 
     public static TreasuredFishMapFunction.Builder makeTreasuredFishMap()
