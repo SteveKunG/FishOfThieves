@@ -3,6 +3,7 @@ package com.stevekung.fishofthieves;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
@@ -201,6 +202,12 @@ public class FOTPlatform
 
     @ExpectPlatform
     public static void syncClientShoalFish(Shoal shoal, boolean forcedUpdate)
+    {
+        throw new AssertionError();
+    }
+
+    @ExpectPlatform
+    public static void sendShoalFish(Shoal shoal, ServerPlayer player)
     {
         throw new AssertionError();
     }

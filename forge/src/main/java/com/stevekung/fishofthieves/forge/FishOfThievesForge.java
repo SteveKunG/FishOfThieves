@@ -103,9 +103,9 @@ public class FishOfThievesForge
         {
             Aquaculture2.init();
         }
-        INSTANCE.messageBuilder(ReceiveFishingHookBaitPacket.class, nextID()).encoder(ReceiveFishingHookBaitPacket::toBytes).decoder(ReceiveFishingHookBaitPacket::new).consumerMainThread(ReceiveFishingHookBaitPacket::handle).add();
-        INSTANCE.messageBuilder(RequestServerShoalPacket.class, nextID()).encoder(RequestServerShoalPacket::toBytes).decoder(RequestServerShoalPacket::new).consumerMainThread(RequestServerShoalPacket::handle).add();
-        INSTANCE.messageBuilder(SyncClientShoalPacket.class, nextID()).encoder(SyncClientShoalPacket::toBytes).decoder(SyncClientShoalPacket::new).consumerMainThread(SyncClientShoalPacket::handle).add();
+        INSTANCE.messageBuilder(ReceiveFishingHookBaitPacket.class, nextID(), NetworkDirection.PLAY_TO_CLIENT).encoder(ReceiveFishingHookBaitPacket::toBytes).decoder(ReceiveFishingHookBaitPacket::new).consumerMainThread(ReceiveFishingHookBaitPacket::handle).add();
+        INSTANCE.messageBuilder(RequestServerShoalPacket.class, nextID(), NetworkDirection.PLAY_TO_SERVER).encoder(RequestServerShoalPacket::toBytes).decoder(RequestServerShoalPacket::new).consumerMainThread(RequestServerShoalPacket::handle).add();
+        INSTANCE.messageBuilder(SyncClientShoalPacket.class, nextID(), NetworkDirection.PLAY_TO_CLIENT).encoder(SyncClientShoalPacket::toBytes).decoder(SyncClientShoalPacket::new).consumerMainThread(SyncClientShoalPacket::handle).add();
     }
 
     @SubscribeEvent

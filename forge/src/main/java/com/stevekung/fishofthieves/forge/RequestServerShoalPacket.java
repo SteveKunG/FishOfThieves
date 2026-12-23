@@ -36,7 +36,7 @@ public class RequestServerShoalPacket
             {
                 return;
             }
-            FOTPlatform.syncClientShoalFish(shoal, false);
+            FOTPlatform.sendShoalFish(shoal, player);
         });
     }
 }

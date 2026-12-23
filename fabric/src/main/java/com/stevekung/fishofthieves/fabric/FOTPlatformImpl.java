@@ -20,7 +20,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
@@ -209,6 +211,32 @@ public class FOTPlatformImpl
             return;
         }
 
+        var buff = createShoalFishBuffer(shoal, forcedUpdate);
+
+        for (var serverPlayer : PlayerLookup.tracking(shoal))
+        {
+            sendShoalFish(serverPlayer, buff);
+        }
+    }
+
+    public static void sendShoalFish(Shoal shoal, ServerPlayer player)
+    {
+        if (!shoal.getShoalFish().isEmpty())
+        {
+            sendShoalFish(player, createShoalFishBuffer(shoal, false));
+        }
+    }
+
+    private static void sendShoalFish(ServerPlayer player, FriendlyByteBuf buff)
+    {
+        if (ServerPlayNetworking.canSend(player, FishOfThieves.SYNC_CLIENT_SHOAL_FISH))
+        {
+            ServerPlayNetworking.send(player, FishOfThieves.SYNC_CLIENT_SHOAL_FISH, buff);
+        }
+    }
+
+    private static FriendlyByteBuf createShoalFishBuffer(Shoal shoal, boolean forcedUpdate)
+    {
         var buff = PacketByteBufs.create();
         buff.writeVarInt(shoal.getId());
         buff.writeCollection(shoal.getShoalFish(), (buf, shoalFish) ->
@@ -218,14 +246,7 @@ public class FOTPlatformImpl
             buf.writeNbt(shoalFish.data());
         });
         buff.writeBoolean(forcedUpdate);
-
-        for (var serverPlayer : PlayerLookup.tracking(shoal))
-        {
-            if (ServerPlayNetworking.canSend(serverPlayer, FishOfThieves.SYNC_CLIENT_SHOAL_FISH))
-            {
-                ServerPlayNetworking.send(serverPlayer, FishOfThieves.SYNC_CLIENT_SHOAL_FISH, buff);
-            }
-        }
+        return buff;
     }
 
     public static void requestServerShoalFish(Shoal shoal)

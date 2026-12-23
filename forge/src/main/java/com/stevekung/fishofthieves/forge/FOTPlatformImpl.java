@@ -8,6 +8,7 @@ import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
@@ -205,6 +206,11 @@ public class FOTPlatformImpl
                 }
             }
         }
+    }
+
+    public static void sendShoalFish(Shoal shoal, ServerPlayer player)
+    {
+        FishOfThievesForge.sendToClient(new SyncClientShoalPacket(shoal.getId(), shoal.getShoalFish(), false), player);
     }
 
     public static void requestServerShoalFish(Shoal shoal)
