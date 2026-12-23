@@ -165,8 +165,8 @@ public abstract class MixinFishingHook extends Projectile implements FishingHook
 
         if (player != null && !this.baitStack.isEmpty() && !player.getAbilities().instabuild)
         {
-            this.baitStack.shrink(1);
             player.awardStat(Stats.ITEM_USED.get(this.baitStack.getItem()));
+            this.baitStack.shrink(1);
 
             if (sendPacket)
             {
