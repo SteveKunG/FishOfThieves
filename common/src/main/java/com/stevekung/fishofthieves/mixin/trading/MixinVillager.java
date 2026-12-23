@@ -1,6 +1,7 @@
 package com.stevekung.fishofthieves.mixin.trading;
 
-import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.item.trade.TreasuredFishMapForEmeralds;
@@ -11,8 +12,6 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.trading.MerchantOffer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Villager.class)
 public abstract class MixinVillager extends AbstractVillager
@@ -22,8 +21,8 @@ public abstract class MixinVillager extends AbstractVillager
         super(null, null);
     }
 
-    @Inject(method = { "restock", "catchUpDemand" }, cancellable = true, at = @At(value = "INVOKE", target = "net/minecraft/world/item/trading/MerchantOffer.resetUses()V"))
-    private void fishofthieves$treasuredFishMapRestock(CallbackInfo info, @Local MerchantOffer merchantOffer)
+    @WrapOperation(method = { "restock", "catchUpDemand" }, at = @At(value = "INVOKE", target = "net/minecraft/world/item/trading/MerchantOffer.resetUses()V"))
+    private void fishofthieves$treasuredFishMapRestock(MerchantOffer merchantOffer, Operation<Void> operation)
     {
         var treasuredFishOffer = (TreasuredFishMapRestock) merchantOffer;
         var isTreasuredFishMap = treasuredFishOffer.fishofthieves$isTreasuredFishMap();
@@ -43,8 +42,9 @@ public abstract class MixinVillager extends AbstractVillager
             {
                 // Do not reset uses until new treasured fish location is available
                 FishOfThieves.LOGGER.debug("Villager {} at {} cannot restock due to no suitable locations for shoal", this, posString);
-                info.cancel();
+                return;
             }
         }
+        operation.call(merchantOffer);
     }
 }
