@@ -92,8 +92,9 @@ public class BattlegillAi
                         Pair.of(new FollowFlockLeader(1.25f), 3),
                         Pair.of(new FishBreaching<>(AbstractThievesFishAi.TIME_BETWEEN_BREACH, 0.2F, 0.12f), 4)
                 ))),
-                Pair.of(2, new StartAttackingIgnoreFlockLeader<>(BattlegillAi::findNearestValidAttackTarget)),
-                Pair.of(3, new GateBehavior<>(Map.of(MemoryModuleType.WALK_TARGET, MemoryStatus.VALUE_ABSENT), Set.of(), GateBehavior.OrderPolicy.ORDERED, GateBehavior.RunningPolicy.TRY_ALL, List.of(
+                Pair.of(2, new StartAttackingIgnoreFlockLeader<>(fish -> FishOfThieves.CONFIG.general.neutralFishBehavior, BattlegillAi::findNearestValidAttackTarget)),
+                Pair.of(3, new MergeOtherFlock()),
+                Pair.of(4, new GateBehavior<>(Map.of(MemoryModuleType.WALK_TARGET, MemoryStatus.VALUE_ABSENT), Set.of(), GateBehavior.OrderPolicy.ORDERED, GateBehavior.RunningPolicy.TRY_ALL, List.of(
                         Pair.of(RandomStroll.swim(1.0F), 2),
                         Pair.of(SetWalkTargetFromLookTarget.create(0.5F, 3), 3),
                         Pair.of(BehaviorBuilder.triggerIf(Entity::isInWaterOrBubble), 5))))));
@@ -102,7 +103,7 @@ public class BattlegillAi
     private static void initFightActivity(Brain<Battlegill> brain)
     {
         brain.addActivityAndRemoveMemoryWhenStopped(Activity.FIGHT, 0, ImmutableList.of(
-                StopAttackingIfTargetInvalid.create(livingEntity -> false, (mob, livingEntity) -> livingEntity.getBrain().setMemory(FOTMemoryModuleTypes.FOLLOW_FLOCK_COOLDOWN_TICKS, CreateFishFlock.nextStartTick(livingEntity.getRandom(), 200)), true),
+                StopAttackingIfTargetInvalid.create(livingEntity -> false, (mob, livingEntity) -> mob.getBrain().setMemory(FOTMemoryModuleTypes.FOLLOW_FLOCK_COOLDOWN_TICKS, CreateFishFlock.nextStartTick(mob.getRandom(), 200)), true),
                 SetWalkTargetFromAttackTargetIfTargetOutOfReach.create(1.25f),
                 MeleeAttack.create(20)), MemoryModuleType.ATTACK_TARGET);
     }

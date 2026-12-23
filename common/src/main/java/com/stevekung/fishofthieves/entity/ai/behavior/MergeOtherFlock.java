@@ -70,24 +70,21 @@ public class MergeOtherFlock extends Behavior<AbstractSchoolingThievesFish>
                     follower.getBrain().setMemory(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK, true);
                     // set leader to this
                     follower.getBrain().setMemory(FOTMemoryModuleTypes.FLOCK_LEADER, owner);
-                    // increased this schoolSize by 1
-                    owner.addFollower();
-                    // add a follower to this
-                    brain.getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).orElse(Collections.emptyList()).add(follower);
+                    // add a follower to this and increase schoolSize by 1
+                    owner.addFollower(follower);
                 }));
 
-                // reset nearest leader schoolSize to 1
+                // reset nearest leader schoolSize to 1 and forget its followers
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.SCHOOL_SIZE, 1);
+                nearestLeader.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS);
                 // set new leader to this
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.FLOCK_LEADER, owner);
                 // set is follower flag
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER, true);
                 // set a flag that already merged from the other flock
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK, true);
-                // increased this schoolSize by 1
-                owner.addFollower();
-                // add a follower to this
-                brain.getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).orElse(Collections.emptyList()).add(nearestLeader);
+                // add a follower to this and increase schoolSize by 1
+                owner.addFollower(nearestLeader);
                 // erase is flock leader memory
                 nearestLeader.getBrain().eraseMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER);
             }

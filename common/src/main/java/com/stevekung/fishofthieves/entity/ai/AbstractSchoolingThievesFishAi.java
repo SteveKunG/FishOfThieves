@@ -45,6 +45,7 @@ public class AbstractSchoolingThievesFishAi
         fish.getBrain().eraseMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER);
         fish.getBrain().eraseMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER);
         fish.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_LEADER);
+        fish.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS);
         fish.getBrain().eraseMemory(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK);
     }
 
@@ -137,10 +138,8 @@ public class AbstractSchoolingThievesFishAi
 
         if (fish.isFollower() && fish.hasLeader())
         {
-            fish.getLeader().removeFollower();
+            fish.stopFollowing();
             brain.setMemory(FOTMemoryModuleTypes.FOLLOW_FLOCK_COOLDOWN_TICKS, CreateFishFlock.nextStartTick(fish.getRandom(), 1200));
-            brain.eraseMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER);
-            brain.eraseMemory(FOTMemoryModuleTypes.FLOCK_LEADER);
         }
     }
 }

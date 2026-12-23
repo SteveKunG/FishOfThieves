@@ -45,6 +45,7 @@ public class Devilfish extends AbstractSchoolingThievesFish<DevilfishVariant>
             FOTSensorTypes.NEAREST_SCHOOLING_THIEVES_FISH,
             FOTSensorTypes.GRUBS_THIEVES_FISH_TEMPTATIONS,
             FOTSensorTypes.NEAREST_MAGMA_BLOCK,
+            FOTSensorTypes.NEAREST_FLOCK_LEADER,
             FOTSensorTypes.DEVILFISH_ATTACKABLES
     );
     private static final List<MemoryModuleType<?>> MEMORY_TYPES = List.of(
@@ -67,8 +68,13 @@ public class Devilfish extends AbstractSchoolingThievesFish<DevilfishVariant>
             // Follow Flock AI
             FOTMemoryModuleTypes.SCHOOL_SIZE,
             FOTMemoryModuleTypes.FLOCK_LEADER,
+            FOTMemoryModuleTypes.IS_FLOCK_LEADER,
+            FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER,
+            FOTMemoryModuleTypes.FLOCK_FOLLOWERS,
+            FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK,
             FOTMemoryModuleTypes.NEAREST_VISIBLE_SCHOOLING_THIEVES_FISH,
             FOTMemoryModuleTypes.FOLLOW_FLOCK_COOLDOWN_TICKS,
+            FOTMemoryModuleTypes.NEAREST_VISIBLE_FLOCK_LEADER,
 
             // Tempting AI
             MemoryModuleType.TEMPTATION_COOLDOWN_TICKS,
