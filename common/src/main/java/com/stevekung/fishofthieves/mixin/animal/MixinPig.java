@@ -21,10 +21,22 @@ public class MixinPig
     @Unique
     private static boolean MODIFIED;
 
+    @Inject(method = "registerGoals", at = @At("HEAD"))
+    private void fishofthieves$addFoodsBeforeGoals(CallbackInfo info)
+    {
+        addFoods();
+    }
+
     @Inject(method = "<init>*", at = @At("TAIL"))
     private void fishofthieves$addFoods(CallbackInfo info)
     {
-        // Modifying tempt items right after creating this entity instance
+        addFoods();
+    }
+
+    @Unique
+    private static void addFoods()
+    {
+        // Modifying tempt items when creating the first entity instance
         // This fixes compatibility with other mods. Entity food item tag doesn't exist in this version yet, so I had no choice...
         if (!MODIFIED)
         {
