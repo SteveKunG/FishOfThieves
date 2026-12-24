@@ -6,7 +6,6 @@ import com.stevekung.fishofthieves.feature.blockpredicates.BlockBrightnessPredic
 import com.stevekung.fishofthieves.feature.blockpredicates.SeeSkyPredicate;
 import com.stevekung.fishofthieves.feature.placement.ContinentsFilter;
 import com.stevekung.fishofthieves.feature.placement.VegetationFilter;
-
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;

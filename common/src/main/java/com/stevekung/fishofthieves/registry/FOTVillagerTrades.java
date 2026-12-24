@@ -1,13 +1,9 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.List;
-import java.util.Optional;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.item.FOTMobBucketItem;
 import com.stevekung.fishofthieves.loot.function.TreasuredFishMapFunction;
-
 import net.minecraft.advancements.criterion.DataComponentMatchers;
 import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.core.component.DataComponents;
@@ -23,6 +19,9 @@ import net.minecraft.world.item.trading.VillagerTrades;
 import net.minecraft.world.level.storage.loot.functions.DiscardItem;
 import net.minecraft.world.level.storage.loot.functions.FilteredFunction;
 import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
+
+import java.util.List;
+import java.util.Optional;
 
 public class FOTVillagerTrades
 {

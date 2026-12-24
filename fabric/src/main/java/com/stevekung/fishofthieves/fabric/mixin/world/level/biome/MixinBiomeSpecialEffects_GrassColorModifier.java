@@ -1,11 +1,9 @@
 package com.stevekung.fishofthieves.fabric.mixin.world.level.biome;
 
+import com.stevekung.fishofthieves.registry.FOTGrassColorModifier;
+import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-
-import com.stevekung.fishofthieves.registry.FOTGrassColorModifier;
-
-import net.minecraft.world.level.biome.BiomeSpecialEffects;
 
 @Mixin(BiomeSpecialEffects.GrassColorModifier.class)
 public enum MixinBiomeSpecialEffects_GrassColorModifier

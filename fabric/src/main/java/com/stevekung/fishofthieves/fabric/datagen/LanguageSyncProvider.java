@@ -1,17 +1,16 @@
 package com.stevekung.fishofthieves.fabric.datagen;
 
+import com.stevekung.fishofthieves.FishOfThieves;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.LinkedHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.regex.Pattern;
-
-import com.stevekung.fishofthieves.FishOfThieves;
-
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataProvider;
 
 public class LanguageSyncProvider implements DataProvider
 {

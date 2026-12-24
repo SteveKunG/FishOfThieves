@@ -1,13 +1,11 @@
 package com.stevekung.fishofthieves.mixin.datafix;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.mojang.serialization.Dynamic;
+import net.minecraft.util.datafix.fixes.GameRuleRegistryFix;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.mojang.serialization.Dynamic;
-
-import net.minecraft.util.datafix.fixes.GameRuleRegistryFix;
 
 @Mixin(GameRuleRegistryFix.class)
 public class MixinGameRuleRegistryFix

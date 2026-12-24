@@ -1,11 +1,6 @@
 package com.stevekung.fishofthieves.block;
 
-import java.util.Optional;
-
-import org.jspecify.annotations.Nullable;
-
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,6 +27,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
+
+import java.util.Optional;
 
 public class ShoalBlock extends Block implements BucketPickup
 {

@@ -1,16 +1,14 @@
 package com.stevekung.fishofthieves.mixin.client.renderer;
 
+import com.stevekung.fishofthieves.FishOfThieves;
+import com.stevekung.fishofthieves.registry.FOTWoodTypes;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.registry.FOTWoodTypes;
-
-import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.resources.model.sprite.SpriteId;
-import net.minecraft.world.level.block.state.properties.WoodType;
 
 @Mixin(Sheets.class)
 public class MixinSheets

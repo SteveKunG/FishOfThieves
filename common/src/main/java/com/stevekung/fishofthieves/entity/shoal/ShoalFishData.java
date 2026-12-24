@@ -1,13 +1,12 @@
 package com.stevekung.fishofthieves.entity.shoal;
 
-import java.util.List;
-import java.util.UUID;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
+
+import java.util.List;
+import java.util.UUID;
 
 public record ShoalFishData(String id, UUID uuid, CompoundTag data)
 {

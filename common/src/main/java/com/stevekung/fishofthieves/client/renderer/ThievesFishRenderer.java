@@ -1,7 +1,5 @@
 package com.stevekung.fishofthieves.client.renderer;
 
-import java.util.function.Consumer;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.stevekung.fishofthieves.client.model.HeadphoneModel;
@@ -11,7 +9,6 @@ import com.stevekung.fishofthieves.client.renderer.entity.state.ThievesFishRende
 import com.stevekung.fishofthieves.entity.ThievesFish;
 import com.stevekung.fishofthieves.entity.VariantHolder;
 import com.stevekung.fishofthieves.entity.variant.AbstractFishVariant;
-
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -21,6 +18,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.fish.AbstractFish;
+
+import java.util.function.Consumer;
 
 public abstract class ThievesFishRenderer<V extends AbstractFishVariant, S extends ThievesFishRenderState, T extends AbstractFish & ThievesFish<V> & VariantHolder<Holder<V>>, M extends EntityModel<S> & HeadphoneModel.Scaleable<S>> extends MobRenderer<T, S, M>
 {

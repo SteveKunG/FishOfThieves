@@ -1,12 +1,11 @@
 package com.stevekung.fishofthieves.mixin.client.accessor;
 
-import java.util.Set;
-
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelLayers;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.model.geom.ModelLayers;
+import java.util.Set;
 
 @Mixin(ModelLayers.class)
 public interface ModelLayersAccessor

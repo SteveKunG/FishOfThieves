@@ -1,22 +1,20 @@
 package com.stevekung.fishofthieves.mixin.entity;
 
+import com.llamalad7.mixinextras.sugar.Local;
+import com.stevekung.fishofthieves.block.PomegranatePlantBlock;
+import com.stevekung.fishofthieves.block.TallPomegranatePlantBlock;
+import com.stevekung.fishofthieves.registry.FOTBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
+import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.llamalad7.mixinextras.sugar.Local;
-import com.stevekung.fishofthieves.block.PomegranatePlantBlock;
-import com.stevekung.fishofthieves.block.TallPomegranatePlantBlock;
-import com.stevekung.fishofthieves.registry.FOTBlocks;
-
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
-import net.minecraft.world.entity.animal.fox.Fox;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.state.BlockState;
 
 @Mixin(Fox.class)
 public class MixinFox

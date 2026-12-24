@@ -1,11 +1,10 @@
 package com.stevekung.fishofthieves.fabric.datagen.client;
 
-import java.util.Optional;
-
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.TextureSlot;
+
+import java.util.Optional;
 
 public class FOTModelTemplates
 {

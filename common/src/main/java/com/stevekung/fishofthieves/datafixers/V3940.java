@@ -1,12 +1,11 @@
 package com.stevekung.fishofthieves.datafixers;
 
-import java.util.Map;
-import java.util.function.Supplier;
-
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.templates.TypeTemplate;
-
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
+
+import java.util.Map;
+import java.util.function.Supplier;
 
 public class V3940 extends NamespacedSchema
 {
