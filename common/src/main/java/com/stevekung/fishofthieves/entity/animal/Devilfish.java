@@ -1,15 +1,10 @@
 package com.stevekung.fishofthieves.entity.animal;
 
-import java.util.List;
-
-import org.jspecify.annotations.Nullable;
-
 import com.stevekung.fishofthieves.entity.AbstractSchoolingThievesFish;
 import com.stevekung.fishofthieves.entity.ai.DevilfishAi;
 import com.stevekung.fishofthieves.entity.variant.DevilfishVariant;
 import com.stevekung.fishofthieves.registry.*;
 import com.stevekung.fishofthieves.registry.variant.DevilfishVariants;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -34,6 +29,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class Devilfish extends AbstractSchoolingThievesFish<DevilfishVariant>
 {

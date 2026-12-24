@@ -1,8 +1,5 @@
 package com.stevekung.fishofthieves.utils;
 
-import java.util.Optional;
-import java.util.function.Predicate;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
@@ -12,6 +9,9 @@ import net.minecraft.world.level.biome.OverworldBiomeBuilder;
 import net.minecraft.world.level.levelgen.NoiseRouterData;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.structure.Structure;
+
+import java.util.Optional;
+import java.util.function.Predicate;
 
 public final class TerrainUtils
 {

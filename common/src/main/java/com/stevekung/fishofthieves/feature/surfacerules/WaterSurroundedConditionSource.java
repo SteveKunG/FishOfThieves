@@ -2,7 +2,6 @@ package com.stevekung.fishofthieves.feature.surfacerules;
 
 import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.mixin.accessor.MaterialRuleContextAccessor;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;

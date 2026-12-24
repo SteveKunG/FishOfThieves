@@ -1,18 +1,17 @@
 package com.stevekung.fishofthieves.shoal;
 
-import java.util.function.Predicate;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.registry.FOTBiomes;
 import com.stevekung.fishofthieves.utils.Continentalness;
 import com.stevekung.fishofthieves.utils.TerrainUtils;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.biome.Biomes;
+
+import java.util.function.Predicate;
 
 public enum ShoalChance
 {

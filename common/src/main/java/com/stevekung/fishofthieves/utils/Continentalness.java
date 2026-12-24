@@ -1,14 +1,13 @@
 package com.stevekung.fishofthieves.utils;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.util.StringRepresentable;
+
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
-import com.mojang.serialization.Codec;
-
-import net.minecraft.util.StringRepresentable;
 
 public enum Continentalness implements StringRepresentable
 {

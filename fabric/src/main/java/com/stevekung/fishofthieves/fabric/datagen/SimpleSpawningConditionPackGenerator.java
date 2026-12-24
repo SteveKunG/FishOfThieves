@@ -1,11 +1,8 @@
 package com.stevekung.fishofthieves.fabric.datagen;
 
-import java.util.concurrent.CompletableFuture;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.registry.FOTRegistries;
 import com.stevekung.fishofthieves.registry.variant.*;
-
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -15,6 +12,8 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.metadata.PackMetadataGenerator;
 import net.minecraft.data.registries.RegistryPatchGenerator;
 import net.minecraft.network.chat.Component;
+
+import java.util.concurrent.CompletableFuture;
 
 public class SimpleSpawningConditionPackGenerator implements DataGeneratorEntrypoint
 {

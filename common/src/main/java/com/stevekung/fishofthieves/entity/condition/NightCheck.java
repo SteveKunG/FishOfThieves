@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.entity.condition;
 
 import com.mojang.serialization.MapCodec;
-
 import net.minecraft.world.entity.variant.SpawnCondition;
 import net.minecraft.world.entity.variant.SpawnContext;
 

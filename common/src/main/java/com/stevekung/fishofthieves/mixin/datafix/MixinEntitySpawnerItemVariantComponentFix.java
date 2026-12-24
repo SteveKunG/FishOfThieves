@@ -1,19 +1,17 @@
 package com.stevekung.fishofthieves.mixin.datafix;
 
-import java.util.Map;
-
+import com.mojang.datafixers.OpticFinder;
+import com.mojang.datafixers.Typed;
+import com.mojang.datafixers.util.Pair;
+import com.mojang.serialization.Dynamic;
+import net.minecraft.util.datafix.fixes.EntitySpawnerItemVariantComponentFix;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.mojang.datafixers.OpticFinder;
-import com.mojang.datafixers.Typed;
-import com.mojang.datafixers.util.Pair;
-import com.mojang.serialization.Dynamic;
-
-import net.minecraft.util.datafix.fixes.EntitySpawnerItemVariantComponentFix;
+import java.util.Map;
 
 @Mixin(EntitySpawnerItemVariantComponentFix.class)
 public class MixinEntitySpawnerItemVariantComponentFix

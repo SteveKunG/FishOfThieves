@@ -1,10 +1,7 @@
 package com.stevekung.fishofthieves.client.renderer.debug;
 
-import java.util.Comparator;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.registry.FOTDebugSubscriptions;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.debug.DebugRenderer;
@@ -14,6 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.debug.DebugValueAccess;
 import net.minecraft.world.phys.AABB;
+
+import java.util.Comparator;
 
 public record StructureCenterPosDebugRenderer(Minecraft minecraft) implements DebugRenderer.SimpleDebugRenderer
 {

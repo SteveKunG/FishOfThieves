@@ -1,13 +1,10 @@
 package com.stevekung.fishofthieves.neoforge.world;
 
-import java.util.Set;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.registry.FOTEntities;
 import com.stevekung.fishofthieves.registry.FOTFeatures;
 import com.stevekung.fishofthieves.registry.FOTPlacements;
 import com.stevekung.fishofthieves.registry.FOTTags;
-
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +26,8 @@ import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import java.util.Set;
 
 @EventBusSubscriber(modid = FishOfThieves.MOD_ID)
 public class FOTBiomeModifiers

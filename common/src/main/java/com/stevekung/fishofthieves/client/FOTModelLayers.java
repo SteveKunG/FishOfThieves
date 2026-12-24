@@ -2,7 +2,6 @@ package com.stevekung.fishofthieves.client;
 
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.mixin.client.accessor.ModelLayersAccessor;
-
 import net.minecraft.client.model.geom.ModelLayerLocation;
 
 public class FOTModelLayers

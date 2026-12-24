@@ -1,15 +1,10 @@
 package com.stevekung.fishofthieves.structure;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.IntStream;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.registry.FOTStructures;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Mirror;
@@ -20,6 +15,10 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.IntStream;
 
 public class GuardianFruitTreeStructure extends Structure
 {

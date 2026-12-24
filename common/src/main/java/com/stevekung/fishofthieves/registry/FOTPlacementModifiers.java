@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.feature.placement.ContinentsFilter;
 import com.stevekung.fishofthieves.feature.placement.VegetationFilter;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;

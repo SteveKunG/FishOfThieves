@@ -1,16 +1,14 @@
 package com.stevekung.fishofthieves.network;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.shoal.ShoalFishData;
-
+import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-import io.netty.buffer.ByteBuf;
+import java.util.ArrayList;
+import java.util.List;
 
 public record SyncClientShoalFishPacket(int entityId, List<ShoalFishData> shoalFishData, boolean forcedUpdate) implements CustomPacketPayload
 {

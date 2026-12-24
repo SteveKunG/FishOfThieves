@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.feature.placement;
 
 import com.stevekung.fishofthieves.mixin.accessor.RandomStateAccessor;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.FloatProvider;

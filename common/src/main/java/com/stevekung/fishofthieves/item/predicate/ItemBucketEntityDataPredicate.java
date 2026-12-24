@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.item.predicate;
 
 import com.mojang.serialization.Codec;
-
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
 

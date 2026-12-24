@@ -1,12 +1,10 @@
 package com.stevekung.fishofthieves.mixin.level.levelgen;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-
 import com.stevekung.fishofthieves.levelgen.MaterialRuleContextExtender;
-
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(MaterialRuleContext.class)
 public class MixinMaterialRuleContext implements MaterialRuleContextExtender

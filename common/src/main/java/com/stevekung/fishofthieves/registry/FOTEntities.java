@@ -1,12 +1,8 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.function.Function;
-import java.util.function.Supplier;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.animal.*;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +17,9 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class FOTEntities
 {

@@ -3,7 +3,6 @@ package com.stevekung.fishofthieves.client.renderer.entity.layers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.stevekung.fishofthieves.client.model.WreckerModel;
 import com.stevekung.fishofthieves.client.renderer.entity.state.WreckerRenderState;
-
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;

@@ -1,14 +1,12 @@
 package com.stevekung.fishofthieves.mixin.client.entity;
 
+import com.stevekung.fishofthieves.client.entity.FishPlaqueDisplay;
+import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import com.stevekung.fishofthieves.client.entity.FishPlaqueDisplay;
-
-import net.minecraft.world.entity.Entity;
 
 @Mixin(Entity.class)
 public class MixinEntity implements FishPlaqueDisplay
