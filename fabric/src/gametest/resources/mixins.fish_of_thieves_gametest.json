@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.stevekung.fishofthieves.fabric.gametest.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MixinGameTestServer",
+    "MixinTestCommand_TestSummaryDisplayer",
+    "accessor.MultipleTestTrackerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

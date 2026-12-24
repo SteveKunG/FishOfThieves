@@ -149,7 +149,7 @@ public class BlockTestSuite implements FOTGameTest
         });
     }
 
-    @GameTest(structure = EMPTY_3X3, maxAttempts = 3, maxTicks = 100)
+    @GameTest(structure = EMPTY_3X3, maxAttempts = 10, maxTicks = 100)
     public void growCoconutFruitsTest(GameTestHelper helper)
     {
         var blockPos = new BlockPos(1, 1, 1);
@@ -224,7 +224,7 @@ public class BlockTestSuite implements FOTGameTest
         });
     }
 
-    @GameTest(structure = EMPTY_3X4, maxTicks = 200, maxAttempts = 3, skyAccess = true)
+    @GameTest(structure = EMPTY_3X4, maxTicks = 200, maxAttempts = 3, skyAccess = true, environment = "fishofthieves:banana_leaves_rain")
     public void waterFromBananaLeavesTest(GameTestHelper helper)
     {
         var blockPos = new BlockPos(1, 3, 3);

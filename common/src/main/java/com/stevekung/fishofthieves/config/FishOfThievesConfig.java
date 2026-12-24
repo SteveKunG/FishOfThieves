@@ -362,7 +362,7 @@ public class FishOfThievesConfig
                                 () -> HANDLER.instance().shoal.chance,
                                 val -> HANDLER.instance().shoal.chance = val
                         )
-                        .controller(IntegerFieldControllerBuilder::create)
+                        .controller(opt -> IntegerFieldControllerBuilder.create(opt).min(1))
                         .build()
                 )
                 .option(Option.<Integer>createBuilder()
@@ -373,7 +373,7 @@ public class FishOfThievesConfig
                                 () -> HANDLER.instance().shoal.chanceRaining,
                                 val -> HANDLER.instance().shoal.chanceRaining = val
                         )
-                        .controller(IntegerFieldControllerBuilder::create)
+                        .controller(opt -> IntegerFieldControllerBuilder.create(opt).min(1))
                         .build()
                 )
                 .option(Option.<Integer>createBuilder()
@@ -524,19 +524,19 @@ public class FishOfThievesConfig
     }
 
     @SerialEntry
-    public General general = new General();
+    public final General general = new General();
 
     @SerialEntry
-    public Biome biome = new Biome();
+    public final Biome biome = new Biome();
 
     @SerialEntry
-    public SpawnRate spawnRate = new SpawnRate();
+    public final SpawnRate spawnRate = new SpawnRate();
 
     @SerialEntry
-    public Shoal shoal = new Shoal();
+    public final Shoal shoal = new Shoal();
 
     @SerialEntry
-    public Debug debug = new Debug();
+    public final Debug debug = new Debug();
 
     public static class General
     {
@@ -556,19 +556,19 @@ public class FishOfThievesConfig
         public boolean enableWormsAttachedHook = true;
 
         @SerialEntry
-        public boolean neutralFishBehavior = false;
+        public boolean neutralFishBehavior;
 
         @SerialEntry
-        public boolean enableFishItemDropWithVariant = false;
+        public boolean enableFishItemDropWithVariant;
 
         @SerialEntry
-        public boolean displayAllFishVariantInCreativeTab = false;
+        public boolean displayAllFishVariantInCreativeTab;
 
         @SerialEntry
-        public boolean displayTrophySpawnEggInCreativeTab = false;
+        public boolean displayTrophySpawnEggInCreativeTab;
 
         @SerialEntry
-        public boolean displayTrophyBucketInCreativeTab = false;
+        public boolean displayTrophyBucketInCreativeTab;
     }
 
     public static class Biome
@@ -589,7 +589,7 @@ public class FishOfThievesConfig
         public float trophyProbability = 0.15F;
 
         @SerialEntry
-        public FishWeight fishWeight = new FishWeight();
+        public final FishWeight fishWeight = new FishWeight();
 
         public static class FishWeight
         {
@@ -640,7 +640,7 @@ public class FishOfThievesConfig
         public int maxLifetimeDay = 3;
 
         @SerialEntry
-        public Weight weight = new Weight();
+        public final Weight weight = new Weight();
 
         public static class Weight
         {
@@ -676,6 +676,6 @@ public class FishOfThievesConfig
         public int structureCenterPosRangeLimit = 64;
 
         @SerialEntry
-        public boolean spawnBeaconAtShoal = false;
+        public boolean spawnBeaconAtShoal;
     }
 }

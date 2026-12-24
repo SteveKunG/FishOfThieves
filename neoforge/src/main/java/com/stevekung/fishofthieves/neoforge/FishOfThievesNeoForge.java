@@ -101,7 +101,6 @@ public class FishOfThievesNeoForge
         event.register(Registries.SPAWN_CONDITION_TYPE, _ -> FOTSpawnConditions.init());
         event.register(Registries.DATA_COMPONENT_TYPE, _ -> FOTDataComponentTypes.init());
         event.register(Registries.PLACEMENT_MODIFIER_TYPE, _ -> FOTPlacementModifiers.init());
-        event.register(Registries.MATERIAL_CONDITION, _ -> FOTSurfaceRuleConditionSources.init());
         event.register(Registries.DEBUG_SUBSCRIPTION, _ -> FOTDebugSubscriptions.init());
         event.register(Registries.POINT_OF_INTEREST_TYPE, _ -> FOTPoiTypes.init());
         event.register(Registries.MAP_DECORATION_TYPE, _ -> FOTMapDecorationTypes.init());

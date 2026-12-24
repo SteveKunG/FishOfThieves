@@ -101,7 +101,6 @@ public class FishOfThievesFabric implements ModInitializer
         FOTSpawnConditions.init();
         FOTMobEffects.init();
         FOTPlacementModifiers.init();
-        FOTSurfaceRuleConditionSources.init();
         FOTEnvironmentAttributes.init();
         FOTDebugSubscriptions.init();
         FOTPoiTypes.init();
@@ -190,7 +189,7 @@ public class FishOfThievesFabric implements ModInitializer
             {
                 return;
             }
-            FOTPlatform.syncClientShoalFish(shoal, false);
+            FOTPlatform.sendShoalFish(shoal, context.player());
         });
     }
 
