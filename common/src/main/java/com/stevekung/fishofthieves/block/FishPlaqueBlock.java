@@ -224,6 +224,11 @@ public class FishPlaqueBlock extends BaseEntityBlock implements SimpleWaterlogge
                     {
                         var entityToSave = ((BucketableEntityType<?>) entityType).fishofthieves$spawnByBucket(serverLevel, itemStack, null, EntitySpawnReason.BUCKET);
 
+                        if (entityToSave == null)
+                        {
+                            return InteractionResult.PASS;
+                        }
+
                         // Load entity data from bucket then merge into the main tag
                         if (entityToSave instanceof Bucketable bucketable)
                         {
@@ -421,6 +426,12 @@ public class FishPlaqueBlock extends BaseEntityBlock implements SimpleWaterlogge
         if (blockEntity instanceof FishPlaqueBlockEntity fishPlaque && fishPlaque.hasPlaqueData())
         {
             var entity = FishPlaqueBlockEntity.createEntity(fishPlaque, level);
+
+            if (entity == null)
+            {
+                return;
+            }
+
             var direction = state.getValue(FACING);
             var random = level.getRandom().nextDouble() * 0.1 + 0.2;
 

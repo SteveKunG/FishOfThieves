@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -38,9 +39,6 @@ public abstract class MixinFishingHook extends Projectile implements FishingHook
     @Unique
     private boolean isCreative;
 
-    @Unique
-    private boolean saved;
-
     @Shadow
     abstract Player getPlayerOwner();
 
@@ -52,14 +50,20 @@ public abstract class MixinFishingHook extends Projectile implements FishingHook
     @Override
     public boolean save(ValueOutput output)
     {
-        if (!this.isCreative && !this.saved && this.level() instanceof ServerLevel serverLevel && !this.baitStack.isEmpty())
+        if (!this.isCreative && this.level() instanceof ServerLevel serverLevel)
         {
-            var baitPreserveSavedData = serverLevel.getBaitPreserve();
-            baitPreserveSavedData.getBaitStorage().putIfAbsent(this.position(), this.baitStack);
-            baitPreserveSavedData.setDirty();
-            this.saved = true;
+            serverLevel.getBaitPreserve().saveBait(FishingHook.class.cast(this), this.baitStack);
         }
         return super.save(output);
+    }
+
+    @Inject(method = "remove", at = @At("HEAD"))
+    private void fishofthieves$forgetSavedBait(Entity.RemovalReason reason, CallbackInfo info)
+    {
+        if (this.level() instanceof ServerLevel serverLevel)
+        {
+            serverLevel.getBaitPreserve().removeBait(FishingHook.class.cast(this));
+        }
     }
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "net/minecraft/world/entity/projectile/FishingHook.discard()V"))
@@ -165,8 +169,8 @@ public abstract class MixinFishingHook extends Projectile implements FishingHook
 
         if (player != null && !this.baitStack.isEmpty() && !player.getAbilities().instabuild)
         {
-            this.baitStack.shrink(1);
             player.awardStat(Stats.ITEM_USED.get(this.baitStack.getItem()));
+            this.baitStack.shrink(1);
 
             if (sendPacket)
             {
@@ -178,16 +182,12 @@ public abstract class MixinFishingHook extends Projectile implements FishingHook
     @Unique
     private void dropBait()
     {
-        if (!this.isCreative && this.level() instanceof ServerLevel serverLevel)
+        if (!this.isCreative && !this.baitStack.isEmpty() && !this.level().isClientSide())
         {
             var vec3 = Vec3.atLowerCornerWithOffset(this.blockPosition(), 0.5, 0.25, 0.5).offsetRandom(this.random, 0.3F);
             var itemEntity = new ItemEntity(this.level(), vec3.x(), vec3.y(), vec3.z(), this.baitStack);
             itemEntity.setDefaultPickUpDelay();
             this.level().addFreshEntity(itemEntity);
-
-            var baitPreserveSavedData = serverLevel.getBaitPreserve();
-            baitPreserveSavedData.getBaitStorage().remove(this.position());
-            baitPreserveSavedData.setDirty();
         }
     }
 }

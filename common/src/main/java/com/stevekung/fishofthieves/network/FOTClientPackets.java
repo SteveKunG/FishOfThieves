@@ -1,13 +1,12 @@
 package com.stevekung.fishofthieves.network;
 
-import java.util.List;
-
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.entity.shoal.ShoalFishData;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
 
 public class FOTClientPackets
 {

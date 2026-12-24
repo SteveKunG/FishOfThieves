@@ -1,13 +1,12 @@
 package com.stevekung.fishofthieves.entity.condition;
 
-import java.util.Optional;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.minecraft.world.entity.variant.SpawnCondition;
 import net.minecraft.world.entity.variant.SpawnContext;
+
+import java.util.Optional;
 
 public record RainingCheck(Optional<Boolean> thundering) implements SpawnCondition
 {
@@ -23,7 +22,7 @@ public record RainingCheck(Optional<Boolean> thundering) implements SpawnConditi
     public boolean test(SpawnContext context)
     {
         var level = context.level().getLevel();
-        return level.isRaining() || this.thundering.isPresent() && this.thundering.get() == level.isThundering();
+        return level.isRaining() && (this.thundering.isEmpty() || this.thundering.get() == level.isThundering());
     }
 
     public static RainingCheck.Builder raining()

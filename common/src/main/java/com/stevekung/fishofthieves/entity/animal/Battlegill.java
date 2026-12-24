@@ -1,16 +1,11 @@
 package com.stevekung.fishofthieves.entity.animal;
 
-import java.util.List;
-
-import org.jspecify.annotations.Nullable;
-
 import com.stevekung.fishofthieves.entity.AbstractSchoolingThievesFish;
 import com.stevekung.fishofthieves.entity.ai.BattlegillAi;
 import com.stevekung.fishofthieves.entity.variant.BattlegillVariant;
 import com.stevekung.fishofthieves.registry.*;
 import com.stevekung.fishofthieves.registry.variant.BattlegillVariants;
 import com.stevekung.fishofthieves.utils.TerrainUtils;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -35,6 +30,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class Battlegill extends AbstractSchoolingThievesFish<BattlegillVariant>
 {
@@ -47,6 +45,7 @@ public class Battlegill extends AbstractSchoolingThievesFish<BattlegillVariant>
             FOTSensorTypes.NEAREST_SCHOOLING_THIEVES_FISH,
             FOTSensorTypes.GRUBS_THIEVES_FISH_TEMPTATIONS,
             FOTSensorTypes.NEAREST_MAGMA_BLOCK,
+            FOTSensorTypes.NEAREST_FLOCK_LEADER,
             FOTSensorTypes.BATTLEGILL_ATTACKABLES
     );
     private static final List<MemoryModuleType<?>> MEMORY_TYPES = List.of(
@@ -69,8 +68,13 @@ public class Battlegill extends AbstractSchoolingThievesFish<BattlegillVariant>
             // Follow Flock AI
             FOTMemoryModuleTypes.SCHOOL_SIZE,
             FOTMemoryModuleTypes.FLOCK_LEADER,
+            FOTMemoryModuleTypes.IS_FLOCK_LEADER,
+            FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER,
+            FOTMemoryModuleTypes.FLOCK_FOLLOWERS,
+            FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK,
             FOTMemoryModuleTypes.NEAREST_VISIBLE_SCHOOLING_THIEVES_FISH,
             FOTMemoryModuleTypes.FOLLOW_FLOCK_COOLDOWN_TICKS,
+            FOTMemoryModuleTypes.NEAREST_VISIBLE_FLOCK_LEADER,
 
             // Tempting AI
             MemoryModuleType.TEMPTATION_COOLDOWN_TICKS,

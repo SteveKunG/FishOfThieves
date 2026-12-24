@@ -1,11 +1,10 @@
 package com.stevekung.fishofthieves.entity.condition;
 
-import java.util.List;
-
 import com.mojang.serialization.MapCodec;
-
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.variant.SpawnCondition;
+
+import java.util.List;
 
 public class AnyConditionCheck extends CompositeSpawnCondition
 {
