@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "MixinGameTestServer",
+    "MixinTestCommand_TestSummaryDisplayer",
     "accessor.MultipleTestTrackerAccessor"
   ],
   "injectors": {
