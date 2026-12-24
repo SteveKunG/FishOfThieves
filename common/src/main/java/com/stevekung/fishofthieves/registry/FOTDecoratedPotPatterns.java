@@ -1,16 +1,15 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.function.BiConsumer;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.references.FOTItemIds;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.DecoratedPotPattern;
+
+import java.util.function.BiConsumer;
 
 public class FOTDecoratedPotPatterns
 {

@@ -1,12 +1,9 @@
 package com.stevekung.fishofthieves.fabric.datagen.provider;
 
-import java.util.concurrent.CompletableFuture;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.references.FOTBlockIds;
 import com.stevekung.fishofthieves.references.FOTBlockItemIds;
 import com.stevekung.fishofthieves.registry.FOTTags;
-
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -15,6 +12,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockIds;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
+
+import java.util.concurrent.CompletableFuture;
 
 public class BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
 {

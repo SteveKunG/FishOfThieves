@@ -1,13 +1,12 @@
 package com.stevekung.fishofthieves.entity;
 
-import org.jspecify.annotations.Nullable;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.PostSpawnProcessor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 public interface BucketableEntityType<T extends Entity>
 {

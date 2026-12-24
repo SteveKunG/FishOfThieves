@@ -1,12 +1,8 @@
 package com.stevekung.fishofthieves.loot.function;
 
-import java.util.List;
-import java.util.function.Consumer;
-
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.item.FOTItem;
-
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -17,6 +13,9 @@ import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+
+import java.util.List;
+import java.util.function.Consumer;
 
 public class FOTLootItem extends LootPoolSingletonContainer
 {

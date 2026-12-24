@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.references;
 
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;

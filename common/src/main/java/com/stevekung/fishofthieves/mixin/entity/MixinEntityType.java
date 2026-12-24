@@ -1,16 +1,14 @@
 package com.stevekung.fishofthieves.mixin.entity;
 
-import org.jspecify.annotations.Nullable;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-
 import com.stevekung.fishofthieves.entity.BucketableEntityType;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(EntityType.class)
 public abstract class MixinEntityType<T extends Entity> implements BucketableEntityType<T>

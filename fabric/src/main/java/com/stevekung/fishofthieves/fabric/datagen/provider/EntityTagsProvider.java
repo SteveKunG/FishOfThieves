@@ -1,13 +1,7 @@
 package com.stevekung.fishofthieves.fabric.datagen.provider;
 
-import java.util.Arrays;
-import java.util.concurrent.CompletableFuture;
-
-import org.apache.commons.lang3.ArrayUtils;
-
 import com.stevekung.fishofthieves.references.FOTEntityTypeIds;
 import com.stevekung.fishofthieves.registry.FOTTags;
-
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -18,6 +12,10 @@ import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypeIds;
+import org.apache.commons.lang3.ArrayUtils;
+
+import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
 
 public class EntityTagsProvider extends FabricTagsProvider.EntityTypeTagsProvider
 {

@@ -1,12 +1,12 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.stream.Stream;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.level.block.Block;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Stream;
 
 public class FOTBlockFamilies
 {

@@ -1,12 +1,8 @@
 package com.stevekung.fishofthieves.fabric.datagen.provider;
 
-import java.util.Arrays;
-import java.util.concurrent.CompletableFuture;
-
 import com.stevekung.fishofthieves.references.FOTBlockItemIds;
 import com.stevekung.fishofthieves.references.FOTItemIds;
 import com.stevekung.fishofthieves.registry.FOTTags;
-
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -17,6 +13,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+
+import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
 
 public class ItemTagsProvider extends FabricTagsProvider.ItemTagsProvider
 {

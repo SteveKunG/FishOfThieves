@@ -1,9 +1,5 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.OptionalInt;
-
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.block.*;
@@ -22,7 +18,6 @@ import com.stevekung.fishofthieves.feature.treedecorators.CoconutDecorator;
 import com.stevekung.fishofthieves.feature.treedecorators.DirectionalAttachedToLeavesDecorator;
 import com.stevekung.fishofthieves.feature.trunkplacers.BananaTrunkPlacer;
 import com.stevekung.fishofthieves.feature.trunkplacers.CoconutTrunkPlacer;
-
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -56,6 +51,10 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.BeehiveDecorato
 import net.minecraft.world.level.levelgen.feature.treedecorators.PlaceOnGroundDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.FancyTrunkPlacer;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.OptionalInt;
 
 public class FOTFeatures
 {

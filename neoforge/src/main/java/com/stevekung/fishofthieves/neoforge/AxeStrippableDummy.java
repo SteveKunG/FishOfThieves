@@ -1,10 +1,9 @@
 package com.stevekung.fishofthieves.neoforge;
 
-import java.util.Map;
-
 import com.stevekung.fishofthieves.registry.FOTBlocks;
-
 import net.minecraft.world.level.block.Block;
+
+import java.util.Map;
 
 public interface AxeStrippableDummy
 {

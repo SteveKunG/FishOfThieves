@@ -1,12 +1,10 @@
 package com.stevekung.fishofthieves.neoforge.mixin.client.compat.aquaculture.accessor;
 
+import com.moulberry.mixinconstraints.annotations.IfModLoaded;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.gen.Accessor;
-
-import com.moulberry.mixinconstraints.annotations.IfModLoaded;
-
-import net.minecraft.world.item.ItemStack;
 
 @Mixin(targets = "com.teammetallurgy.aquaculture.entity.AquaFishingHookEntity", remap = false)
 @Pseudo

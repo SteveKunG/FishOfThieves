@@ -1,18 +1,17 @@
 package com.stevekung.fishofthieves.feature.treedecorators;
 
-import java.util.Collections;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.block.BananaClusterGrowableStemBlock;
 import com.stevekung.fishofthieves.registry.FOTBlocks;
 import com.stevekung.fishofthieves.registry.FOTTreeDecoratorTypes;
-
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.material.Fluids;
+
+import java.util.Collections;
 
 public class BananaDecorator extends TreeDecorator
 {

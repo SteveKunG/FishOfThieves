@@ -1,15 +1,15 @@
 package com.stevekung.fishofthieves.entity.ai.sensing;
 
-import java.util.Comparator;
-import java.util.Set;
-import java.util.stream.Collectors;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.entity.player.Player;
+
+import java.util.Comparator;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class NonCreativePlayerSensor extends Sensor<LivingEntity>
 {

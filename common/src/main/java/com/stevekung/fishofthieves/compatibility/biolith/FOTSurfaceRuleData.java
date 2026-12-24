@@ -4,7 +4,6 @@ import com.stevekung.fishofthieves.feature.surfacerules.BlockStateConditionSourc
 import com.stevekung.fishofthieves.feature.surfacerules.WaterSurroundedConditionSource;
 import com.stevekung.fishofthieves.registry.FOTBiomes;
 import com.stevekung.fishofthieves.registry.FOTNoises;
-
 import net.minecraft.core.HolderGetter;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;

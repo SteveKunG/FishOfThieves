@@ -1,11 +1,10 @@
 package com.stevekung.fishofthieves.mixin.datafix;
 
+import net.minecraft.util.datafix.fixes.BoatSplitFix;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import net.minecraft.util.datafix.fixes.BoatSplitFix;
 
 @Mixin(BoatSplitFix.class)
 public class MixinBoatSplitFix

@@ -1,19 +1,17 @@
 package com.stevekung.fishofthieves.client.item.properties;
 
-import org.jspecify.annotations.Nullable;
-
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.entity.variant.SplashtailVariant;
 import com.stevekung.fishofthieves.registry.FOTDataComponentTypes;
 import com.stevekung.fishofthieves.registry.FOTRegistries;
-
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 public record SplashtailVariantProperty() implements SelectItemModelProperty<ResourceKey<SplashtailVariant>>
 {

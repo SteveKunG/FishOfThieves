@@ -1,12 +1,12 @@
 package com.stevekung.fishofthieves.entity.ai.sensing;
 
-import java.util.function.Predicate;
-
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.NearestVisibleLivingEntitySensor;
 import net.minecraft.world.entity.ai.sensing.Sensor;
+
+import java.util.function.Predicate;
 
 public class FishAttackablesSensor extends NearestVisibleLivingEntitySensor
 {

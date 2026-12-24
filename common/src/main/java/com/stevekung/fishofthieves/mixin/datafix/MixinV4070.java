@@ -1,19 +1,17 @@
 package com.stevekung.fishofthieves.mixin.datafix;
 
-import java.util.Map;
-import java.util.function.Supplier;
-
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.templates.TypeTemplate;
-
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.util.datafix.schemas.V4070;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+import java.util.Map;
+import java.util.function.Supplier;
 
 @Mixin(V4070.class)
 public class MixinV4070

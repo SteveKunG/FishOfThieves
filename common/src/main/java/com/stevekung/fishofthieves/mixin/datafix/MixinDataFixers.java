@@ -1,9 +1,13 @@
 package com.stevekung.fishofthieves.mixin.datafix;
 
-import java.util.Map;
-import java.util.function.BiFunction;
-import java.util.function.UnaryOperator;
-
+import com.google.common.collect.ImmutableMap;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.datafixers.DataFixerBuilder;
+import com.mojang.datafixers.schemas.Schema;
+import com.stevekung.fishofthieves.datafixers.V3940;
+import net.minecraft.util.datafix.DataFixers;
+import net.minecraft.util.datafix.fixes.*;
+import net.minecraft.util.filefix.FileFixerUpper;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -12,15 +16,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.google.common.collect.ImmutableMap;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.datafixers.DataFixerBuilder;
-import com.mojang.datafixers.schemas.Schema;
-import com.stevekung.fishofthieves.datafixers.V3940;
-
-import net.minecraft.util.datafix.DataFixers;
-import net.minecraft.util.datafix.fixes.*;
-import net.minecraft.util.filefix.FileFixerUpper;
+import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.UnaryOperator;
 
 @Mixin(DataFixers.class)
 public class MixinDataFixers
