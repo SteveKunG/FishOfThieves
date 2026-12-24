@@ -224,6 +224,26 @@ public class BlockTestSuite implements FOTGameTest
         });
     }
 
+    @GameTest(structure = EMPTY_5X5)
+    public void fillCoconutFrondsTest(GameTestHelper helper)
+    {
+        // The fill command always goes from west to east, so west facing fronds are placed before their support
+        var supportPos = new BlockPos(4, 2, 2);
+        var level = helper.getLevel();
+        var server = level.getServer();
+        var from = helper.absolutePos(supportPos.west());
+        var to = helper.absolutePos(supportPos.west(4));
+
+        helper.setBlock(supportPos, FOTBlocks.COCONUT_LOG);
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(level).withSuppressedOutput(), "fill %s %s %s %s %s %s fishofthieves:coconut_fronds[facing=west]".formatted(from.getX(), from.getY(), from.getZ(), to.getX(), to.getY(), to.getZ()));
+
+        helper.assertBlockProperty(supportPos.west(), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.STEM);
+        helper.assertBlockProperty(supportPos.west(2), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.MIDDLE);
+        helper.assertBlockProperty(supportPos.west(3), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.MIDDLE);
+        helper.assertBlockProperty(supportPos.west(4), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.TAIL);
+        helper.succeed();
+    }
+
     @GameTest(structure = EMPTY_3X4, maxTicks = 200, maxAttempts = 3, skyAccess = true, environment = "fishofthieves:banana_leaves_rain")
     public void waterFromBananaLeavesTest(GameTestHelper helper)
     {

@@ -113,7 +113,7 @@ public class CoconutFrondsBlock extends HorizontalDirectionalBlock implements Bo
         {
             return Blocks.AIR.defaultBlockState();
         }
-        return state.canSurvive(level, currentPos) ? super.updateShape(this.updatePart(state, level, currentPos), level, scheduledTickAccess, currentPos, direction, neighborPos, neighborState, randomSource) : Blocks.AIR.defaultBlockState();
+        return super.updateShape(this.updatePart(state, level, currentPos), level, scheduledTickAccess, currentPos, direction, neighborPos, neighborState, randomSource);
     }
 
     private boolean isConnected(BlockState other, Direction facing)
