@@ -1,11 +1,9 @@
 package com.stevekung.fishofthieves.mixin.client.renderer.entity.state;
 
+import com.stevekung.fishofthieves.client.renderer.entity.state.LivingEntityRenderStateExtender;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-
-import com.stevekung.fishofthieves.client.renderer.entity.state.LivingEntityRenderStateExtender;
-
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 @Mixin(LivingEntityRenderState.class)
 public class MixinLivingEntityRenderState implements LivingEntityRenderStateExtender
