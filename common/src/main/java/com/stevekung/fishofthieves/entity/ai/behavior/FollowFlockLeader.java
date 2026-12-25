@@ -32,19 +32,20 @@ public class FollowFlockLeader extends Behavior<AbstractFlockFish>
     {
         var brain = entity.getBrain();
 
+        if (!entity.hasLeader())
+        {
+            return false;
+        }
+
         if (brain.hasMemoryValue(MemoryModuleType.IS_PANICKING) || brain.hasMemoryValue(MemoryModuleType.AVOID_TARGET) || brain.hasMemoryValue(MemoryModuleType.ATTACK_TARGET))
         {
             return false;
         }
         else
         {
-            if (entity.hasLeader())
-            {
-                var leader = entity.getLeader();
-                return entity.hasLineOfSight(leader) && (!leader.getBrain().hasMemoryValue(MemoryModuleType.TEMPTING_PLAYER));
-            }
+            var leader = entity.getLeader();
+            return entity.hasLineOfSight(leader) && !leader.getBrain().hasMemoryValue(MemoryModuleType.TEMPTING_PLAYER);
         }
-        return false;
     }
 
     @Override

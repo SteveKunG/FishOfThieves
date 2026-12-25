@@ -1,7 +1,7 @@
 package com.stevekung.fishofthieves.mixin.trading;
 
-import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.item.trade.RestockableVillager;
 import com.stevekung.fishofthieves.item.trade.TreasuredFishMapRestock;
@@ -12,10 +12,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerData;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -29,89 +34,60 @@ public abstract class MixinVillager extends AbstractVillager implements Restocka
         super(null, null);
     }
 
-    @Inject(method = { "restock", "catchUpDemand" }, at = @At(value = "INVOKE", target = "net/minecraft/world/entity/npc/villager/Villager.getOffers()Lnet/minecraft/world/item/trading/MerchantOffers;"))
-    private void fishofthieves$treasuredFishMapRestock(CallbackInfo info, @Share("treasuredMapOfferIndex") LocalIntRef treasuredMapOfferIndexRef)
+    /**
+     * Offers are removed when the profession changes, so the saved map positions must be removed as well
+     */
+    @Inject(method = "setVillagerData", at = @At(value = "FIELD", target = "net/minecraft/world/entity/npc/villager/Villager.offers:Lnet/minecraft/world/item/trading/MerchantOffers;", opcode = Opcodes.PUTFIELD))
+    private void fishofthieves$clearRestockableData(VillagerData villagerData, CallbackInfo info)
     {
-        if (!(this.level() instanceof ServerLevel serverLevel))
-        {
-            return;
-        }
+        this.fishofthieves$getRestockableDataSet().clear();
+    }
 
-        var data = this.fishofthieves$getRestockableDataSet();
-        // Initial value
-        treasuredMapOfferIndexRef.set(-1);
+    @WrapOperation(method = { "restock", "catchUpDemand" }, at = @At(value = "INVOKE", target = "net/minecraft/world/item/trading/MerchantOffer.resetUses()V"))
+    private void fishofthieves$treasuredFishMapRestock(MerchantOffer merchantOffer, Operation<Void> operation)
+    {
+        var index = this.getOffers().indexOf(merchantOffer);
+        var optional = this.fishofthieves$getRestockableDataSet().stream().filter(restockableData -> restockableData.index() == index).findFirst();
 
-        for (var index = 0; index < this.getOffers().size(); index++)
+        if (optional.isPresent() && merchantOffer.isOutOfStock() && this.level() instanceof ServerLevel serverLevel)
         {
-            var offer = this.getOffers().get(index);
-            var finalIndex = index;
-            var optional = data.stream().filter(restockableData -> restockableData.index() == finalIndex).findFirst();
+            var villagerData = Villager.class.cast(this).getVillagerData();
+            var trades = villagerData.profession().value().getTrades(villagerData.level());
             var posString = this.blockPosition().toShortString();
 
-            if (optional.isPresent())
+            if (trades != null)
             {
-                FishOfThieves.LOGGER.debug("Restock merchant offer at index {} with data: {}", index, optional.get());
-                var treasuredFishOffer = (TreasuredFishMapRestock) offer;
+                var tradeSet = this.registryAccess().lookupOrThrow(Registries.TRADE_SET).getValue(trades);
+                var treasuredFishMapTrade = this.registryAccess().lookupOrThrow(Registries.VILLAGER_TRADE).getValue(optional.get().trade());
 
-                if (offer.isOutOfStock())
+                if (tradeSet == null || treasuredFishMapTrade == null)
                 {
-                    var villagerData = Villager.class.cast(this).getVillagerData();
-                    var profession = villagerData.profession().value();
-                    var trades = profession.getTrades(villagerData.level());
+                    FishOfThieves.LOGGER.debug("Missing expected trade set {} or trade {}", trades, optional.get().trade());
+                }
+                else
+                {
+                    var lootContext = new LootContext.Builder(new LootParams.Builder(serverLevel)
+                            .withParameter(LootContextParams.ORIGIN, this.position())
+                            .withParameter(LootContextParams.THIS_ENTITY, this)
+                            .withParameter(LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED, Unit.INSTANCE)
+                            .create(LootContextParamSets.VILLAGER_TRADE)).create(tradeSet.randomSequence());
+                    var treasuredFishMapOffer = treasuredFishMapTrade.getOffer(lootContext);
 
-                    if (trades != null)
+                    if (treasuredFishMapOffer == null)
                     {
-                        var tradeSetOpt = this.registryAccess().lookupOrThrow(Registries.TRADE_SET).getOptional(trades);
-
-                        if (tradeSetOpt.isEmpty())
-                        {
-                            FishOfThieves.LOGGER.debug("Missing expected trade set {}", trades);
-                        }
-                        else
-                        {
-                            var treasuredFishMapTrade = this.registryAccess().lookupOrThrow(Registries.VILLAGER_TRADE).getValue(optional.get().trade());
-                            var lootContext = new LootContext.Builder(new LootParams.Builder(serverLevel)
-                                    .withParameter(LootContextParams.ORIGIN, this.position())
-                                    .withParameter(LootContextParams.THIS_ENTITY, this)
-                                    .withParameter(LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED, Unit.INSTANCE)
-                                    .create(LootContextParamSets.VILLAGER_TRADE)).create(tradeSetOpt.get().randomSequence());
-
-                            if (treasuredFishMapTrade != null)
-                            {
-                                var treasuredFishMapOffer = treasuredFishMapTrade.getOffer(lootContext);
-
-                                if (treasuredFishMapOffer != null)
-                                {
-                                    var result = treasuredFishMapOffer.getResult();
-                                    treasuredFishOffer.fishofthieves$setResult(result);
-                                    offer.getBaseCostA().setCount(result.getOrDefault(FOTDataComponentTypes.TREASURED_FISH_MAP_COST, ShoalSpawner.TIER_1_MIN_EMERALD_COST));
-                                    FishOfThieves.LOGGER.debug("Villager {} has restocked at {}", this, posString);
-                                }
-                                else
-                                {
-                                    // Do not reset uses until new treasured fish location is available
-                                    FishOfThieves.LOGGER.debug("Villager {} at {} cannot restock due to no suitable locations for shoal", this, posString);
-                                    treasuredMapOfferIndexRef.set(index);
-                                }
-                            }
-                        }
+                        // Do not reset uses until new treasured fish location is available
+                        FishOfThieves.LOGGER.debug("Villager {} at {} cannot restock due to no suitable locations for shoal", this, posString);
+                        return;
                     }
+
+                    var restock = (TreasuredFishMapRestock) merchantOffer;
+                    var result = treasuredFishMapOffer.getResult();
+                    restock.fishofthieves$setResult(result);
+                    restock.fishofthieves$setBaseCostA(new ItemCost(Items.EMERALD, result.getOrDefault(FOTDataComponentTypes.TREASURED_FISH_MAP_COST, ShoalSpawner.TIER_1_MIN_EMERALD_COST)));
+                    FishOfThieves.LOGGER.debug("Villager {} has restocked at {}", this, posString);
                 }
             }
         }
-    }
-
-    @Inject(method = { "restock", "catchUpDemand" }, cancellable = true, at = @At(value = "INVOKE", target = "net/minecraft/world/item/trading/MerchantOffer.resetUses()V"))
-    private void fishofthieves$storeOfferIndexAndCancelResetUses(CallbackInfo info, @Share("offerIndex") LocalIntRef offerIndexRef, @Share("treasuredMapOfferIndex") LocalIntRef treasuredMapOfferIndexRef)
-    {
-        var offerIndex = offerIndexRef.get();
-        offerIndexRef.set(offerIndex + 1);
-        FishOfThieves.LOGGER.debug("offerIndex: {}, treasuredMapOfferIndex: {}", offerIndex, treasuredMapOfferIndexRef.get());
-
-        if (offerIndex == treasuredMapOfferIndexRef.get())
-        {
-            FishOfThieves.LOGGER.debug("Prevent reset uses at index: {}", offerIndex);
-            info.cancel();
-        }
+        operation.call(merchantOffer);
     }
 }

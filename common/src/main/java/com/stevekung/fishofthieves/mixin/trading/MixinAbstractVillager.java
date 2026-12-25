@@ -7,6 +7,7 @@ import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.item.trade.RestockableData;
 import com.stevekung.fishofthieves.item.trade.RestockableVillager;
 import com.stevekung.fishofthieves.item.trade.TreasuredFishMapRestock;
+import com.stevekung.fishofthieves.registry.FOTDataComponentTypes;
 import com.stevekung.fishofthieves.registry.FOTMapDecorationTypes;
 import com.stevekung.fishofthieves.registry.FOTTags;
 import net.minecraft.core.Holder;
@@ -16,6 +17,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.item.trading.VillagerTrade;
@@ -128,11 +131,19 @@ public abstract class MixinAbstractVillager extends AgeableMob implements Restoc
     @Unique
     private static Object temporarySetTreasuredFishMapData(Object object, Holder<VillagerTrade> villagerTrade)
     {
-        if (object instanceof TreasuredFishMapRestock restock && villagerTrade.is(FOTTags.VillagerTrades.TREASURED_FISH_MAP))
+        if (object instanceof MerchantOffer merchantOffer && villagerTrade.is(FOTTags.VillagerTrades.TREASURED_FISH_MAP))
         {
+            var restock = (TreasuredFishMapRestock) merchantOffer;
             var resourceKey = villagerTrade.unwrapKey().orElseThrow();
+            var cost = merchantOffer.getResult().get(FOTDataComponentTypes.TREASURED_FISH_MAP_COST);
             restock.fishofthieves$setIsTreasuredFishMap();
             restock.fishofthieves$setResourceKey(resourceKey);
+
+            if (cost != null)
+            {
+                restock.fishofthieves$setBaseCostA(new ItemCost(Items.EMERALD, cost));
+            }
+
             FishOfThieves.LOGGER.debug("Getting treasured fish map offer from: {}", resourceKey);
             return restock;
         }

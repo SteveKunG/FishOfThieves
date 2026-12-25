@@ -11,7 +11,6 @@ import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.behavior.EntityTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
-import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 
 import java.util.Map;
@@ -43,9 +42,15 @@ public class FollowLivingWithEffect extends Behavior<PathfinderMob>
         return this.speedModifier.apply(pathfinder);
     }
 
-    private Optional<NearestVisibleLivingEntities> getLivingEntitiesHasEffect(PathfinderMob pathfinder)
+    private Optional<LivingEntity> getClosestEntityHasEffect(PathfinderMob pathfinder)
     {
-        return pathfinder.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES);
+        return pathfinder.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES).flatMap(entities -> entities.findClosest(this.hasEffectPredicate.apply(pathfinder)));
+    }
+
+    @Override
+    protected boolean checkExtraStartConditions(ServerLevel level, PathfinderMob owner)
+    {
+        return this.getClosestEntityHasEffect(owner).isPresent();
     }
 
     @Override
@@ -57,7 +62,7 @@ public class FollowLivingWithEffect extends Behavior<PathfinderMob>
     @Override
     protected boolean canStillUse(ServerLevel level, PathfinderMob entity, long gameTime)
     {
-        return this.getLivingEntitiesHasEffect(entity).isPresent() && !entity.getBrain().hasMemoryValue(MemoryModuleType.IS_PANICKING);
+        return this.getClosestEntityHasEffect(entity).isPresent() && !entity.getBrain().hasMemoryValue(MemoryModuleType.IS_PANICKING);
     }
 
     @Override
@@ -79,35 +84,30 @@ public class FollowLivingWithEffect extends Behavior<PathfinderMob>
     @Override
     protected void tick(ServerLevel level, PathfinderMob owner, long gameTime)
     {
-        var livingOptional = this.getLivingEntitiesHasEffect(owner);
+        var optionalLivingEntity = this.getClosestEntityHasEffect(owner);
 
-        if (livingOptional.isEmpty())
+        if (optionalLivingEntity.isEmpty())
         {
             return;
         }
 
-        var optionalPlayer = livingOptional.get().findClosest(this.hasEffectPredicate.apply(owner));
+        var livingEntity = optionalLivingEntity.get();
+        var brain = owner.getBrain();
+        brain.setMemory(MemoryModuleType.LOOK_TARGET, new EntityTracker(livingEntity, true));
+        var distance = this.closeEnoughDistance.apply(owner);
 
-        if (optionalPlayer.isPresent())
+        if (owner.distanceToSqr(livingEntity) < Mth.square(distance))
         {
-            var player = optionalPlayer.get();
-            var brain = owner.getBrain();
-            brain.setMemory(MemoryModuleType.LOOK_TARGET, new EntityTracker(player, true));
-            var distance = this.closeEnoughDistance.apply(owner);
+            brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+        }
+        else
+        {
+            brain.setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(new EntityTracker(livingEntity, false), this.getSpeedModifier(owner), 2));
+        }
 
-            if (owner.distanceToSqr(player) < Mth.square(distance))
-            {
-                brain.eraseMemory(MemoryModuleType.WALK_TARGET);
-            }
-            else
-            {
-                brain.setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(new EntityTracker(player, false), this.getSpeedModifier(owner), 2));
-            }
-
-            if (gameTime % 80L == 0L && player instanceof ServerPlayer serverPlayer)
-            {
-                FOTCriteriaTriggers.FOLLOW_LIVING_WITH_EFFECT.trigger(serverPlayer, owner);
-            }
+        if (gameTime % 80L == 0L && livingEntity instanceof ServerPlayer serverPlayer)
+        {
+            FOTCriteriaTriggers.FOLLOW_LIVING_WITH_EFFECT.trigger(serverPlayer, owner);
         }
     }
 }

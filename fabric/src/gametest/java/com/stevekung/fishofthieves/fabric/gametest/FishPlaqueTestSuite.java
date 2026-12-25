@@ -14,6 +14,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestAssertPosException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
@@ -467,5 +468,18 @@ public class FishPlaqueTestSuite implements FOTGameTest
                 helper.fail(Component.literal("Fish Plaque is still waxed!"));
             }
         });
+    }
+
+    @GameTest(structure = FISH_PLAQUE)
+    public void breakFishPlaqueWithUnknownEntityTest(GameTestHelper helper)
+    {
+        var blockPos = new BlockPos(1, 1, 1);
+        var level = helper.getLevel();
+        var plaqueData = new CompoundTag();
+        plaqueData.putString("id", "test:fish");
+
+        helper.getBlockEntity(blockPos, FishPlaqueBlockEntity.class).setPlaqueData(plaqueData);
+        helper.getBlockState(blockPos).spawnAfterBreak(level, helper.absolutePos(blockPos), ItemStack.EMPTY, false);
+        helper.succeed();
     }
 }

@@ -26,7 +26,6 @@
     "client.screen.MixinSignEditScreen"
   ],
   "mixins": [
-    "accessor.MaterialRuleContextAccessor",
     "accessor.PointedDripstoneBlockAccessor",
     "accessor.RandomStateAccessor",
     "accessor.SpeleothemBlockAccessor",
@@ -37,7 +36,6 @@
     "damagesource.MixinDamageSources",
     "datafix.MixinBoatSplitFix",
     "datafix.MixinDataFixers",
-    "datafix.MixinDataFixSchemas",
     "datafix.MixinDataFixTypes",
     "datafix.MixinEntitySpawnerItemVariantComponentFix",
     "datafix.MixinGameRuleRegistryFix",
@@ -65,8 +63,6 @@
     "level.MixinServerLevel",
     "level.block.state.MixinBlockBehaviour",
     "level.block.state.MixinWoodType",
-    "level.levelgen.MixinMaterialRuleContext",
-    "level.levelgen.MixinMaterialSystem",
     "loot.MixinUniformContainerBase_Builder",
     "trading.MixinAbstractVillager",
     "trading.MixinMerchantOffer",

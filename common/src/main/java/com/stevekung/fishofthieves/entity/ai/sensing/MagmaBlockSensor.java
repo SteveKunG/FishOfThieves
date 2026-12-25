@@ -8,6 +8,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BubbleColumnBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 import java.util.Set;
@@ -29,12 +30,11 @@ public class MagmaBlockSensor extends Sensor<LivingEntity>
 
     private static Optional<BlockPos> findNearestRepellent(ServerLevel level, LivingEntity livingEntity)
     {
-        return level.findBlocksInBoxByManhattanDistance(livingEntity.blockPosition(), 10, 10).filterPos(blockPos -> isValidRepellent(level, blockPos)).findFirst();
+        return level.findBlocksInBoxByManhattanDistance(livingEntity.blockPosition(), 10, 10).filterState(MagmaBlockSensor::isRepellentState).findFirst();
     }
 
-    private static boolean isValidRepellent(ServerLevel level, BlockPos blockPos)
+    private static boolean isRepellentState(BlockState blockState)
     {
-        var blockState = level.getBlockState(blockPos);
         var isRepellent = blockState.is(FOTTags.Blocks.FISH_REPELLENTS);
         return isRepellent && blockState.is(Blocks.BUBBLE_COLUMN) ? blockState.getValue(BubbleColumnBlock.DRAG_DOWN) : isRepellent;
     }
