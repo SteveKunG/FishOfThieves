@@ -5,7 +5,7 @@ import com.stevekung.fishofthieves.fabric.gametest.mixin.accessor.MultipleTestTr
 import net.minecraft.gametest.framework.GameTestServer;
 import net.minecraft.gametest.framework.MultipleTestTracker;
 import net.minecraft.server.level.ServerLevel;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
