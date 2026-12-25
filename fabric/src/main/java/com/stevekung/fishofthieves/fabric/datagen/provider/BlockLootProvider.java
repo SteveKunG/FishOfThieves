@@ -132,7 +132,7 @@ public class BlockLootProvider extends FabricBlockLootSubProvider
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(FOTItems.COCONUT)
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2f, 4f))))
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f))))
                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CoconutFruitBlock.AGE, 2)))));
         this.add(FOTBlocks.COCONUT_FRONDS, block -> this.createSilkTouchOrShearsDispatchTable(block, LootItem.lootTableItem(block).when(BonusLevelTableCondition.bonusLevelFlatChance(registryLookup.getOrThrow(Enchantments.FORTUNE), 0.5F, 1.0F))));
