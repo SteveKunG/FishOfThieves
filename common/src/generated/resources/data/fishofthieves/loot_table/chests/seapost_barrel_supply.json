@@ -85,14 +85,6 @@
           "type": "minecraft:tag",
           "expand": true,
           "items": "#fishofthieves:worms",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "max": 16,
-              "min": 8
-            }
-          },
           "weight": 5
         },
         {
@@ -112,14 +104,6 @@
           "type": "fishofthieves:tag",
           "expand": true,
           "items": "#fishofthieves:thieves_fish",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": {
-              "type": "minecraft:uniform",
-              "max": 4,
-              "min": 1
-            }
-          },
           "weight": 3
         },
         {
