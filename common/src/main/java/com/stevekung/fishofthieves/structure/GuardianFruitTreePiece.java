@@ -25,7 +25,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 
 public class GuardianFruitTreePiece extends TemplateStructurePiece
 {
-    private float fruitChance;
+    private static final String FRUIT_CHANCE_TAG = "FruitChance";
+
+    private final float fruitChance;
 
     public GuardianFruitTreePiece(HolderGetter.Provider registries, StructureTemplateManager structureTemplateManager, BlockPos templatePosition, Identifier location, Rotation rotation, Mirror mirror, BlockPos pivotPos, float fruitChance)
     {
@@ -36,6 +38,7 @@ public class GuardianFruitTreePiece extends TemplateStructurePiece
     public GuardianFruitTreePiece(StructurePieceSerializationContext context, CompoundTag tag)
     {
         super(FOTStructures.PieceType.GUARDIAN_FRUIT_TREE_PIECE, tag, context.structureTemplateManager(), resourceLocation -> makeSettings(context.registryAccess(), context.structureTemplateManager(), tag, resourceLocation));
+        this.fruitChance = tag.getFloatOr(FRUIT_CHANCE_TAG, 0.0F);
     }
 
     @Override
@@ -44,6 +47,7 @@ public class GuardianFruitTreePiece extends TemplateStructurePiece
         super.addAdditionalSaveData(context, tag);
         tag.putString("Rotation", this.placeSettings.getRotation().name());
         tag.putString("Mirror", this.placeSettings.getMirror().name());
+        tag.putFloat(FRUIT_CHANCE_TAG, this.fruitChance);
     }
 
     @SuppressWarnings("deprecation")

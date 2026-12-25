@@ -14,6 +14,11 @@ import net.minecraft.world.level.material.Fluids;
 
 public class LowBrightnessSensor extends Sensor<LivingEntity>
 {
+    public LowBrightnessSensor()
+    {
+        super(60);
+    }
+
     @Override
     public Set<MemoryModuleType<?>> requires()
     {

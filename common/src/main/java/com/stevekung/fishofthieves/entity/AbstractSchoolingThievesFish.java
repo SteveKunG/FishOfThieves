@@ -1,7 +1,8 @@
 package com.stevekung.fishofthieves.entity;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.jspecify.annotations.Nullable;
@@ -180,6 +181,10 @@ public abstract class AbstractSchoolingThievesFish<T extends AbstractFishVariant
         {
             AbstractSchoolingThievesFishAi.resetMemories(this);
         }
+        if (!this.level().isClientSide() && this.tickCount % 20 == 0 && this.isLeader())
+        {
+            this.removeMissingFollowers();
+        }
     }
 
     @Override
@@ -188,9 +193,9 @@ public abstract class AbstractSchoolingThievesFish<T extends AbstractFishVariant
     @Override
     public void remove(Entity.RemovalReason reason)
     {
-        if (!this.level().isClientSide() && this.isDeadOrDying() && this.isFollower())
+        if (!this.level().isClientSide())
         {
-            this.getLeader().removeFollower();
+            this.stopFollowing();
         }
         super.remove(reason);
     }
@@ -198,14 +203,18 @@ public abstract class AbstractSchoolingThievesFish<T extends AbstractFishVariant
     @Override
     public boolean isFollower()
     {
-        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER).get();
+        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER).orElse(false);
     }
 
     @Override
     public void stopFollowing()
     {
-        this.getLeader().removeFollower();
-        this.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_LEADER);
+        if (this.hasLeader())
+        {
+            this.getLeader().removeFollower(this);
+            this.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_LEADER);
+            this.getBrain().eraseMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER);
+        }
     }
 
     @Override
@@ -223,12 +232,12 @@ public abstract class AbstractSchoolingThievesFish<T extends AbstractFishVariant
     @Override
     public boolean isLeader()
     {
-        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_LEADER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER).get();
+        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.IS_FLOCK_LEADER) && this.getBrain().getMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER).orElse(false);
     }
 
     public List<AbstractFlockFish> getFlockFollowers()
     {
-        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).get();
+        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).orElse(Collections.emptyList());
     }
 
     @Override
@@ -237,30 +246,14 @@ public abstract class AbstractSchoolingThievesFish<T extends AbstractFishVariant
         this.getBrain().setMemory(FOTMemoryModuleTypes.FLOCK_LEADER, leader);
         this.getBrain().setMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER, true);
         leader.getBrain().setMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER, true);
-        leader.addFollower();
+        leader.addFollower(this);
     }
 
     @Override
     public void addThievesFishFollowers(Stream<AbstractFlockFish> followers)
     {
-        // Do not change to toList() because we're adding flock followers below
-        var list = followers.limit((long) this.getMaxSchoolSize() - this.getSchoolSize()).filter(fish -> fish != this).collect(Collectors.toList());
-        var hasFlockFollowerMem = this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.FLOCK_FOLLOWERS);
-
-        list.forEach(fish ->
-        {
-            fish.startFollowingThievesFish(this);
-
-            if (hasFlockFollowerMem)
-            {
-                this.getFlockFollowers().add(fish);
-            }
-        });
-
-        if (!list.isEmpty() && !hasFlockFollowerMem)
-        {
-            this.getBrain().setMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS, list);
-        }
+        // Collect to a list first because the stream filters can depend on the memories that are changed below
+        followers.limit((long) this.getMaxSchoolSize() - this.getSchoolSize()).filter(fish -> fish != this).toList().forEach(fish -> fish.startFollowingThievesFish(this));
     }
 
     @Override
@@ -281,38 +274,65 @@ public abstract class AbstractSchoolingThievesFish<T extends AbstractFishVariant
         return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.FLOCK_LEADER);
     }
 
+    @Nullable
     @Override
     public AbstractFlockFish getLeader()
     {
-        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_LEADER).get();
+        return this.getBrain().getMemory(FOTMemoryModuleTypes.FLOCK_LEADER).orElse(null);
     }
 
     @Override
-    public void addFollower()
+    public void addFollower(AbstractFlockFish follower)
     {
-        this.getBrain().setMemory(FOTMemoryModuleTypes.SCHOOL_SIZE, this.getSchoolSize() + 1);
-    }
+        var followers = new ArrayList<>(this.getFlockFollowers());
 
-    @Override
-    public void removeFollower()
-    {
-        this.removeFollower(true);
-    }
-
-    public void removeFollower(boolean eraseIsLeader)
-    {
-        this.getBrain().setMemory(FOTMemoryModuleTypes.SCHOOL_SIZE, this.getSchoolSize() - 1);
-
-        if (eraseIsLeader && this.getSchoolSize() == 1)
+        if (!followers.contains(follower))
         {
+            followers.add(follower);
+            this.setFlockFollowers(followers);
+        }
+    }
+
+    @Override
+    public void removeFollower(AbstractFlockFish follower)
+    {
+        var followers = new ArrayList<>(this.getFlockFollowers());
+
+        if (followers.remove(follower))
+        {
+            this.setFlockFollowers(followers);
+        }
+    }
+
+    private void removeMissingFollowers()
+    {
+        var followers = new ArrayList<>(this.getFlockFollowers());
+
+        if (followers.removeIf(fish -> fish.isRemoved() || fish.getLeader() != this))
+        {
+            this.setFlockFollowers(followers);
+        }
+    }
+
+    private void setFlockFollowers(List<AbstractFlockFish> followers)
+    {
+        this.getBrain().setMemory(FOTMemoryModuleTypes.SCHOOL_SIZE, followers.size() + 1);
+
+        if (followers.isEmpty())
+        {
+            this.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS);
             this.getBrain().eraseMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER);
+        }
+        else
+        {
+            this.getBrain().setMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS, followers);
         }
     }
 
     @Override
     public int getSchoolSize()
     {
-        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.SCHOOL_SIZE) ? this.getBrain().getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).get() : 1;
+        return this.getBrain().hasMemoryValue(FOTMemoryModuleTypes.SCHOOL_SIZE) ? this.getBrain().getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).orElse(1) : 1;
     }
 
     @Override
@@ -415,6 +435,8 @@ public abstract class AbstractSchoolingThievesFish<T extends AbstractFishVariant
     @Nullable
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor accessor, DifficultyInstance difficulty, EntitySpawnReason entitySpawnReason, @Nullable SpawnGroupData spawnGroupData)
     {
+        AbstractSchoolingThievesFishAi.initMemories(this);
+
         if (entitySpawnReason == EntitySpawnReason.BUCKET)
         {
             return spawnGroupData;

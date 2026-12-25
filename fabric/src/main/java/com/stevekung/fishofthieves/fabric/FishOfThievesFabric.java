@@ -187,7 +187,7 @@ public class FishOfThievesFabric implements ModInitializer
             {
                 return;
             }
-            FOTPlatform.syncClientShoalFish(shoal, false);
+            FOTPlatform.sendShoalFish(shoal, context.player());
         });
     }
 

@@ -17,6 +17,7 @@ import com.stevekung.fishofthieves.shoal.ShoalSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.item.ItemStack;
@@ -87,7 +88,7 @@ public class TreasuredFishMapFunction extends LootItemConditionalFunction.Contex
             var randomSource = context.getRandom();
             var serverLevel = context.getLevel();
             var farthest = ShoalSpawner.findFarthest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), originPos, this.minimumSearchRadius, this.maximumSearchRadius, serverLevel.getPoiManager());
-            int tier = this.tier.orElseGet(() -> randomSource.nextFloat() < this.highTierChance ? 1 : 2);
+            int tier = this.tier.orElseGet(() -> getRandomTier(randomSource, this.highTierChance));
 
             if (farthest.isPresent())
             {
@@ -131,6 +132,11 @@ public class TreasuredFishMapFunction extends LootItemConditionalFunction.Contex
         Shoal.setTreasuredShoal(serverLevel, shoalPos, tier);
         itemStack.set(FOTDataComponentTypes.TREASURED_FISH_MAP_COST, cost);
         return itemStack;
+    }
+
+    public static int getRandomTier(RandomSource random, float highTierChance)
+    {
+        return random.nextFloat() < highTierChance ? 2 : 1;
     }
 
     public static TreasuredFishMapFunction.Builder makeTreasuredFishMap()

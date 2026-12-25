@@ -24,9 +24,9 @@ public abstract class AbstractFlockFish extends AbstractSchoolingFish
     @Override
     public abstract boolean isFollower();
 
-    public abstract void addFollower();
+    public abstract void addFollower(AbstractFlockFish follower);
 
-    public abstract void removeFollower();
+    public abstract void removeFollower(AbstractFlockFish follower);
 
     @Override
     public abstract boolean canBeFollowed();

@@ -14,7 +14,7 @@
             {
               "type": "fishofthieves:block_range",
               "blocks": "#fishofthieves:firelight_devilfish_warm_blocks",
-              "fluids": "#minecraft:lava",
+              "fluids": "minecraft:lava",
               "range": 4
             }
           ]

@@ -57,6 +57,6 @@ public class FOTSoundEvents
     private static SoundEvent register(String key)
     {
         var soundEvent = SoundEvent.createVariableRangeEvent(FishOfThieves.id(key));
-        return Registry.register(BuiltInRegistries.SOUND_EVENT, soundEvent.location().getPath(), soundEvent);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, soundEvent.location(), soundEvent);
     }
 }

@@ -1,5 +1,6 @@
 package com.stevekung.fishofthieves.entity.ai.behavior;
 
+import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -49,14 +50,14 @@ public class MergeOtherFlock extends Behavior<AbstractFlockFish>
     protected void start(ServerLevel level, AbstractFlockFish owner, long gameTime)
     {
         var brain = owner.getBrain();
-        var mergedFromOtherFlock = brain.hasMemoryValue(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK) && brain.getMemory(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK).get();
+        var mergedFromOtherFlock = brain.hasMemoryValue(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK) && brain.getMemory(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK).orElse(false);
         var nearestLeaderOptional = this.getNearestLeader(owner);
 
         if (owner.isLeader() && !mergedFromOtherFlock && nearestLeaderOptional.isPresent())
         {
             var nearestLeader = nearestLeaderOptional.get();
-            var thisSchoolSize = brain.getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).get();
-            var otherSchoolSize = nearestLeader.getBrain().getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).get();
+            var thisSchoolSize = brain.getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).orElse(1);
+            var otherSchoolSize = nearestLeader.getBrain().getMemory(FOTMemoryModuleTypes.SCHOOL_SIZE).orElse(1);
             var combinedSchoolSize = thisSchoolSize + otherSchoolSize;
 
             if (combinedSchoolSize <= owner.getMaxSchoolSize())
@@ -69,24 +70,21 @@ public class MergeOtherFlock extends Behavior<AbstractFlockFish>
                     follower.getBrain().setMemory(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK, true);
                     // set leader to this
                     follower.getBrain().setMemory(FOTMemoryModuleTypes.FLOCK_LEADER, owner);
-                    // increased this schoolSize by 1
-                    owner.addFollower();
-                    // add a follower to this
-                    brain.getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).get().add(follower);
+                    // add a follower to this and increase schoolSize by 1
+                    owner.addFollower(follower);
                 }));
 
-                // reset nearest leader schoolSize to 1
+                // reset nearest leader schoolSize to 1 and forget its followers
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.SCHOOL_SIZE, 1);
+                nearestLeader.getBrain().eraseMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS);
                 // set new leader to this
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.FLOCK_LEADER, owner);
                 // set is follower flag
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.IS_FLOCK_FOLLOWER, true);
                 // set a flag that already merged from the other flock
                 nearestLeader.getBrain().setMemory(FOTMemoryModuleTypes.MERGE_FROM_OTHER_FLOCK, true);
-                // increased this schoolSize by 1
-                owner.addFollower();
-                // add a follower to this
-                brain.getMemory(FOTMemoryModuleTypes.FLOCK_FOLLOWERS).get().add(nearestLeader);
+                // add a follower to this and increase schoolSize by 1
+                owner.addFollower(nearestLeader);
                 // erase is flock leader memory
                 nearestLeader.getBrain().eraseMemory(FOTMemoryModuleTypes.IS_FLOCK_LEADER);
             }
@@ -97,6 +95,6 @@ public class MergeOtherFlock extends Behavior<AbstractFlockFish>
     {
         var brain = owner.getBrain();
         var optional = brain.getMemory(FOTMemoryModuleTypes.NEAREST_VISIBLE_FLOCK_LEADER);
-        return optional.get().stream().filter(fish -> fish != owner).filter(owner::isSameType).filter(IS_FLOCK_LEADER.and(owner::hasLineOfSight).and(NOT_MERGE_FROM_OTHER_FLOCK)).findAny();
+        return optional.orElse(Collections.emptyList()).stream().filter(fish -> fish != owner).filter(owner::isSameType).filter(IS_FLOCK_LEADER.and(owner::hasLineOfSight).and(NOT_MERGE_FROM_OTHER_FLOCK)).findAny();
     }
 }

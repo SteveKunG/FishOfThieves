@@ -74,9 +74,11 @@ public class FOTItem extends Item implements ResourceKeyHolder
 
             if (FishOfThieves.CONFIG.general.enableFishItemDropWithVariant || customModelData == 0)
             {
-                var variant = level.registryAccess().lookupOrThrow(this.resourceKey).listElements().sorted(AbstractFishVariant.COMPARATOR).filter(holder -> holder.value().order() == customModelData).findFirst().get().key().identifier().toString();
-                itemStack.set(DataComponents.CUSTOM_DATA, createCustomData(registryKeyTag, variant));
-                itemStack.remove(DataComponents.CUSTOM_MODEL_DATA);
+                level.registryAccess().lookupOrThrow(this.resourceKey).listElements().sorted(AbstractFishVariant.COMPARATOR).filter(holder -> holder.value().order() == customModelData).findFirst().ifPresent(holder ->
+                {
+                    itemStack.set(DataComponents.CUSTOM_DATA, createCustomData(registryKeyTag, holder.key().identifier().toString()));
+                    itemStack.remove(DataComponents.CUSTOM_MODEL_DATA);
+                });
             }
         }
         // Item does not have any component

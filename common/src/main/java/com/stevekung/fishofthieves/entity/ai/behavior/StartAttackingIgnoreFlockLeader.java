@@ -62,7 +62,10 @@ public class StartAttackingIgnoreFlockLeader<E extends Mob> extends Behavior<E>
         var brain = mob.getBrain();
         brain.setMemory(MemoryModuleType.ATTACK_TARGET, attackTarget);
         brain.eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
-        brain.getMemory(FOTMemoryModuleTypes.FLOCK_LEADER).ifPresent(AbstractFlockFish::removeFollower);
-        brain.eraseMemory(FOTMemoryModuleTypes.FLOCK_LEADER);
+
+        if (mob instanceof AbstractFlockFish fish)
+        {
+            fish.stopFollowing();
+        }
     }
 }

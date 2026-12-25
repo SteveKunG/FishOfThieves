@@ -35,7 +35,6 @@
     "damagesource.MixinDamageSources",
     "datafix.MixinBoatSplitFix",
     "datafix.MixinDataFixers",
-    "datafix.MixinDataFixSchemas",
     "datafix.MixinDataFixTypes",
     "datafix.MixinEntitySpawnerItemVariantComponentFix",
     "datafix.MixinGameRuleRegistryFix",

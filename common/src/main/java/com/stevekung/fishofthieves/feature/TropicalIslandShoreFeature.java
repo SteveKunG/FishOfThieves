@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.registry.FOTBiomes;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -18,8 +17,25 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.Fluids;
 
+/**
+ * Replaces grass blocks around water with sand, only on the same level as the water surface so higher ground stays grassy.
+ *
+ * <p>This can't be a surface rule, they only see the chunk being generated so the water in neighboring chunks is unknown.
+ * Runs once per chunk, the origin is the chunk corner, so the biome has to be checked per column instead of using a biome filter.</p>
+ *
+ * <p>Plants placed by this chunk can spread into the neighboring chunks, so the sand is also placed there first to prevent them from growing on it.
+ * The width is picked from the block position, so every chunk gets the same result for the same column.</p>
+ *
+ * <p>Grass blocks left with sand on at least 3 sides are filled too, the random width would leave single blocks behind otherwise.</p>
+ *
+ * @param width how far the sand reaches inland from the water, sampled per column
+ */
 public record TropicalIslandShoreFeature(IntProvider width) implements Feature
 {
+    public static final MapCodec<TropicalIslandShoreFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                    IntProviders.codec(1, 8).fieldOf("width").forGetter(TropicalIslandShoreFeature::width))
+            .apply(instance, TropicalIslandShoreFeature::new));
+
     /**
      * The farthest distance that vegetation patches spread from their chunk
      */
@@ -30,9 +46,6 @@ public record TropicalIslandShoreFeature(IntProvider width) implements Feature
     private static final int GRID_OFFSET = MARGIN + 1;
     private static final int GRID_SIZE = 16 + GRID_OFFSET * 2;
     private static final Identifier RANDOM_NAME = FishOfThieves.id("tropical_island_shore");
-    public static final MapCodec<TropicalIslandShoreFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    IntProviders.codec(1, 8).fieldOf("width").forGetter(TropicalIslandShoreFeature::width))
-            .apply(instance, TropicalIslandShoreFeature::new));
 
     @Override
     public MapCodec<? extends Feature> codec()

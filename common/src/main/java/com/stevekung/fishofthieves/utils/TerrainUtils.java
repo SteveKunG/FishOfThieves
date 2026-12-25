@@ -44,7 +44,7 @@ public final class TerrainUtils
     {
         var size = 0;
 
-        for (var blockPos2 : BlockPos.withinManhattan(blockPos, range))
+        for (var blockPos2 : BlockPos.withinBoxByManhattanDistance(blockPos, range, range, range))
         {
             if (!posFilter.test(blockPos2))
             {

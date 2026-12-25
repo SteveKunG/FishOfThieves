@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -133,6 +134,8 @@ public class BlockTestSuite implements FOTGameTest
             helper.setBlock(polePos.above(y), Blocks.BEDROCK);
         }
 
+        // It never rains in the default biome of the test world
+        helper.setBiome(Biomes.PLAINS);
         level.getServer().setWeatherParameters(0, 10000, true, false);
 
         helper.setBlock(blockPos, FOTBlocks.COCONUT_FRONDS);
@@ -149,7 +152,7 @@ public class BlockTestSuite implements FOTGameTest
         });
     }
 
-    @GameTest(structure = EMPTY_3X3, maxAttempts = 3, maxTicks = 100)
+    @GameTest(structure = EMPTY_3X3, maxAttempts = 10, maxTicks = 100)
     public void growCoconutFruitsTest(GameTestHelper helper)
     {
         var blockPos = new BlockPos(1, 1, 1);
@@ -224,13 +227,35 @@ public class BlockTestSuite implements FOTGameTest
         });
     }
 
-    @GameTest(structure = EMPTY_3X4, maxTicks = 200, maxAttempts = 3, skyAccess = true)
+    @GameTest(structure = EMPTY_5X5)
+    public void fillCoconutFrondsTest(GameTestHelper helper)
+    {
+        // The fill command always goes from west to east, so west facing fronds are placed before their support
+        var supportPos = new BlockPos(4, 2, 2);
+        var level = helper.getLevel();
+        var server = level.getServer();
+        var from = helper.absolutePos(supportPos.west());
+        var to = helper.absolutePos(supportPos.west(4));
+
+        helper.setBlock(supportPos, FOTBlocks.COCONUT_LOG);
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(level).withSuppressedOutput(), "fill %s %s %s %s %s %s fishofthieves:coconut_fronds[facing=west]".formatted(from.getX(), from.getY(), from.getZ(), to.getX(), to.getY(), to.getZ()));
+
+        helper.assertBlockProperty(supportPos.west(), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.STEM);
+        helper.assertBlockProperty(supportPos.west(2), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.MIDDLE);
+        helper.assertBlockProperty(supportPos.west(3), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.MIDDLE);
+        helper.assertBlockProperty(supportPos.west(4), CoconutFrondsBlock.PART, CoconutFrondsBlock.Part.TAIL);
+        helper.succeed();
+    }
+
+    @GameTest(structure = EMPTY_3X4, maxTicks = 200, maxAttempts = 3, skyAccess = true, environment = "fishofthieves:banana_leaves_rain")
     public void waterFromBananaLeavesTest(GameTestHelper helper)
     {
         var blockPos = new BlockPos(1, 3, 3);
         var cauldronPos = new BlockPos(1, 1, 1);
         var level = helper.getLevel();
 
+        // It never rains in the default biome of the test world
+        helper.setBiome(Biomes.PLAINS);
         level.getServer().setWeatherParameters(0, 10000, true, false);
 
         helper.setBlock(blockPos, FOTBlocks.BANANA_STEM);

@@ -17,7 +17,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.*;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -104,7 +107,7 @@ public class CoconutFrondsBlock extends HorizontalDirectionalBlock implements Bo
         {
             return Blocks.AIR.defaultBlockState();
         }
-        return state.canSurvive(level, currentPos) ? super.updateShape(this.updatePart(state, level, currentPos), level, scheduledTickAccess, currentPos, direction, neighborPos, neighborState, randomSource) : Blocks.AIR.defaultBlockState();
+        return super.updateShape(this.updatePart(state, level, currentPos), level, scheduledTickAccess, currentPos, direction, neighborPos, neighborState, randomSource);
     }
 
     private boolean isConnected(BlockState other, Direction facing)

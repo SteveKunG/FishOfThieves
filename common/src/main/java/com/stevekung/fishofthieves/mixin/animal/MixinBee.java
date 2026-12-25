@@ -10,7 +10,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import com.stevekung.fishofthieves.block.*;
+import com.stevekung.fishofthieves.block.AbstractMangoFruitBlock;
+import com.stevekung.fishofthieves.block.PineappleCropBlock;
+import com.stevekung.fishofthieves.block.PomegranatePlantBlock;
+import com.stevekung.fishofthieves.block.TallPomegranatePlantBlock;
 import com.stevekung.fishofthieves.registry.FOTBlocks;
 
 import net.minecraft.core.BlockPos;
