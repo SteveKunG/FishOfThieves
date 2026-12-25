@@ -5,6 +5,7 @@ import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.block.*;
 import com.stevekung.fishofthieves.feature.FishBoneFeature;
 import com.stevekung.fishofthieves.feature.SimpleAgeBlockFeature;
+import com.stevekung.fishofthieves.feature.SingleBlockFeature;
 import com.stevekung.fishofthieves.feature.TropicalIslandBlockBlobFeature;
 import com.stevekung.fishofthieves.feature.TropicalIslandShoreFeature;
 import com.stevekung.fishofthieves.feature.foliageplacers.BananaLeavesPlacer;
@@ -133,12 +134,12 @@ public class FOTFeatures
                 .add(FOTBlocks.TROPICAL_RED_FERN.defaultBlockState(), 3)
                 .add(FOTBlocks.VERTICAL_BANANA_LEAVES.defaultBlockState(), 2)
         )));
-        context.register(WILD_PINEAPPLE, new SimpleBlockFeature(new WeightedStateProvider(WeightedList.<BlockState>builder()
+        context.register(WILD_PINEAPPLE, new SingleBlockFeature(Holder.direct(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(FOTBlocks.PINEAPPLE_CROP.defaultBlockState().setValue(PineappleCropBlock.AGE, 0), 8)
                 .add(FOTBlocks.PINEAPPLE_CROP.defaultBlockState().setValue(PineappleCropBlock.AGE, 1), 6)
                 .add(FOTBlocks.PINEAPPLE_CROP.defaultBlockState().setValue(PineappleCropBlock.AGE, 2), 4)
                 .add(FOTBlocks.PINEAPPLE_CROP.defaultBlockState().setValue(PineappleCropBlock.AGE, 3), 2)
-        )));
+        ))));
         context.register(TALL_WILD_PINEAPPLE, new SimpleAgeBlockFeature(
                 new RandomizedIntStateProvider(BlockStateProvider.of(FOTBlocks.PINEAPPLE_CROP.defaultBlockState()), PineappleCropBlock.AGE, UniformInt.of(4, 5))));
         context.register(PATCH_WILD_PINEAPPLE, new RandomSelectorFeature(List.of(
@@ -149,12 +150,12 @@ public class FOTFeatures
                 placedFeature.getOrThrow(FOTPlacements.COCONUT_TREE_CHECKED),
                 placedFeature.getOrThrow(FOTPlacements.OLD_COCONUT_TREE_CHECKED)
         )));
-        context.register(WILD_POMEGRANATE, new SimpleBlockFeature(new WeightedStateProvider(WeightedList.<BlockState>builder()
+        context.register(WILD_POMEGRANATE, new SingleBlockFeature(Holder.direct(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(FOTBlocks.POMEGRANATE_PLANT.defaultBlockState().setValue(PomegranatePlantBlock.AGE, 0), 8)
                 .add(FOTBlocks.POMEGRANATE_PLANT.defaultBlockState().setValue(PomegranatePlantBlock.AGE, 1), 6)
                 .add(FOTBlocks.POMEGRANATE_PLANT.defaultBlockState().setValue(PomegranatePlantBlock.AGE, 2), 4)
                 .add(FOTBlocks.POMEGRANATE_PLANT.defaultBlockState().setValue(PomegranatePlantBlock.AGE, 3), 2)
-        )));
+        ))));
         context.register(TALL_WILD_POMEGRANATE, new SimpleAgeBlockFeature(
                 new RandomizedIntStateProvider(BlockStateProvider.of(FOTBlocks.TALL_POMEGRANATE_PLANT.defaultBlockState()), PomegranatePlantBlock.AGE, UniformInt.of(0, 3))));
         context.register(PATCH_WILD_POMEGRANATE, new RandomSelectorFeature(List.of(
