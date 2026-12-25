@@ -1,8 +1,5 @@
 package com.stevekung.fishofthieves.neoforge;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.api.block.fish_plaque.FishPlaqueInteraction;
 import com.stevekung.fishofthieves.entity.variant.*;
@@ -13,7 +10,6 @@ import com.stevekung.fishofthieves.network.ReceiveFishingHookBaitPacket;
 import com.stevekung.fishofthieves.network.RequestServerShoalFishPacket;
 import com.stevekung.fishofthieves.network.SyncClientShoalFishPacket;
 import com.stevekung.fishofthieves.registry.*;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
@@ -30,6 +26,9 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.registries.datamaps.builtin.Flammable;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Mod(FishOfThieves.MOD_ID)
 public class FishOfThievesNeoForge

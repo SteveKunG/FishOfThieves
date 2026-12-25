@@ -1,7 +1,10 @@
 package com.stevekung.fishofthieves.fabric.mixin.client.debug;
 
-import java.util.List;
-
+import com.llamalad7.mixinextras.sugar.Local;
+import com.stevekung.fishofthieves.client.FOTDebugScreenEntries;
+import com.stevekung.fishofthieves.client.renderer.debug.StructureCenterPosDebugRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.debug.DebugRenderer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -9,12 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.llamalad7.mixinextras.sugar.Local;
-import com.stevekung.fishofthieves.client.FOTDebugScreenEntries;
-import com.stevekung.fishofthieves.client.renderer.debug.StructureCenterPosDebugRenderer;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.debug.DebugRenderer;
+import java.util.List;
 
 @Mixin(DebugRenderer.class)
 public class MixinDebugRenderer

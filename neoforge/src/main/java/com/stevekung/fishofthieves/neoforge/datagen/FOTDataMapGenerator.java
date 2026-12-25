@@ -1,12 +1,8 @@
 package com.stevekung.fishofthieves.neoforge.datagen;
 
-import java.util.concurrent.CompletableFuture;
-import java.util.stream.Stream;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.neoforge.AxeStrippableDummy;
 import com.stevekung.fishofthieves.neoforge.FishOfThievesNeoForge;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,6 +18,9 @@ import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.registries.datamaps.builtin.Transformable;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 @EventBusSubscriber(modid = FishOfThieves.MOD_ID)
 public class FOTDataMapGenerator

@@ -6,7 +6,6 @@ import com.stevekung.fishofthieves.client.registry.FOTSelectItemModelProperties;
 import com.stevekung.fishofthieves.client.renderer.entity.layers.HeadphoneLayer;
 import com.stevekung.fishofthieves.config.FishOfThievesConfig;
 import com.stevekung.fishofthieves.registry.FOTBiomes;
-
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.player.LocalPlayer;
