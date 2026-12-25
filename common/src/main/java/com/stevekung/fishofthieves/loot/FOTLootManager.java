@@ -272,7 +272,7 @@ public class FOTLootManager
 
     public static LootPool.Builder getVillageFisherLoot(LootPool.Builder builder, HolderGetter<Item> holderGetter)
     {
-        return builder.add(FOTTagEntry.expandTag(holderGetter.getOrThrow(FOTTags.Items.THIEVES_FISH)).setWeight(1).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))));
+        return builder.setRolls(ContextIntProviders.between(1, 3)).add(FOTTagEntry.expandTag(holderGetter.getOrThrow(FOTTags.Items.THIEVES_FISH)).setWeight(1).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))));
     }
 
     public static LootPool.Builder getBuriedTreasureLoot(LootPool.Builder builder, HolderGetter<Item> holderGetter)
