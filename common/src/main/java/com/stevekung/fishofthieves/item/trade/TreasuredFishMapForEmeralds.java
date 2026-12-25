@@ -21,6 +21,8 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.function.Predicate;
+
 public record TreasuredFishMapForEmeralds(String displayName, int maxUses, int villagerXp, int tier) implements VillagerTrades.ItemListing
 {
     private static final int TIER_1_MIN_EMERALD_COST = 12;
@@ -28,6 +30,7 @@ public record TreasuredFishMapForEmeralds(String displayName, int maxUses, int v
     private static final int TIER_2_MIN_EMERALD_COST = 16;
     private static final int TIER_2_MAX_EMERALD_COST = 48;
     private static final double MAX_SEARCH_DISTANCE = 100.0D;
+    private static final byte MAP_ZOOM = 1;
 
     @Nullable
     @Override
@@ -49,7 +52,8 @@ public record TreasuredFishMapForEmeralds(String displayName, int maxUses, int v
     {
         Pair<ItemStack, Integer> pair = null;
         var traderPos = trader.blockPosition();
-        var farthest = ShoalSpawner.findFarthest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), traderPos, 50, 100, serverLevel.getPoiManager());
+        Predicate<BlockPos> visibleOnMap = blockPos -> ShoalSpawner.isVisibleOnMap(blockPos, MAP_ZOOM);
+        var farthest = ShoalSpawner.findFarthest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), visibleOnMap, traderPos, 50, 100, serverLevel.getPoiManager());
 
         if (farthest.isPresent())
         {
@@ -60,7 +64,7 @@ public record TreasuredFishMapForEmeralds(String displayName, int maxUses, int v
         }
         else
         {
-            var attemptPos = ShoalSpawner.attemptSpawnShoal(serverLevel, traderPos, 10);
+            var attemptPos = ShoalSpawner.attemptSpawnShoal(serverLevel, visibleOnMap, traderPos, 10);
 
             if (attemptPos != null)
             {
@@ -70,7 +74,7 @@ public record TreasuredFishMapForEmeralds(String displayName, int maxUses, int v
             }
             else
             {
-                var nearest = serverLevel.getPoiManager().findClosest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), traderPos, 100, PoiManager.Occupancy.ANY);
+                var nearest = serverLevel.getPoiManager().findClosest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), visibleOnMap, traderPos, 100, PoiManager.Occupancy.ANY);
 
                 if (nearest.isPresent())
                 {
@@ -100,7 +104,7 @@ public record TreasuredFishMapForEmeralds(String displayName, int maxUses, int v
 
     private static ItemStack createTreasuredFishMap(ServerLevel serverLevel, BlockPos blockPos, String displayName, int tier)
     {
-        var itemStack = MapItem.create(serverLevel, blockPos.getX(), blockPos.getZ(), (byte) 1, true, true);
+        var itemStack = MapItem.create(serverLevel, blockPos.getX(), blockPos.getZ(), MAP_ZOOM, true, true);
         MapItem.renderBiomePreviewMap(serverLevel, itemStack);
         MapItemSavedData.addTargetDecoration(itemStack, blockPos, "+", FOTMapDecorationTypes.TREASURED_FISH);
         itemStack.setHoverName(Component.translatable(displayName));

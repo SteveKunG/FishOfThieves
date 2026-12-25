@@ -28,6 +28,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Set;
+import java.util.function.Predicate;
 
 public class TreasuredFishMapFunction extends LootItemConditionalFunction
 {
@@ -72,7 +73,8 @@ public class TreasuredFishMapFunction extends LootItemConditionalFunction
             }
 
             var serverLevel = context.getLevel();
-            var farthest = ShoalSpawner.findFarthest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), BlockPos.containing(vec3), this.minimumSearchRadius, this.maximumSearchRadius, serverLevel.getPoiManager());
+            Predicate<BlockPos> visibleOnMap = blockPos -> ShoalSpawner.isVisibleOnMap(blockPos, this.zoom);
+            var farthest = ShoalSpawner.findFarthest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), visibleOnMap, BlockPos.containing(vec3), this.minimumSearchRadius, this.maximumSearchRadius, serverLevel.getPoiManager());
 
             if (farthest.isPresent())
             {
@@ -82,7 +84,7 @@ public class TreasuredFishMapFunction extends LootItemConditionalFunction
             }
             else
             {
-                var attemptPos = ShoalSpawner.attemptSpawnShoal(serverLevel, BlockPos.containing(vec3), this.maxAttempt);
+                var attemptPos = ShoalSpawner.attemptSpawnShoal(serverLevel, visibleOnMap, BlockPos.containing(vec3), this.maxAttempt);
 
                 if (attemptPos != null)
                 {
@@ -91,7 +93,7 @@ public class TreasuredFishMapFunction extends LootItemConditionalFunction
                 }
                 else
                 {
-                    var nearest = serverLevel.getPoiManager().findClosest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), BlockPos.containing(vec3), this.maximumSearchRadius, PoiManager.Occupancy.ANY);
+                    var nearest = serverLevel.getPoiManager().findClosest(holder -> holder.is(FOTPoiTypes.NATURAL_SHOAL), visibleOnMap, BlockPos.containing(vec3), this.maximumSearchRadius, PoiManager.Occupancy.ANY);
 
                     if (nearest.isPresent())
                     {

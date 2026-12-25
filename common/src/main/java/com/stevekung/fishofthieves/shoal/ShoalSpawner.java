@@ -28,12 +28,38 @@ public final class ShoalSpawner
     @Nullable
     public static BlockPos spawn(ServerLevel level, int x, int z)
     {
-        return spawnShoalAtSuitablePos(level, level.getBlockRandomPos(x, level.getSeaLevel(), z, 0));
+        return spawn(level, x, z, blockPos -> true);
     }
 
-    public static Optional<BlockPos> findFarthest(Predicate<Holder<PoiType>> typePredicate, BlockPos pos, int minimumDistance, int maximumDistance, PoiManager poiManager)
+    @Nullable
+    private static BlockPos spawn(ServerLevel level, int x, int z, Predicate<BlockPos> posPredicate)
     {
-        return getInRange(typePredicate, pos, minimumDistance, maximumDistance, poiManager).map(PoiRecord::getPos).max(Comparator.comparingDouble(blockPos2 -> blockPos2.distSqr(pos)));
+        var blockPos = level.getBlockRandomPos(x, level.getSeaLevel(), z, 0);
+        return posPredicate.test(blockPos) ? spawnShoalAtSuitablePos(level, blockPos) : null;
+    }
+
+    /**
+     * Maps are aligned to a fixed grid, and vanilla removes any decoration further than 63 map pixels from the map center.
+     * A shoal located on the outermost pixels of its map will never have an icon.
+     *
+     * @see net.minecraft.world.level.saveddata.maps.MapItemSavedData#createFresh
+     * @see net.minecraft.world.level.saveddata.maps.MapItemSavedData#addDecoration
+     */
+    public static boolean isVisibleOnMap(BlockPos blockPos, byte zoom)
+    {
+        return isVisibleOnMapAxis(blockPos.getX(), zoom) && isVisibleOnMapAxis(blockPos.getZ(), zoom);
+    }
+
+    private static boolean isVisibleOnMapAxis(int coordinate, byte zoom)
+    {
+        var blocksPerPixel = 1 << zoom;
+        var distanceFromCenter = Math.floorMod(coordinate + 64, 128 * blocksPerPixel) - 64 * blocksPerPixel;
+        return Math.abs(distanceFromCenter) <= 63 * blocksPerPixel;
+    }
+
+    public static Optional<BlockPos> findFarthest(Predicate<Holder<PoiType>> typePredicate, Predicate<BlockPos> posPredicate, BlockPos pos, int minimumDistance, int maximumDistance, PoiManager poiManager)
+    {
+        return getInRange(typePredicate, pos, minimumDistance, maximumDistance, poiManager).map(PoiRecord::getPos).filter(posPredicate).max(Comparator.comparingDouble(blockPos2 -> blockPos2.distSqr(pos)));
     }
 
     private static Stream<PoiRecord> getInRange(Predicate<Holder<PoiType>> typePredicate, BlockPos center, int minimumDistance, int maximumDistance, PoiManager poiManager)
@@ -73,7 +99,7 @@ public final class ShoalSpawner
         });
     }
 
-    public static BlockPos attemptSpawnShoal(ServerLevel serverLevel, BlockPos blockPos, int maxAttempt)
+    public static BlockPos attemptSpawnShoal(ServerLevel serverLevel, Predicate<BlockPos> posPredicate, BlockPos blockPos, int maxAttempt)
     {
         if (maxAttempt > 0)
         {
@@ -82,7 +108,7 @@ public final class ShoalSpawner
 
             for (var chunkPos : ChunkPos.rangeClosed(currentChunkPos, 8).toList())
             {
-                shoalPos = ShoalSpawner.spawn(serverLevel, chunkPos.getMinBlockX(), chunkPos.getMinBlockZ());
+                shoalPos = ShoalSpawner.spawn(serverLevel, chunkPos.getMinBlockX(), chunkPos.getMinBlockZ(), posPredicate);
 
                 if (shoalPos != null)
                 {
@@ -93,7 +119,7 @@ public final class ShoalSpawner
             if (shoalPos == null)
             {
                 FishOfThieves.LOGGER.debug("Shoal spawning attempt: {}", maxAttempt);
-                return attemptSpawnShoal(serverLevel, blockPos, maxAttempt - 1);
+                return attemptSpawnShoal(serverLevel, posPredicate, blockPos, maxAttempt - 1);
             }
             else
             {
@@ -101,6 +127,7 @@ public final class ShoalSpawner
                 return shoalPos.below();
             }
         }
+        FishOfThieves.LOGGER.debug("Cannot spawn shoal any further at: {}", blockPos);
         return null;
     }
 
