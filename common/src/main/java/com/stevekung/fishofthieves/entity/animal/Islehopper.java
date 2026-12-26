@@ -1,8 +1,5 @@
 package com.stevekung.fishofthieves.entity.animal;
 
-import java.util.List;
-import java.util.stream.Stream;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.AbstractThievesFish;
 import com.stevekung.fishofthieves.entity.ai.AbstractThievesFishAi;
@@ -12,7 +9,6 @@ import com.stevekung.fishofthieves.registry.variant.IslehopperVariants;
 import com.stevekung.fishofthieves.utils.Continentalness;
 import com.stevekung.fishofthieves.utils.PeakTypes;
 import com.stevekung.fishofthieves.utils.TerrainUtils;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
@@ -34,6 +30,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
+
+import java.util.List;
+import java.util.stream.Stream;
 
 public class Islehopper extends AbstractThievesFish<IslehopperVariant>
 {

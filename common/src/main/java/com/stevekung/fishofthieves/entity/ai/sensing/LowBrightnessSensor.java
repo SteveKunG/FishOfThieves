@@ -1,16 +1,15 @@
 package com.stevekung.fishofthieves.entity.ai.sensing;
 
-import java.util.Optional;
-import java.util.Set;
-
 import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.level.material.Fluids;
+
+import java.util.Optional;
+import java.util.Set;
 
 public class LowBrightnessSensor extends Sensor<LivingEntity>
 {

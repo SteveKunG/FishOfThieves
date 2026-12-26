@@ -1,16 +1,15 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.function.ToIntFunction;
-
 import com.mojang.serialization.Codec;
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.*;
+
+import java.util.function.ToIntFunction;
 
 public class FOTGameRules
 {

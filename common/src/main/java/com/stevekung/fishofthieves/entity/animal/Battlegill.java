@@ -1,16 +1,11 @@
 package com.stevekung.fishofthieves.entity.animal;
 
-import java.util.List;
-
-import org.jspecify.annotations.Nullable;
-
 import com.stevekung.fishofthieves.entity.AbstractSchoolingThievesFish;
 import com.stevekung.fishofthieves.entity.ai.BattlegillAi;
 import com.stevekung.fishofthieves.entity.variant.BattlegillVariant;
 import com.stevekung.fishofthieves.registry.*;
 import com.stevekung.fishofthieves.registry.variant.BattlegillVariants;
 import com.stevekung.fishofthieves.utils.TerrainUtils;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -35,6 +30,9 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class Battlegill extends AbstractSchoolingThievesFish<BattlegillVariant>
 {

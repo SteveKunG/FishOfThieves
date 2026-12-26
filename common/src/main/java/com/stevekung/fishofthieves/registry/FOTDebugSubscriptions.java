@@ -1,16 +1,15 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.List;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.network.DebugCenterPosStructureInfo;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.debug.DebugSubscription;
+
+import java.util.List;
 
 public class FOTDebugSubscriptions
 {

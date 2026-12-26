@@ -2,7 +2,6 @@ package com.stevekung.fishofthieves.feature.blockpredicates;
 
 import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.registry.FOTBlockPredicateTypes;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;

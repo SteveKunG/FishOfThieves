@@ -1,10 +1,6 @@
 package com.stevekung.fishofthieves.entity.ai.sensing;
 
-import java.util.Optional;
-import java.util.Set;
-
 import com.stevekung.fishofthieves.registry.FOTTags;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,6 +9,9 @@ import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BubbleColumnBlock;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Optional;
+import java.util.Set;
 
 public class MagmaBlockSensor extends Sensor<LivingEntity>
 {

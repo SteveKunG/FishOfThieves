@@ -1,15 +1,9 @@
 package com.stevekung.fishofthieves.client.renderer.entity;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.joml.Quaternionf;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.stevekung.fishofthieves.client.renderer.entity.state.ShoalRenderState;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.mixin.client.accessor.EntityRenderDispatcherAccessor;
-
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -18,6 +12,10 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import org.joml.Quaternionf;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ShoalRenderer extends EntityRenderer<Shoal, ShoalRenderState>
 {

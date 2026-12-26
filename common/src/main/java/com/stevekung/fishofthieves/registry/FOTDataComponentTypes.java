@@ -1,15 +1,14 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.function.UnaryOperator;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.variant.*;
-
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.ExtraCodecs;
+
+import java.util.function.UnaryOperator;
 
 public class FOTDataComponentTypes
 {

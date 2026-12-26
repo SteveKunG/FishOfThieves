@@ -1,17 +1,16 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.Set;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.blockentity.FOTHangingSignBlockEntity;
 import com.stevekung.fishofthieves.blockentity.FOTSignBlockEntity;
 import com.stevekung.fishofthieves.blockentity.FishPlaqueBlockEntity;
-
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+
+import java.util.Set;
 
 public class FOTBlockEntityTypes
 {

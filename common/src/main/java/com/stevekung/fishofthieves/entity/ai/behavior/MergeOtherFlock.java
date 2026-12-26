@@ -1,16 +1,15 @@
 package com.stevekung.fishofthieves.entity.ai.behavior;
 
+import com.stevekung.fishofthieves.entity.AbstractFlockFish;
+import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.ai.behavior.Behavior;
+import net.minecraft.world.entity.ai.memory.MemoryStatus;
+
 import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
-
-import com.stevekung.fishofthieves.entity.AbstractFlockFish;
-import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
-
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.ai.behavior.Behavior;
-import net.minecraft.world.entity.ai.memory.MemoryStatus;
 
 public class MergeOtherFlock extends Behavior<AbstractFlockFish>
 {

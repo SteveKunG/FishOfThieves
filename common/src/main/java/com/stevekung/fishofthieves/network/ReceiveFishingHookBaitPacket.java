@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.network;
 
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

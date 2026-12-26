@@ -1,11 +1,8 @@
 package com.stevekung.fishofthieves.item;
 
-import java.util.function.Consumer;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.ThievesFish;
 import com.stevekung.fishofthieves.entity.variant.AbstractFishVariant;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -18,6 +15,8 @@ import net.minecraft.util.Util;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.TypedEntityData;
+
+import java.util.function.Consumer;
 
 public class FOTSpawnEggItem<T extends AbstractFishVariant> extends SpawnEggItem
 {

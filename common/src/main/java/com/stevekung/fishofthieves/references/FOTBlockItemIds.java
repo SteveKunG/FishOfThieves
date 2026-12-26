@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.references;
 
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.references.BlockItemId;
 
 public class FOTBlockItemIds

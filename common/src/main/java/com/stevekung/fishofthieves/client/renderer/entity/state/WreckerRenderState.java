@@ -1,13 +1,12 @@
 package com.stevekung.fishofthieves.client.renderer.entity.state;
 
-import java.util.function.Function;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.variant.WreckerVariant;
 import com.stevekung.fishofthieves.registry.variant.WreckerVariants;
-
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+
+import java.util.function.Function;
 
 public class WreckerRenderState extends ThievesFishRenderState
 {

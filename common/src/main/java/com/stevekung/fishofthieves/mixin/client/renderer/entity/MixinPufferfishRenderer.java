@@ -1,16 +1,14 @@
 package com.stevekung.fishofthieves.mixin.client.renderer.entity;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.renderer.entity.PufferfishRenderer;
+import net.minecraft.client.renderer.entity.state.PufferfishRenderState;
+import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
-
-import net.minecraft.client.renderer.entity.PufferfishRenderer;
-import net.minecraft.client.renderer.entity.state.PufferfishRenderState;
-import net.minecraft.util.Mth;
 
 @Mixin(PufferfishRenderer.class)
 public class MixinPufferfishRenderer

@@ -1,10 +1,7 @@
 package com.stevekung.fishofthieves.entity.ai.behavior;
 
-import java.util.Map;
-
 import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
 import com.stevekung.fishofthieves.registry.FOTSoundEvents;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -15,6 +12,8 @@ import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.level.material.Fluids;
+
+import java.util.Map;
 
 public class FishBreaching<E extends LivingEntity> extends Behavior<E>
 {

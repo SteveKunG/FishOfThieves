@@ -1,10 +1,7 @@
 package com.stevekung.fishofthieves.registry;
 
-import java.util.function.Function;
-
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.block.*;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -25,6 +22,8 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
+
+import java.util.function.Function;
 
 @SuppressWarnings("deprecation")
 public class FOTBlocks

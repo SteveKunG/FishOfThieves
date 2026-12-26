@@ -1,16 +1,15 @@
 package com.stevekung.fishofthieves.structure;
 
-import java.util.Optional;
-
 import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.registry.FOTStructures;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+
+import java.util.Optional;
 
 public class SeapostStructure extends Structure
 {

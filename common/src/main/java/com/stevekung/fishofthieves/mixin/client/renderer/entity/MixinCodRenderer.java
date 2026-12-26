@@ -1,11 +1,10 @@
 package com.stevekung.fishofthieves.mixin.client.renderer.entity;
 
+import net.minecraft.client.renderer.entity.CodRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-
-import net.minecraft.client.renderer.entity.CodRenderer;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 @Mixin(CodRenderer.class)
 public class MixinCodRenderer

@@ -3,7 +3,6 @@ package com.stevekung.fishofthieves.api.block.fish_plaque;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.registry.FOTRegistries;
-
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.resources.Identifier;

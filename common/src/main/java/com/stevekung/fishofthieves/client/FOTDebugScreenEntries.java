@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.client;
 
 import com.stevekung.fishofthieves.FishOfThieves;
-
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.components.debug.DebugEntryNoop;
