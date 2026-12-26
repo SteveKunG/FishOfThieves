@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.entity.variant.SpawnCondition;
 import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.level.block.BeehiveBlock;
@@ -27,7 +27,7 @@ public record HasBeehiveCheck(int honeyLevel, int distance) implements SpawnCond
     public boolean test(SpawnContext context)
     {
         var poiManager = context.level().getLevel().getPoiManager();
-        var optional = poiManager.findClosest(type -> type.is(PoiTypes.BEEHIVE) || type.is(PoiTypes.BEE_NEST), context.pos(), this.distance, PoiManager.Occupancy.ANY);
+        var optional = poiManager.findClosest(type -> type.is(PoiTypeIds.BEEHIVE) || type.is(PoiTypeIds.BEE_NEST), context.pos(), this.distance, PoiManager.Occupancy.ANY);
 
         if (optional.isPresent())
         {
