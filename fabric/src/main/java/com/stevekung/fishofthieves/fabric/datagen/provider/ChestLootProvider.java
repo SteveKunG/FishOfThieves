@@ -1,6 +1,5 @@
 package com.stevekung.fishofthieves.fabric.datagen.provider;
 
-import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.loot.function.FOTTagEntry;
 import com.stevekung.fishofthieves.loot.function.TreasuredFishMapFunction;
 import com.stevekung.fishofthieves.registry.FOTItems;
@@ -12,7 +11,6 @@ import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvi
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.util.RandomSource;
@@ -103,8 +101,7 @@ public class ChestLootProvider extends SimpleFabricLootTableSubProvider
                                         .setMinimumSearchRadius(50)
                                         .setMaximumSearchRadius(100)
                                         .setMaxAttempt(10)
-                                        .setHighTierChance(0.4f))
-                                .apply(SetNameFunction.setName(Component.translatable(Shoal.FILLED_MAP_TREASURED_FISH), SetNameFunction.Target.ITEM_NAME)))));
+                                        .setHighTierChance(0.4f)))));
 
         consumer.accept(FOTLootTables.Chests.SEAPOST_BARREL_COMBAT, LootTable.lootTable()
                 .withPool(LootPool.lootPool()

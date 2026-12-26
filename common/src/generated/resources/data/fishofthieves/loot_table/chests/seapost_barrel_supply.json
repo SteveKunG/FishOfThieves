@@ -128,23 +128,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": [
-            {
-              "type": "fishofthieves:treasured_fish_map",
-              "high_tier_chance": 0.4,
-              "max_attempt": 10,
-              "maximum_search_radius": 100,
-              "minimum_search_radius": 50,
-              "zoom": 1
-            },
-            {
-              "type": "minecraft:set_name",
-              "name": {
-                "translate": "filled_map.fishofthieves_treasured_fish"
-              },
-              "target": "item_name"
-            }
-          ],
+          "modifier": {
+            "type": "fishofthieves:treasured_fish_map",
+            "high_tier_chance": 0.4,
+            "max_attempt": 10,
+            "maximum_search_radius": 100,
+            "minimum_search_radius": 50,
+            "zoom": 1
+          },
           "name": "minecraft:map"
         }
       ],

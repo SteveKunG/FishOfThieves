@@ -4,14 +4,14 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.stevekung.fishofthieves.FishOfThieves;
+import com.stevekung.fishofthieves.item.LegacyTreasuredFishMap;
 import com.stevekung.fishofthieves.item.trade.RestockableData;
 import com.stevekung.fishofthieves.item.trade.RestockableVillager;
 import com.stevekung.fishofthieves.item.trade.TreasuredFishMapRestock;
 import com.stevekung.fishofthieves.registry.FOTDataComponentTypes;
-import com.stevekung.fishofthieves.registry.FOTMapDecorationTypes;
+import com.stevekung.fishofthieves.registry.FOTItems;
 import com.stevekung.fishofthieves.registry.FOTTags;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
@@ -30,7 +30,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
-import java.util.function.Predicate;
 
 @Mixin(AbstractVillager.class)
 public abstract class MixinAbstractVillager extends AgeableMob implements RestockableVillager
@@ -93,33 +92,23 @@ public abstract class MixinAbstractVillager extends AgeableMob implements Restoc
     }
 
     @Unique
-    @SuppressWarnings("deprecation")
     private void validateTreasuredFishMapIndex(MerchantOffers offers)
     {
         for (var index = 0; index < offers.size(); index++)
         {
             var offer = offers.get(index);
-            var result = offer.getResult();
             var finalIndex = index;
-            Predicate<RestockableData> removeFunction = restockableData -> restockableData.index() == finalIndex;
 
-            // Check if current offer index is not a filled map or does not contain map decoration component
-            if (!result.is(Items.FILLED_MAP) || !result.has(DataComponents.MAP_DECORATIONS))
+            // Offers saved in 26.3 before the treasured fish map had its own item
+            if (LegacyTreasuredFishMap.is(offer.getResult()))
             {
-                this.restockableDataSet.removeIf(removeFunction);
+                ((TreasuredFishMapRestock) offer).fishofthieves$setResult(LegacyTreasuredFishMap.convert(offer.getResult()));
             }
-            // Check for filled map but isn't treasured fish map
-            else if (result.is(Items.FILLED_MAP) && result.has(DataComponents.MAP_DECORATIONS))
-            {
-                var mapDecorations = result.get(DataComponents.MAP_DECORATIONS);
 
-                for (var entry : mapDecorations.decorations().values())
-                {
-                    if (!entry.type().is(FOTMapDecorationTypes.TREASURED_FISH))
-                    {
-                        this.restockableDataSet.removeIf(removeFunction);
-                    }
-                }
+            // Remove restockable data if the offer at this index is not a treasured fish map
+            if (!offer.getResult().is(FOTItems.TREASURED_FISH_MAP))
+            {
+                this.restockableDataSet.removeIf(restockableData -> restockableData.index() == finalIndex);
             }
         }
     }
