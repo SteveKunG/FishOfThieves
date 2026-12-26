@@ -1,6 +1,5 @@
 package com.stevekung.fishofthieves.fabric.datagen.provider;
 
-import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.loot.function.FOTTagEntry;
 import com.stevekung.fishofthieves.loot.function.TreasuredFishMapFunction;
 import com.stevekung.fishofthieves.registry.FOTItems;
@@ -12,7 +11,6 @@ import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvi
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.util.RandomSource;
@@ -86,12 +84,10 @@ public class ChestLootProvider extends SimpleFabricLootTableSubProvider
                                 .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2))))
                         .add(LootItem.lootTableItem(Items.OAK_PLANKS).setWeight(8)
                                 .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 6))))
-                        .add(TagEntry.expandTag(this.items.getOrThrow(FOTTags.Items.WORMS)).setWeight(5)
-                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(8, 16))))
+                        .add(TagEntry.expandTag(this.items.getOrThrow(FOTTags.Items.WORMS)).setWeight(5))
                         .add(LootItem.lootTableItem(Items.OAK_LOG).setWeight(2)
                                 .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 8))))
-                        .add(FOTTagEntry.expandTag(this.items.getOrThrow(FOTTags.Items.THIEVES_FISH)).setWeight(3)
-                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+                        .add(FOTTagEntry.expandTag(this.items.getOrThrow(FOTTags.Items.THIEVES_FISH)).setWeight(3))
                         .add(LootItem.lootTableItem(Items.MAP)
                                 .apply(ExplorationMapFunction.makeExplorationMap(this.structures.getOrThrow(StructureTags.ON_TREASURE_MAPS))
                                         .setMapDecoration(MapDecorationTypes.RED_X)
@@ -105,8 +101,7 @@ public class ChestLootProvider extends SimpleFabricLootTableSubProvider
                                         .setMinimumSearchRadius(50)
                                         .setMaximumSearchRadius(100)
                                         .setMaxAttempt(10)
-                                        .setHighTierChance(0.4f))
-                                .apply(SetNameFunction.setName(Component.translatable(Shoal.FILLED_MAP_TREASURED_FISH), SetNameFunction.Target.ITEM_NAME)))));
+                                        .setHighTierChance(0.4f)))));
 
         consumer.accept(FOTLootTables.Chests.SEAPOST_BARREL_COMBAT, LootTable.lootTable()
                 .withPool(LootPool.lootPool()

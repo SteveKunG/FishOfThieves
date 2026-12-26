@@ -124,6 +124,7 @@ public final class ShoalSpawner
                 return shoalPos.below();
             }
         }
+        FishOfThieves.LOGGER.debug("Cannot spawn shoal any further at: {}", blockPos);
         return null;
     }
 

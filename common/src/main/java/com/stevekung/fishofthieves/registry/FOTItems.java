@@ -19,6 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.component.MapDecorations;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
@@ -224,6 +225,8 @@ public class FOTItems
 
     public static final Item COCONUT_BOAT = register("coconut_boat", properties -> new BoatItem(properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).spawns(FOTEntities.COCONUT_BOAT).dispensed(DispenseBehaviorIds.BOAT)));
     public static final Item COCONUT_CHEST_BOAT = register("coconut_chest_boat", properties -> new BoatItem(properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).spawns(FOTEntities.COCONUT_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT)));
+
+    public static final Item TREASURED_FISH_MAP = register("treasured_fish_map", MapItem::new, new Item.Properties().component(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY));
 
     public static void init()
     {

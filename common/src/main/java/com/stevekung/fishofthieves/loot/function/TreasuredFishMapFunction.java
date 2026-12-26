@@ -10,6 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.stevekung.fishofthieves.FishOfThieves;
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.registry.FOTDataComponentTypes;
+import com.stevekung.fishofthieves.registry.FOTItems;
 import com.stevekung.fishofthieves.registry.FOTMapDecorationTypes;
 import com.stevekung.fishofthieves.registry.FOTPoiTypes;
 import com.stevekung.fishofthieves.shoal.ShoalSpawner;
@@ -126,7 +127,8 @@ public class TreasuredFishMapFunction extends LootItemConditionalFunction.Contex
 
     private static ItemStack createTreasuredFishMap(ServerLevel serverLevel, BlockPos shoalPos, byte zoom, int tier, int cost)
     {
-        var itemStack = MapItem.create(serverLevel, shoalPos.getX(), shoalPos.getZ(), zoom, true, true);
+        var itemStack = new ItemStack(FOTItems.TREASURED_FISH_MAP);
+        MapItem.applyNewSavedData(serverLevel, itemStack, shoalPos.getX(), shoalPos.getZ(), zoom, true, true);
         MapItem.renderBiomePreviewMap(serverLevel, itemStack);
         MapItemSavedData.addTargetDecoration(itemStack, shoalPos, "+", FOTMapDecorationTypes.TREASURED_FISH);
         Shoal.setTreasuredShoal(serverLevel, shoalPos, tier);

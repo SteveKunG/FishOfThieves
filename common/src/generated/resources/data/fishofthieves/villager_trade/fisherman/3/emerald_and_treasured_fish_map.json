@@ -9,16 +9,9 @@
       "zoom": 1
     },
     {
-      "type": "minecraft:set_name",
-      "name": {
-        "translate": "filled_map.fishofthieves_treasured_fish"
-      },
-      "target": "item_name"
-    },
-    {
       "type": "minecraft:filtered",
       "item_filter": {
-        "items": "minecraft:filled_map",
+        "items": "fishofthieves:treasured_fish_map",
         "predicates": {
           "minecraft:map_id": {}
         }

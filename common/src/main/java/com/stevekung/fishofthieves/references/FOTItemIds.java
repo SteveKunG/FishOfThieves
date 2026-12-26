@@ -61,6 +61,7 @@ public class FOTItemIds
     public static final ResourceKey<Item> GREAT_MOUTH_POTTERY_SHERD = create("great_mouth_pottery_sherd");
     public static final ResourceKey<Item> COCONUT_BOAT = create("coconut_boat");
     public static final ResourceKey<Item> COCONUT_CHEST_BOAT = create("coconut_chest_boat");
+    public static final ResourceKey<Item> TREASURED_FISH_MAP = create("treasured_fish_map");
 
     public static final List<ResourceKey<Item>> FISH_BUCKETS = List.of(SPLASHTAIL_BUCKET, PONDIE_BUCKET, ISLEHOPPER_BUCKET, ANCIENTSCALE_BUCKET, PLENTIFIN_BUCKET, WILDSPLASH_BUCKET, DEVILFISH_BUCKET, BATTLEGILL_BUCKET, WRECKER_BUCKET, STORMFISH_BUCKET);
 

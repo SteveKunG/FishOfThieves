@@ -8,11 +8,7 @@ import java.util.Set;
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
 import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.entity.ai.behavior.CreateFishFlock;
-import com.stevekung.fishofthieves.entity.ai.behavior.FishBreaching;
-import com.stevekung.fishofthieves.entity.ai.behavior.FollowFlockLeader;
-import com.stevekung.fishofthieves.entity.ai.behavior.MergeOtherFlock;
-import com.stevekung.fishofthieves.entity.ai.behavior.StartAttackingIgnoreFlockLeader;
+import com.stevekung.fishofthieves.entity.ai.behavior.*;
 import com.stevekung.fishofthieves.entity.animal.Devilfish;
 import com.stevekung.fishofthieves.registry.FOTMemoryModuleTypes;
 

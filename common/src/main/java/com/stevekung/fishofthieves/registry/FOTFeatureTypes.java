@@ -2,12 +2,7 @@ package com.stevekung.fishofthieves.registry;
 
 import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.feature.FishBoneFeature;
-import com.stevekung.fishofthieves.feature.SimpleAgeBlockFeature;
-import com.stevekung.fishofthieves.feature.SingleBlockFeature;
-import com.stevekung.fishofthieves.feature.TropicalIslandBlockBlobFeature;
-import com.stevekung.fishofthieves.feature.TropicalIslandShoreFeature;
-
+import com.stevekung.fishofthieves.feature.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.Feature;

@@ -70,6 +70,7 @@ public class ItemTagsProvider extends FabricTagsProvider.ItemTagsProvider
                 FOTItemIds.KRAKEN_POTTERY_SHERD, FOTItemIds.MEGALODON_POTTERY_SHERD, FOTItemIds.GREAT_MOUTH_POTTERY_SHERD);
         this.builder(ItemTags.NAUTILUS_TAMING_ITEMS).add(FOTItemIds.ISLEHOPPER, FOTItemIds.ISLEHOPPER_BUCKET);
         this.builder(ItemTags.NAUTILUS_BUCKET_FOOD).forceAddTag(FOTTags.Items.THIEVES_FISH_BUCKET);
+        this.builder(ItemTags.CLONABLE_MAPS).add(FOTItemIds.TREASURED_FISH_MAP);
 
         this.builder(FOTTags.Items.THIEVES_FISH_BUCKET).add(FOTItemIds.FISH_BUCKETS.toArray(ResourceKey[]::new));
         this.builder(FOTTags.Items.THIEVES_FISH).add(Arrays.stream(rawFishes).toArray(ResourceKey[]::new));

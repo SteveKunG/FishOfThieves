@@ -128,6 +128,7 @@ public class ModelProvider extends FabricModelProvider
         generator.generateFlatItem(FOTItems.MEGALODON_POTTERY_SHERD, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(FOTItems.GREAT_MOUTH_POTTERY_SHERD, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(FOTItems.GUARDIAN_FRUIT, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(FOTItems.TREASURED_FISH_MAP, ModelTemplates.FLAT_ITEM);
     }
 
     @Override

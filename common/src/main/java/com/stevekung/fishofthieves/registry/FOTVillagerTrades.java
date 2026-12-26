@@ -1,7 +1,6 @@
 package com.stevekung.fishofthieves.registry;
 
 import com.stevekung.fishofthieves.FishOfThieves;
-import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import com.stevekung.fishofthieves.item.FOTMobBucketItem;
 import com.stevekung.fishofthieves.loot.function.TreasuredFishMapFunction;
 
@@ -11,7 +10,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -20,7 +18,6 @@ import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.item.trading.VillagerTrades;
 import net.minecraft.world.level.storage.loot.functions.DiscardItem;
 import net.minecraft.world.level.storage.loot.functions.FilteredFunction;
-import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
 
 public class FOTVillagerTrades
 {
@@ -127,8 +124,7 @@ public class FOTVillagerTrades
                                 .setMaxAttempt(10)
                                 .setTier(1)
                                 .build()),
-                        Holder.direct(SetNameFunction.setName(Component.translatable(Shoal.FILLED_MAP_TREASURED_FISH), SetNameFunction.Target.ITEM_NAME).build()),
-                        Holder.direct(FilteredFunction.filtered(new ItemPredicate.Builder().of(itemLookup, Items.FILLED_MAP)
+                        Holder.direct(FilteredFunction.filtered(new ItemPredicate.Builder().of(itemLookup, FOTItems.TREASURED_FISH_MAP)
                                         .withComponents(DataComponentMatchers.Builder.components().any(DataComponents.MAP_ID).build()).build())
                                 .onFail(DiscardItem.discardItem().build()).build())
                 ).build());
@@ -145,8 +141,7 @@ public class FOTVillagerTrades
                         .setMaxAttempt(10)
                         .setTier(2)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable(Shoal.FILLED_MAP_TREASURED_FISH), SetNameFunction.Target.ITEM_NAME).build()),
-                Holder.direct(FilteredFunction.filtered(new ItemPredicate.Builder().of(itemLookup, Items.FILLED_MAP)
+                Holder.direct(FilteredFunction.filtered(new ItemPredicate.Builder().of(itemLookup, FOTItems.TREASURED_FISH_MAP)
                                 .withComponents(DataComponentMatchers.Builder.components().any(DataComponents.MAP_ID).build()).build())
                         .onFail(DiscardItem.discardItem().build()).build())
                 ).build());
