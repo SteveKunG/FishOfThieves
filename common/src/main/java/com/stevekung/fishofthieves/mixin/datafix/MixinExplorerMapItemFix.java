@@ -2,11 +2,7 @@ package com.stevekung.fishofthieves.mixin.datafix;
 
 import com.stevekung.fishofthieves.entity.shoal.Shoal;
 import net.minecraft.util.datafix.fixes.ExplorerMapItemFix;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Mutable;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
