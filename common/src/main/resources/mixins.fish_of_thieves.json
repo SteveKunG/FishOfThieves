@@ -57,6 +57,8 @@
     "level.MixinServerLevel",
     "level.block.entity.MixinDecoratedPotPatterns",
     "level.block.state.MixinBlockBehaviour",
+    "level.levelgen.MixinBeardifier",
+    "level.levelgen.MixinTerrainAdjustment",
     "loot.MixinLootPoolSingletonContainer_Builder",
     "map.MixinMapDecoration_Type",
     "map.MixinMapItemSavedData",
