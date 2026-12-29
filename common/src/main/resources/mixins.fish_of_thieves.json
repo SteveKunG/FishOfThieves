@@ -64,6 +64,8 @@
     "level.block.entity.MixinDecoratedPotPatterns",
     "level.block.state.MixinBlockBehaviour",
     "level.block.state.MixinWoodType",
+    "level.levelgen.MixinBeardifier",
+    "level.levelgen.MixinTerrainAdjustment",
     "loot.MixinLootPoolSingletonContainer_Builder",
     "trading.MixinAbstractVillager",
     "trading.MixinMerchantOffer",

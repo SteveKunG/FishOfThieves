@@ -27,7 +27,7 @@ public class FOTStructures
     public static void bootstrap(BootstrapContext<Structure> context)
     {
         var holderGetter = context.lookup(Registries.BIOME);
-        context.register(Key.SEAPOST, new SeapostStructure(new Structure.StructureSettings.Builder(holderGetter.getOrThrow(FOTTags.Biomes.HAS_SEAPOST)).terrainAdapation(TerrainAdjustment.BEARD_THIN).build()));
+        context.register(Key.SEAPOST, new SeapostStructure(new Structure.StructureSettings.Builder(holderGetter.getOrThrow(FOTTags.Biomes.HAS_SEAPOST)).terrainAdapation(FOTTerrainAdjustments.SEAPOST).build()));
         context.register(Key.GUARDIAN_FRUIT_TREE, new GuardianFruitTreeStructure(0.85f, new Structure.StructureSettings.Builder(holderGetter.getOrThrow(BiomeTags.IS_DEEP_OCEAN)).terrainAdapation(TerrainAdjustment.BEARD_THIN).build()));
     }
 
