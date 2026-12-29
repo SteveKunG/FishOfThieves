@@ -7,15 +7,15 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.Beardifier;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.List;
 import java.util.function.Predicate;
 
 @Mixin(Beardifier.class)
@@ -40,10 +40,20 @@ class MixinBeardifier
         return predicate.and(structure -> structure.terrainAdaptation() != FOTTerrainAdjustments.SEAPOST);
     }
 
-    @Inject(method = "forStructuresInChunk", at = @At("RETURN"))
-    private static void fishofthieves$addSeapostBeardifier(StructureManager structureManager, ChunkPos chunkPos, CallbackInfoReturnable<Beardifier> info)
+    @ModifyReturnValue(method = "forStructuresInChunk", at = @At("RETURN"))
+    private static Beardifier fishofthieves$addSeapostBeardifier(Beardifier original, StructureManager structureManager, ChunkPos chunkPos)
     {
-        ((MixinBeardifier) (Object) info.getReturnValue()).seapostBeardifier = SeapostBeardifier.create(structureManager, chunkPos);
+        var seapostBeardifier = SeapostBeardifier.create(structureManager, chunkPos);
+
+        if (seapostBeardifier == null)
+        {
+            return original;
+        }
+
+        // The empty one is shared between all chunks and never computes anything without a box
+        var beardifier = original == Beardifier.EMPTY ? new Beardifier(List.of(), List.of(), new BoundingBox(chunkPos.getWorldPosition())) : original;
+        ((MixinBeardifier) (Object) beardifier).seapostBeardifier = seapostBeardifier;
+        return beardifier;
     }
 
     @ModifyReturnValue(method = "compute", at = @At("RETURN"))
