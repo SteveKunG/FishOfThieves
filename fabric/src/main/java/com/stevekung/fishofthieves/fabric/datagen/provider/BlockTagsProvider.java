@@ -132,6 +132,7 @@ public class BlockTagsProvider extends FabricTagProvider.BlockTagProvider
                 FOTBlocks.UNDERRIPE_BANANA_CLUSTER);
         this.getOrCreateTagBuilder(FOTTags.Blocks.BANANA_SHOOTS_PLACEABLE_ON).forceAddTag(BlockTags.DIRT);
         this.getOrCreateTagBuilder(FOTTags.Blocks.MANGO_FRUITS).add(FOTBlocks.MANGO_FRUIT, FOTBlocks.HANGING_MANGO_FRUIT);
+        this.getOrCreateTagBuilder(FOTTags.Blocks.SEAPOST_SLOPE_REPLACEABLES).forceAddTag(BlockTags.DIRT).forceAddTag(BlockTags.SAND).add(Blocks.GRAVEL, Blocks.CLAY, Blocks.SANDSTONE);
 
         this.getOrCreateTagBuilder(FOTTags.Blocks.SERENE_SEASONS_YEAR_ROUND_CROPS)
                 .add(FOTBlocks.BANANA_SHOOTS, FOTBlocks.BANANA_SHOOTS_PLANT,
