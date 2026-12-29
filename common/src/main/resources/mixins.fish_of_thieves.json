@@ -65,6 +65,8 @@
     "level.MixinServerLevel",
     "level.block.state.MixinBlockBehaviour",
     "level.block.state.MixinWoodType",
+    "level.levelgen.MixinBeardifier",
+    "level.levelgen.MixinTerrainAdjustment",
     "loot.MixinUniformContainerBase_Builder",
     "trading.MixinAbstractVillager",
     "trading.MixinMerchantOffer",
