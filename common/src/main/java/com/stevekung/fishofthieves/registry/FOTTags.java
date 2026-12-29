@@ -67,13 +67,13 @@ public interface FOTTags
         TagKey<Block> BANANA_CLUSTERS = TagKey.create(Registries.BLOCK, FishOfThieves.id("banana_clusters"));
         TagKey<Block> BANANA_SHOOTS_PLACEABLE_ON = TagKey.create(Registries.BLOCK, FishOfThieves.id("banana_shoots_placeable_on"));
         TagKey<Block> MANGO_FRUITS = TagKey.create(Registries.BLOCK, FishOfThieves.id("mango_fruits"));
+        TagKey<Block> SEAPOST_SLOPE_REPLACEABLES = TagKey.create(Registries.BLOCK, FishOfThieves.id("seapost_slope_replaceables"));
 
         TagKey<Block> SERENE_SEASONS_SPRING_CROPS = TagKey.create(Registries.BLOCK, Identifier.tryParse("sereneseasons:spring_crops"));
         TagKey<Block> SERENE_SEASONS_SUMMER_CROPS = TagKey.create(Registries.BLOCK, Identifier.tryParse("sereneseasons:summer_crops"));
         TagKey<Block> SERENE_SEASONS_AUTUMN_CROPS = TagKey.create(Registries.BLOCK, Identifier.tryParse("sereneseasons:autumn_crops"));
         TagKey<Block> SERENE_SEASONS_YEAR_ROUND_CROPS = TagKey.create(Registries.BLOCK, Identifier.tryParse("sereneseasons:year_round_crops"));
         TagKey<Block> SERENE_SEASONS_UNBREAKABLE_INFERTILE_CROPS = TagKey.create(Registries.BLOCK, Identifier.tryParse("sereneseasons:unbreakable_infertile_crops"));
-
     }
 
     interface EntityTypes
