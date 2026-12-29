@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:sandstone",
+    "#minecraft:substrate_overworld",
+    "#minecraft:sand"
+  ]
+}

@@ -63,6 +63,8 @@
     "level.MixinLevelChunk",
     "level.MixinServerLevel",
     "level.block.state.MixinBlockBehaviour",
+    "level.levelgen.MixinBeardifier",
+    "level.levelgen.MixinTerrainAdjustment",
     "loot.MixinUniformContainerBase_Builder",
     "trading.MixinAbstractVillager",
     "trading.MixinMerchantOffer",
