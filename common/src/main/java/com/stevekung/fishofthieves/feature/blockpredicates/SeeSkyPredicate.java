@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.stevekung.fishofthieves.registry.FOTBlockPredicateTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicateType;
 
@@ -15,7 +16,7 @@ public class SeeSkyPredicate implements BlockPredicate
     @Override
     public boolean test(LevelAccessor level, BlockPos blockPos)
     {
-        return level.canSeeSky(blockPos);
+        return blockPos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, blockPos.getX(), blockPos.getZ());
     }
 
     @Override
