@@ -5,15 +5,15 @@
     "entries": [
       {
         "data": "fishofthieves:tropical_monstera",
-        "weight": 4
+        "weight": 8
       },
       {
         "data": "fishofthieves:tropical_red_fern",
-        "weight": 2
+        "weight": 3
       },
       {
         "data": "fishofthieves:vertical_banana_leaves",
-        "weight": 1
+        "weight": 2
       }
     ]
   }
