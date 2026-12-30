@@ -21,31 +21,6 @@
             "Name": "fishofthieves:white_plumeria"
           },
           "weight": 8
-        },
-        {
-          "data": {
-            "Name": "fishofthieves:tropical_monstera"
-          },
-          "weight": 3
-        },
-        {
-          "data": {
-            "Name": "fishofthieves:tropical_red_fern",
-            "Properties": {
-              "ceiling": "false"
-            }
-          },
-          "weight": 3
-        },
-        {
-          "data": {
-            "Name": "fishofthieves:vertical_banana_leaves",
-            "Properties": {
-              "ceiling": "false",
-              "waterlogged": "false"
-            }
-          },
-          "weight": 2
         }
       ]
     }

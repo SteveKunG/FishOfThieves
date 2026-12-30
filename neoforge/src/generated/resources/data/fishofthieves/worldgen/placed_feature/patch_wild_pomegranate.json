@@ -17,14 +17,14 @@
     },
     {
       "type": "minecraft:count",
-      "count": 16
+      "count": 32
     },
     {
       "type": "minecraft:random_offset",
       "xz_spread": {
         "type": "minecraft:trapezoid",
-        "max": 5,
-        "min": -5,
+        "max": 7,
+        "min": -7,
         "plateau": 0
       },
       "y_spread": {
@@ -37,21 +37,8 @@
     {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
-        "type": "minecraft:all_of",
-        "predicates": [
-          {
-            "type": "minecraft:replaceable"
-          },
-          {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:grass_block",
-            "offset": [
-              0,
-              -1,
-              0
-            ]
-          }
-        ]
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:air"
       }
     }
   ]

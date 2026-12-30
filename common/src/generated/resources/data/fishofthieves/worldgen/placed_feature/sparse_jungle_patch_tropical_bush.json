@@ -2,10 +2,6 @@
   "feature": "fishofthieves:patch_tropical_bush",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 24
-    },
-    {
       "type": "minecraft:in_square"
     },
     {
@@ -16,8 +12,17 @@
       "type": "minecraft:biome"
     },
     {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:not",
+        "predicate": {
+          "type": "fishofthieves:see_sky"
+        }
+      }
+    },
+    {
       "type": "minecraft:count",
-      "count": 4
+      "count": 64
     },
     {
       "type": "minecraft:random_offset",
@@ -41,6 +46,12 @@
         "predicates": [
           {
             "type": "minecraft:replaceable"
+          },
+          {
+            "type": "minecraft:not",
+            "predicate": {
+              "type": "fishofthieves:see_sky"
+            }
           },
           {
             "type": "minecraft:matching_blocks",

@@ -82,6 +82,7 @@ public class FOTFeatures
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_WILD_POMEGRANATE = createKey("tall_wild_pomegranate");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_WILD_POMEGRANATE = createKey("patch_wild_pomegranate");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_TROPICAL_BUSH = createKey("patch_tropical_bush");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_TROPICAL_BUSH_OPEN = createKey("patch_tropical_bush_open");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TROPICAL_ISLAND_ROCK = createKey("tropical_island_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TROPICAL_ISLAND_SHORE = createKey("tropical_island_shore");
 
@@ -137,9 +138,6 @@ public class FOTFeatures
                 .add(FOTBlocks.PINK_PLUMERIA.defaultBlockState(), 12)
                 .add(FOTBlocks.LIGHT_BLUE_PLUMERIA.defaultBlockState(), 10)
                 .add(FOTBlocks.WHITE_PLUMERIA.defaultBlockState(), 8)
-                .add(FOTBlocks.TROPICAL_MONSTERA.defaultBlockState(), 3)
-                .add(FOTBlocks.TROPICAL_RED_FERN.defaultBlockState(), 3)
-                .add(FOTBlocks.VERTICAL_BANANA_LEAVES.defaultBlockState(), 2)
         )));
         FeatureUtils.register(context, WILD_PINEAPPLE, SINGLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(FOTBlocks.PINEAPPLE_CROP.defaultBlockState().setValue(PineappleCropBlock.AGE, 0), 8)
@@ -170,9 +168,14 @@ public class FOTFeatures
                 placedFeature.getOrThrow(FOTPlacements.WILD_POMEGRANATE)));
         FeatureUtils.register(context, PATCH_TROPICAL_BUSH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(
                         new WeightedStateProvider(WeightedList.<BlockState>builder()
-                                .add(FOTBlocks.TROPICAL_MONSTERA.defaultBlockState(), 4)
-                                .add(FOTBlocks.TROPICAL_RED_FERN.defaultBlockState(), 2)
-                                .add(FOTBlocks.VERTICAL_BANANA_LEAVES.defaultBlockState(), 1))));
+                                .add(FOTBlocks.TROPICAL_MONSTERA.defaultBlockState(), 8)
+                                .add(FOTBlocks.TROPICAL_RED_FERN.defaultBlockState(), 3)
+                                .add(FOTBlocks.VERTICAL_BANANA_LEAVES.defaultBlockState(), 2))));
+        FeatureUtils.register(context, PATCH_TROPICAL_BUSH_OPEN, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(
+                        new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                .add(FOTBlocks.TROPICAL_MONSTERA.defaultBlockState(), 1)
+                                .add(FOTBlocks.TROPICAL_RED_FERN.defaultBlockState(), 12)
+                                .add(FOTBlocks.VERTICAL_BANANA_LEAVES.defaultBlockState(), 8))));
         FeatureUtils.register(context, TROPICAL_ISLAND_ROCK, TROPICAL_ISLAND_BLOB, new BlockBlobConfiguration(Blocks.STONE.defaultBlockState(), BlockPredicate.matchesTag(BlockTags.FOREST_ROCK_CAN_PLACE_ON)));
         FeatureUtils.register(context, TROPICAL_ISLAND_SHORE, TROPICAL_ISLAND_SHORE_FEATURE, new TropicalIslandShoreConfiguration(UniformInt.of(2, 3)));
 
