@@ -12,7 +12,7 @@
                 "data": {
                   "Name": "fishofthieves:tropical_monstera"
                 },
-                "weight": 4
+                "weight": 8
               },
               {
                 "data": {
@@ -21,7 +21,7 @@
                     "ceiling": "false"
                   }
                 },
-                "weight": 2
+                "weight": 3
               },
               {
                 "data": {
@@ -31,7 +31,7 @@
                     "waterlogged": "false"
                   }
                 },
-                "weight": 1
+                "weight": 2
               }
             ]
           }
@@ -45,13 +45,6 @@
             "predicates": [
               {
                 "type": "minecraft:replaceable"
-              },
-              {
-                "type": "minecraft:not",
-                "predicate": {
-                  "type": "fishofthieves:block_brightness",
-                  "raw_brightness": 13
-                }
               },
               {
                 "type": "minecraft:not",
@@ -73,7 +66,7 @@
         }
       ]
     },
-    "tries": 32,
+    "tries": 64,
     "xz_spread": 4,
     "y_spread": 2
   }
