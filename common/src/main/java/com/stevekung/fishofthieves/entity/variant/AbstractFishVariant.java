@@ -80,19 +80,19 @@ public interface AbstractFishVariant extends PriorityProvider<SpawnContext, Spaw
 
         list.sort(PriorityProvider.UnpackedEntry.HIGHEST_PRIORITY_FIRST);
         var iterator = list.iterator();
-        var i = Integer.MIN_VALUE;
+        var highestMatchedPriority = Integer.MIN_VALUE;
 
         while (iterator.hasNext())
         {
             var unpackedEntry = iterator.next();
 
-            if (unpackedEntry.priority() < i)
+            if (unpackedEntry.priority() < highestMatchedPriority)
             {
                 iterator.remove();
             }
             else if (unpackedEntry.condition().test(object))
             {
-                i = unpackedEntry.priority();
+                highestMatchedPriority = unpackedEntry.priority();
             }
             else
             {

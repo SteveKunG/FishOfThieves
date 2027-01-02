@@ -128,7 +128,9 @@ public class FOTLootManager
                 .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(biomeLookup.getOrThrow(FOTTags.Biomes.SPAWNS_SPLASHTAILS))))));
         fishLoot.add(Pair.of(null, FOTLootItem.lootTableItem(FOTItems.PONDIE)
                 .setWeight(50)
-                .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(biomeLookup.getOrThrow(FOTTags.Biomes.SPAWNS_PONDIES))))));
+                .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(biomeLookup.getOrThrow(FOTTags.Biomes.SPAWNS_PONDIES)))
+                        .or(FOTLocationCheck.checkLocation(FOTLocationPredicate.Builder.location()
+                                .setStructureInRange(structureLookup.getOrThrow(FOTTags.Structures.PONDIES_SPAWN_IN), 16, 1))))));
         fishLoot.add(Pair.of(null, FOTLootItem.lootTableItem(FOTItems.ISLEHOPPER)
                 .setWeight(40)
                 .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(biomeLookup.getOrThrow(FOTTags.Biomes.SPAWNS_ISLEHOPPERS)))

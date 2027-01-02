@@ -1,0 +1,13 @@
+{
+  "type": "fishofthieves:thieves_fish_spawns_in_structure",
+  "spawnerData": {
+    "type": "fishofthieves:pondie",
+    "count": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 4,
+      "min_inclusive": 2
+    },
+    "weight": 32
+  },
+  "structure": "#fishofthieves:pondies_spawn_in"
+}

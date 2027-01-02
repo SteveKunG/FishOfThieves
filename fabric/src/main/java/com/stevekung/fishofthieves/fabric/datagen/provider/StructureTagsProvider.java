@@ -25,6 +25,15 @@ public class StructureTagsProvider extends FabricTagsProvider<Structure>
         this.builder(FOTTags.Structures.BATTLEGILLS_SPAWN_IN).add(BuiltinStructures.OCEAN_MONUMENT, BuiltinStructures.PILLAGER_OUTPOST, BuiltinStructures.TRIAL_CHAMBERS);
         this.builder(FOTTags.Structures.ANCIENTSCALES_SPAWN_IN).forceAddTag(StructureTags.OCEAN_RUIN);
         this.builder(FOTTags.Structures.WRECKERS_SPAWN_IN).add(BuiltinStructures.SHIPWRECK, BuiltinStructures.RUINED_PORTAL_OCEAN);
+        this.builder(FOTTags.Structures.PONDIES_SPAWN_IN).add(
+                BuiltinStructures.ABANDONED_CAMP_BIRCH_FOREST,
+                BuiltinStructures.ABANDONED_CAMP_CHERRY_GROVE,
+                BuiltinStructures.ABANDONED_CAMP_DAPPLED_FOREST,
+                BuiltinStructures.ABANDONED_CAMP_FLOWER_FOREST,
+                BuiltinStructures.ABANDONED_CAMP_FOREST,
+                BuiltinStructures.ABANDONED_CAMP_MEADOW,
+                BuiltinStructures.ABANDONED_CAMP_OLD_GROWTH_BIRCH_FOREST
+        );
         this.builder(FOTTags.Structures.WRECKERS_LOCATED).add(BuiltinStructures.SHIPWRECK, BuiltinStructures.RUINED_PORTAL_OCEAN);
     }
 }
