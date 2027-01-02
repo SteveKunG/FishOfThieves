@@ -55,6 +55,7 @@ public class FOTStructureModifiers
             context.register(key("ancientscales_spawn_in"), addStructureSpawns(FOTEntities.SpawnData.ANCIENTSCALE.unwrap().getFirst(), FOTTags.Structures.ANCIENTSCALES_SPAWN_IN));
             context.register(key("wreckers_spawn_in"), addStructureSpawns(FOTEntities.SpawnData.WRECKER.unwrap().getFirst(), FOTTags.Structures.WRECKERS_SPAWN_IN));
             context.register(key("battlegills_spawn_in"), addStructureSpawns(FOTEntities.SpawnData.BATTLEGILL.unwrap().getFirst(), FOTTags.Structures.BATTLEGILLS_SPAWN_IN));
+            context.register(key("pondies_spawn_in"), addStructureSpawns(FOTEntities.SpawnData.PONDIE.unwrap().getFirst(), FOTTags.Structures.PONDIES_SPAWN_IN));
         });
     }
 

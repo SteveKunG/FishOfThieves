@@ -35,6 +35,10 @@ public class MixinNaturalSpawner
             {
                 info.setReturnValue(FOTEntities.SpawnData.WRECKER);
             }
+            else if (structureManager.getStructureWithPieceAt(pos, FOTTags.Structures.PONDIES_SPAWN_IN) != null)
+            {
+                info.setReturnValue(FOTEntities.SpawnData.PONDIE);
+            }
         }
     }
 }

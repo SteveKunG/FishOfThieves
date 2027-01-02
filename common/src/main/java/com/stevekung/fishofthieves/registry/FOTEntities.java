@@ -45,6 +45,7 @@ public class FOTEntities
         WeightedList<MobSpawnSettings.SpawnerData> PLENTIFIN = WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(FOTEntities.PLENTIFIN, new UniformInt(4, 8)), 12).build();
         WeightedList<MobSpawnSettings.SpawnerData> BATTLEGILL = WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(FOTEntities.BATTLEGILL, new UniformInt(2, 4)), 5).build();
         WeightedList<MobSpawnSettings.SpawnerData> WRECKER = WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(FOTEntities.WRECKER, new UniformInt(4, 8)), 50).build();
+        WeightedList<MobSpawnSettings.SpawnerData> PONDIE = WeightedList.<MobSpawnSettings.SpawnerData>builder().add(new MobSpawnSettings.SpawnerData(FOTEntities.PONDIE, new UniformInt(2, 4)), 32).build();
     }
 
     public static void init()
